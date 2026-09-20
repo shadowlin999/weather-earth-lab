@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>探索天氣的變化｜互動地球實驗室</title>
+<style>
+:root{--bg:#eef3f8;--card:#ffffff;--ink:#1c2733;--ink2:#51606f;--line:#d6dee8;--accent:#1f6fd1;--accent2:#e8590c;--ok:#2e7d32;--no:#c62828;--chip:#e7eef7;--stage:#0b1422;}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0f151d;--card:#18212c;--ink:#e6edf5;--ink2:#a5b3c2;--line:#2a3747;--chip:#223044;}}
+:root[data-theme="dark"]{--bg:#0f151d;--card:#18212c;--ink:#e6edf5;--ink2:#a5b3c2;--line:#2a3747;--chip:#223044;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC","Heiti TC",sans-serif;font-size:17px;line-height:1.6}
+header{position:sticky;top:0;z-index:10;background:linear-gradient(90deg,#0d3b66,#1f6fd1);color:#fff;padding:8px 16px 0;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+.hrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-size:22px;margin:0;letter-spacing:1px}
+h1 small{font-size:14px;opacity:.8;font-weight:normal;margin-left:6px}
+.gstat{margin-left:auto;display:flex;gap:10px;font-size:14px;flex-wrap:wrap}
+.gstat span{background:rgba(255,255,255,.15);padding:2px 10px;border-radius:14px;cursor:pointer}
+nav{display:flex;gap:4px;overflow-x:auto;margin-top:6px;scrollbar-width:thin}
+nav button{flex:none;border:0;background:rgba(255,255,255,.12);color:#fff;padding:9px 14px;border-radius:12px 12px 0 0;font-size:16px;cursor:pointer;font-family:inherit}
+nav button.on{background:var(--bg);color:var(--ink);font-weight:bold}
+@media (max-width:600px){header{position:static}h1{font-size:19px}}
+main{padding:14px 16px 40px;max-width:1500px;margin:0 auto}
+.page{display:none}.page.on{display:block}
+.goal{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.goal span{background:var(--chip);border-radius:10px;padding:2px 10px;font-size:14px;color:var(--ink2)}
+.goal b{color:var(--accent)}
+.grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(300px,1fr);gap:14px;align-items:start}
+@media (max-width:980px){.grid{grid-template-columns:1fr}}
+.stage{background:var(--stage);border-radius:16px;overflow:hidden;position:relative;box-shadow:0 4px 18px rgba(0,0,0,.18)}
+.stage canvas{display:block;width:100%}
+.panel{display:flex;flex-direction:column;gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.card h3{margin:0 0 6px;font-size:18px}.card h4{margin:0 0 4px;font-size:17px;color:var(--accent)}
+.card p{margin:4px 0}
+.ctl{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;margin:6px 0}
+.ctl label{font-weight:bold;white-space:nowrap}.ctl output{min-width:5em;text-align:right;color:var(--accent2);font-weight:bold;font-size:15px}
+input[type=range]{width:100%;accent-color:var(--accent);height:28px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip,.btn{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:20px;padding:6px 14px;font-size:16px;cursor:pointer;font-family:inherit}
+.chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn{background:var(--accent);color:#fff;border:0;font-weight:bold;border-radius:10px;padding:8px 16px}
+.btn.alt{background:var(--accent2)}.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}.btn.small{font-size:14px;padding:4px 12px}
+.chain{background:linear-gradient(90deg,rgba(31,111,209,.08),rgba(232,89,12,.08));border:1px dashed var(--accent);border-radius:14px;padding:8px 12px;min-height:64px}
+.chain-title{font-weight:bold;color:var(--accent2);font-size:15px;margin-bottom:4px}
+.chain-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.chain-node{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:3px 10px;font-size:15px;opacity:.25;transform:scale(.9);transition:all .35s}
+.chain-node.on{opacity:1;transform:scale(1)}.chain-node.up.on{border-color:#e53935}.chain-node.down.on{border-color:#1e88e5}
+.chain-node.up b{color:#e53935}.chain-node.down b{color:#1e88e5}
+.chain-arrow{color:var(--accent2);font-weight:bold}
+.quiz{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:14px}
+.quiz h3{margin:0 0 8px}
+.q{padding:8px 0;border-top:1px solid var(--line)}.qt{font-weight:bold;margin-bottom:6px}
+.opts{display:flex;flex-wrap:wrap;gap:6px}.opt{border:2px solid var(--line);background:var(--chip);color:var(--ink);border-radius:10px;padding:6px 12px;font-size:16px;cursor:pointer;font-family:inherit;text-align:left}
+.opt.right{border-color:var(--ok);background:rgba(46,125,50,.15)}.opt.wrong{border-color:var(--no);background:rgba(198,40,40,.12)}
+.fb{margin-top:6px;font-size:15px}.okc{color:var(--ok)}.noc{color:var(--no)}
+.globe-host{height:min(68vh,640px);position:relative;touch-action:none;background:radial-gradient(ellipse at center,#0b1a33 0%,#02050b 75%)}
+.globe-label{position:absolute;transform:translate(8px,-50%);color:#fff;background:rgba(255,59,48,.85);padding:1px 8px;border-radius:8px;font-size:14px;pointer-events:none}
+.hint{position:absolute;left:12px;bottom:10px;color:#cfe3ff;font-size:14px;background:rgba(0,0,0,.35);padding:3px 10px;border-radius:10px;pointer-events:none}
+#wCv{aspect-ratio:1000/600}#cCv{aspect-ratio:10/8.2}#fCv{aspect-ratio:10/9.6;touch-action:none}#tCv{aspect-ratio:10/7.6}
+#fX{width:100%;display:block;aspect-ratio:800/260;background:#fff;border-radius:10px}
+.bar{display:grid;grid-template-columns:9.5em 1fr 2.5em;gap:8px;align-items:center;font-size:14px;margin:3px 0}
+.bar i{display:block;height:12px;border-radius:6px;border:1px solid var(--line);transition:width .4s}
+.bar b{text-align:right}
+.sym{display:flex;flex-direction:column;align-items:center;gap:2px;border:1px solid var(--line);background:var(--chip);border-radius:12px;padding:6px 8px;cursor:pointer;min-width:70px;font-size:14px;color:var(--ink)}
+.sym.on{outline:3px solid var(--accent2)}.sym canvas{width:54px;height:30px}
+.stns{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+@media (max-width:560px){.stns{grid-template-columns:repeat(2,1fr)}}
+.stn{background:var(--chip);border-radius:12px;padding:6px;text-align:center;display:flex;flex-direction:column}
+.stn .ico{font-size:28px}.stn .tmp{font-weight:bold;font-size:18px;color:var(--accent2)}.stn .rn{font-size:13px;color:var(--ink2)}
+.data{display:grid;grid-template-columns:1fr 1fr;gap:6px}.data div{background:var(--chip);border-radius:10px;padding:6px 10px;display:flex;flex-direction:column}.data span{font-size:13px;color:var(--ink2)}.data b{font-size:18px}
+table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table.mini th,table.mini td{border:1px solid var(--line);padding:4px 6px;text-align:center}table.mini th{background:var(--chip)}
+.src{font-size:13px;color:var(--ink2)}
+.grow{display:flex;align-items:center;gap:8px;margin:4px 0}.grow b{width:3em}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media (max-width:980px){.two{grid-template-columns:1fr}}
+.chartcv{width:100%;aspect-ratio:16/8;display:block}
+.imp{display:grid;grid-template-columns:2em 10em 1fr 5em;align-items:center;gap:6px;font-size:15px;margin:4px 0}.imp .ii{font-size:22px}.ib{height:12px;background:var(--chip);border-radius:6px;overflow:hidden}.ib i{display:block;height:100%;transition:width .5s}.il{font-weight:bold;text-align:right}
+.events{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.ev{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--accent2);border-radius:12px;padding:10px 12px}.ev h4{margin:0 0 4px;color:var(--accent2)}
+.gauge{display:flex;gap:14px;align-items:flex-end}.tube{width:44px;height:170px;border:3px solid var(--ink2);border-top:0;border-radius:0 0 10px 10px;position:relative;background:var(--chip);flex:none}
+.tube i{position:absolute;left:0;right:0;bottom:0;transition:height .3s}.tube .lv{position:absolute;left:48px;font-size:12px;white-space:nowrap;color:var(--ink2)}
+.teacher table{border-collapse:collapse;width:100%}.teacher td,.teacher th{border:1px solid var(--line);padding:6px 8px;vertical-align:top}.teacher th{background:var(--chip)}
+.foot{margin-top:18px;font-size:13px;color:var(--ink2)}
+.rstatus{border-radius:12px;padding:10px 14px;margin-bottom:12px;font-size:16px;background:var(--chip)}.rstatus.ok{background:rgba(46,125,50,.12);border:1px solid var(--ok)}.rstatus.bad{background:rgba(198,40,40,.1);border:1px solid var(--no)}.rstatus.wait{border:1px dashed var(--accent)}
+.rimg{background:#000;border-radius:14px;overflow:hidden;position:relative;min-height:200px;display:flex;align-items:center;justify-content:center}.rimg img{width:100%;display:block}.rimg.fcst{outline:4px solid #8e24aa}
+.tag{display:inline-block;background:var(--chip);border-radius:8px;padding:0 8px;font-size:14px}.tag.now{background:#2e7d32;color:#fff}.tag.fc{background:#8e24aa;color:#fff}.tag.bad{background:var(--no);color:#fff}
+.tl{display:flex;font-size:13px;margin-top:-2px}.tl span{background:rgba(31,111,209,.12);padding:0 6px;border-radius:6px 0 0 6px}.tl span.fc{background:rgba(142,36,170,.15);border-radius:0 6px 6px 0;text-align:right}
+#rLegend{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.lg{display:flex;flex-direction:column;align-items:flex-start;background:var(--chip);border-radius:10px;padding:6px 8px}.lg canvas{width:84px;height:39px;background:#fff;border-radius:6px}.lg span{font-size:13px;color:var(--ink2)}
+.tyc{background:var(--chip);border-radius:10px;padding:8px 10px;margin:6px 0}.tyc p{margin:4px 0;font-size:15px}figure{margin:8px 0}figure img{width:100%;max-width:720px;border-radius:10px}figcaption{font-size:13px;color:var(--ink2)}
+.tasks li{margin:6px 0}.impgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}.impcv{width:100%;aspect-ratio:320/190;display:block;border-radius:10px}.impt{font-size:15px;margin:6px 0 0}.wt-host{height:min(66vh,620px);position:relative;background:#9cc9ee;touch-action:none}.wt-host canvas{display:block}.wlabels{position:absolute;inset:0;pointer-events:none}.wl{position:absolute;transform:translate(-50%,-120%);font-size:13px;color:#fff;background:rgba(0,0,0,.45);padding:0 6px;border-radius:6px;white-space:nowrap}.wl.hl{background:#e8590c;font-weight:bold;font-size:15px}.wtg{margin:4px 0 8px}.wtg>b{font-size:14px;color:var(--ink2)}.tyt img{width:96px;min-width:96px;height:auto}.tyt td:last-child{text-align:left}.tyt td:nth-child(2){white-space:nowrap}.opt img,.qt img{width:110px;display:block;border:1px solid var(--line);border-radius:6px;background:#fff}.qt img{margin:6px 0}.tyt td{vertical-align:middle}.chip small{font-size:12px;opacity:.85}.sel{font-size:16px;padding:4px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-family:inherit}
+.bigq{font-size:18px;font-weight:bold;color:var(--accent)}
+</style>
+</head>
+<body>
+<header>
+ <div class="hrow"><h1>🌏 探索天氣的變化 <small>互動地球實驗室｜六年級上學期 自然 第一單元</small></h1>
+ <div class="gstat"><span id="gCo2" title="到氣候變遷頁調整">🏭 二氧化碳 420 ppm</span><span id="gTmp">🌡️ 全球平均 15.0℃</span><span id="scoreBadge"></span></div></div>
+ <nav id="nav">
+  <button data-p="s0" class="on">🌍 地球</button><button data-p="s1">💧 水循環</button><button data-p="s2">🛰️ 雲圖與天氣圖</button><button data-p="sr">📡 真實天氣</button><button data-p="s3">🌬️ 氣團與鋒面</button><button data-p="s4">🌀 颱風</button><button data-p="sw">🏔️ 臺灣的風</button><button data-p="s5">🔥 氣候變遷</button><button data-p="st">👩‍🏫 老師看這裡</button>
+ </nav>
+</header>
+<main>
+<!-- ===== 0 地球 ===== -->
+<section class="page on" id="s0">
+ <div class="goal"><span>先認識舞台：<b>天氣發生在地球的大氣層裡</b>，而天氣變化的主角是 <b>水</b></span></div>
+ <div class="grid">
+  <div class="stage"><div class="globe-host" id="globeHost"><div class="hint">🖱️ 拖曳旋轉地球｜滾輪放大縮小</div></div></div>
+  <div class="panel">
+   <div class="card"><h3>這就是我們的地球</h3>
+    <p>白色一團一團的是<b>雲</b>，藍色的是<b>海洋</b>（約占地球表面的七成）。雲會一直移動、變化，這就是天氣在改變。</p>
+    <p>臺灣（紅點）位在亞洲大陸和太平洋的交界，所以會受到<b>冷的大陸空氣</b>和<b>暖的海洋空氣</b>輪流影響。</p>
+    <div class="chips" style="margin-top:8px"><button class="btn" id="gFly">🔍 飛到臺灣</button><button class="btn ghost" id="gReset">看整個地球</button></div>
+   </div>
+   <div class="card"><h3>操作地球</h3>
+    <div class="ctl"><label>自轉</label><span><input type="checkbox" id="gSpin" checked> 讓地球轉動</span><span></span></div>
+    <div class="ctl"><label>雲層</label><span><input type="checkbox" id="gCloud" checked> 顯示雲層</span><span></span></div>
+    <div class="ctl"><label>季節</label><span class="chips" id="gSeason"><button class="chip" data-s="-1">❄️ 冬天</button><button class="chip on" data-s="0">🌸 春秋</button><button class="chip" data-s="1">☀️ 夏天</button></span><span></span></div>
+   </div>
+   <div id="gChain"></div>
+   <div class="card"><p class="src">小提醒：地球兩極的白色是冰雪。到「氣候變遷」頁把二氧化碳調高，再回來看看北極的海冰有什麼變化！</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- ===== 1 水循環 ===== -->
+<section class="page" id="s1">
+ <div class="goal"><span>學習目標 <b>A</b>：了解水循環</span><span>雲、霧、露、霜、雨、雪、雹是怎麼形成的</span></div>
+ <div class="grid">
+  <div><div class="stage"><canvas id="wCv"></canvas></div>
+   <div class="card" style="margin-top:12px"><h3>🧪 鋼杯實驗：露和霜</h3><p>三個鋼杯都裝常溫水。乙杯加冰塊，丙杯加冰塊和食鹽。杯子外面會出現什麼？</p><canvas id="cupCv" style="width:100%;aspect-ratio:600/250"></canvas><button class="btn" id="cupGo">▶ 開始實驗</button></div>
+  </div>
+  <div class="panel">
+   <div id="wChain"></div>
+   <div class="card"><h3>🎛️ 親手改變環境</h3>
+    <div class="ctl"><label>氣溫</label><input type="range" id="wT" min="-8" max="36" step="1" value="24"><output id="wTv"></output></div>
+    <div class="ctl"><label>陽光</label><input type="range" id="wSun" min="0.2" max="1.5" step="0.1" value="1"><output id="wSunv"></output></div>
+    <div class="ctl"><label>風</label><input type="range" id="wWind" min="0" max="3" step="0.5" value="1"><output id="wWindv"></output></div>
+   </div>
+   <div class="card"><h3>☁️ 看看各種天氣現象</h3><div class="chips" id="wModes">
+    <button class="chip" data-m="cloud">雲</button><button class="chip" data-m="fog">霧</button><button class="chip" data-m="dew">露</button><button class="chip" data-m="frost">霜</button><button class="chip" data-m="rain">雨</button><button class="chip" data-m="snow">雪</button><button class="chip" data-m="hail">雹</button></div>
+    <div id="wInfo" style="margin-top:8px"><p>點上面的按鈕，畫面會變成適合那種天氣現象出現的環境。</p></div></div>
+   <div class="card"><h3>💧 水跑到哪裡去了？</h3><div id="wBars"></div><p class="src">水沒有消失，只是換了地方、換了樣子（液態、氣態、固態），不斷循環。</p></div>
+   <div class="card"><h4>🌊 海洋是地球的冷暖氣機</h4><p>海洋面積很大，吸收了大部分的太陽熱能。海水溫度變化比陸地小，所以海洋能<b>調節氣溫</b>。</p></div>
+  </div>
+ </div>
+ <div id="q1"></div>
+</section>
+
+<!-- ===== 2 雲圖與天氣圖 ===== -->
+<section class="page" id="s2">
+ <div class="goal"><span><b>B</b> 衛星雲圖與地面天氣圖</span><span><b>C</b> 用雲層分布預測天氣</span><span><b>D</b> 用兩種圖認識鋒面</span><span><b>E</b> 天氣符號的意義</span></div>
+ <div class="grid">
+  <div class="stage"><canvas id="cCv"></canvas></div>
+  <div class="panel">
+   <div id="cChain"></div>
+   <div class="card"><h3>🧭 選擇活動</h3><div class="chips" id="cScen"><button class="chip" data-s="a">① 看雲圖猜天氣</button><button class="chip" data-s="b">② 兩種圖比一比</button><button class="chip" data-s="c">③ 預報員挑戰</button></div>
+    <div class="chips" id="cView" style="margin-top:8px"><button class="chip" data-v="sat">🛰️ 衛星雲圖</button><button class="chip" data-v="chart">🗺️ 地面天氣圖</button><button class="chip" data-v="blend">🔀 疊在一起</button></div>
+    <div class="ctl" id="cBlendBox"><label>疊圖</label><input type="range" id="cBlend" min="0" max="1" step="0.05" value="0.5"><output>雲圖↔天氣圖</output></div>
+    <div class="ctl" id="cDayBox"><label>日期</label><input type="range" id="cDay" min="0" max="1" step="0.02" value="0"><output id="cDayv"></output></div>
+    <div id="cGame" style="display:none"><div id="cGameQ"></div><div class="chips" style="margin-top:6px"><button class="btn alt" id="cReveal">公布答案</button><button class="btn ghost" id="cNew">換一題</button></div><div id="cGameR"></div></div>
+   </div>
+   <div class="card" id="cInfo"></div>
+   <div class="card"><h3>📖 天氣符號圖鑑（點一下）</h3><div class="chips" id="cSym"></div></div>
+   <div class="card"><p class="src">🖱️ 把滑鼠移到地圖上，可以看到那個位置的<b>氣壓</b>和<b>雲量</b>。</p></div>
+  </div>
+ </div>
+ <div id="q2"></div>
+ <div id="q2s"></div>
+</section>
+
+<!-- ===== 真實天氣 ===== -->
+<section class="page" id="sr">
+ <div class="goal"><span><b>B</b> 真的衛星雲圖與地面天氣圖</span><span><b>C</b> 用雲層變化預測天氣</span><span><b>D、E</b> 在真實天氣圖上找符號和鋒面</span><span><b>I、J</b> 目前的颱風</span></div>
+ <div class="chips" id="rMode" style="margin-bottom:8px"><button class="chip on" data-v="live">🌐 即時（需要網路）</button><button class="chip" data-v="arch">💾 本機存檔（不需網路）</button></div>
+ <div id="rStatus" class="rstatus"></div>
+ <div class="two">
+  <div class="card"><h3>🛰️ 真實衛星雲圖（過去 2 天）</h3>
+   <div id="rLiveOnly"><div class="chips" id="rProd"><button class="chip on" data-v="irgray">紅外線黑白</button><button class="chip" data-v="ircolor">紅外線彩色</button><button class="chip" data-v="true">真實色彩</button></div>
+   <div class="chips" id="rArea" style="margin-top:6px"><button class="chip on" data-v="LCC">東亞</button><button class="chip" data-v="TWI">臺灣附近</button><button class="chip" data-v="FDK">整個地球（半邊）</button></div></div>
+   <div id="rArchOnly" style="display:none"><div class="chips" id="rArchProd"></div><div class="ctl"><label>日期</label><select id="rDate" class="sel"></select><span></span></div></div>
+   <p class="src" id="rSatProdNote"></p>
+   <div class="rimg"><img id="rSatImg" alt="" style="display:none"></div>
+   <div class="ctl"><label>時間</label><input type="range" id="rSatT" min="0" max="0" value="0"><button class="btn small" id="rSatPlay">▶ 播放</button></div>
+   <div class="chips" id="rStep"><span class="src">間隔：</span><button class="chip on" data-v="6">每 1 小時</button><button class="chip" data-v="18">每 3 小時</button><button class="chip" data-v="1">每 10 分鐘</button></div>
+   <p id="rSatInfo"></p></div>
+  <div class="card"><h3>🗺️ 真實地面天氣圖（過去 3 天＋未來一週預測）</h3>
+   <p class="src">過去的是「分析圖」：畫在衛星雲圖上，黃色線是等壓線。紫色框的是「預測圖」。</p>
+   <div class="rimg"><img id="rSfcImg" alt="" style="display:none"></div>
+   <div class="ctl"><label>時間</label><input type="range" id="rSfcT" min="0" max="0" value="0"><button class="btn small" id="rSfcPlay">▶ 播放</button></div>
+   <div class="tl" id="rSfcScale"></div>
+   <p id="rSfcInfo"></p>
+   <label><input type="checkbox" id="rSync" checked> 拖動衛星雲圖時，天氣圖自動跳到同一個時間</label></div>
+ </div>
+ <div class="grid" style="margin-top:14px">
+  <div class="card"><h3>📖 天氣圖符號小抄</h3><div id="rLegend"></div></div>
+  <div class="panel">
+   <div class="card"><h3>🔎 觀察任務</h3><ol class="tasks">
+    <li>在最新的天氣圖上，找出 <b>H</b> 和 <b>L</b> 各一個，說說它們在哪裡。</li>
+    <li>現在臺灣上空雲多還是雲少？你猜今天會下雨嗎？</li>
+    <li>天氣圖上有鋒面嗎？是冷鋒、暖鋒還是滯留鋒？它在衛星雲圖上的位置是不是雲比較多？</li>
+    <li>播放過去 2 天的衛星雲圖，雲是往哪個方向移動的？</li>
+    <li>看明天的預測圖，寫下你的預測。<b>明天再打開這一頁</b>，對照新的分析圖，看看預測準不準！</li></ol></div>
+   <div class="chips"><button class="btn" id="rReload">🔄 重新整理（下載最新圖片）</button><a class="btn ghost" href="https://www.cwa.gov.tw/V8/C/W/analysis.html" target="_blank" rel="noopener">開啟氣象署天氣圖網頁</a><a class="btn ghost" href="https://www.cwa.gov.tw/V8/C/W/OBS_Sat.html" target="_blank" rel="noopener">開啟氣象署衛星雲圖網頁</a></div>
+  </div>
+ </div>
+ <div class="card" id="rCmp" style="margin-top:14px"></div>
+ <div class="card" id="rTy" style="margin-top:14px"></div>
+ <div class="card" style="margin-top:14px"><h3>💾 把真實天氣圖存到電腦（老師用）</h3>
+  <p>氣象署網站只保留最近 2～3 天的圖。<b>單元一</b> 資料夾裡有三個檔案，按兩下就能執行（需要網路）：</p>
+  <table class="mini"><tr><th>檔案</th><th>作用</th></tr><tr><td>真實天氣_立即存檔.bat</td><td>馬上下載氣象署目前保留的圖，已存過的不會重複下載</td></tr><tr><td>真實天氣_設定每天自動存檔.bat</td><td>設定電腦每天 12:30 自動存一次（當時沒開機，下次開機會補做），並先存一次</td></tr><tr><td>真實天氣_取消自動存檔.bat</td><td>取消每天自動存檔</td></tr></table>
+  <p class="src">圖片存在「單元一\真實天氣存檔」資料夾，約每天 15 MB。存下來後，上面切換到「💾 本機存檔」就能在沒網路時播放、回顧以前的天氣，並用「預測對答案」比較預測和實際。</p></div>
+ <p class="src">資料來源：交通部中央氣象署全球資訊網（衛星雲圖、地面天氣圖、一週天氣預測圖、颱風消息）。本頁每次開啟時從氣象署網站讀取最新圖片，需要網路。</p>
+</section>
+
+<!-- ===== 3 氣團與鋒面 ===== -->
+<section class="page" id="s3">
+ <div class="goal"><span><b>F</b> 冷、暖氣團與鋒面種類</span><span><b>G</b> 冷鋒過境的天氣</span><span><b>H</b> 滯留鋒徘徊的天氣</span></div>
+ <div class="grid">
+  <div><div class="stage"><canvas id="fCv"></canvas></div>
+   <div class="card" style="margin-top:12px"><h3>✂️ 把天空切開來看（側面圖）</h3><canvas id="fX"></canvas></div></div>
+  <div class="panel">
+   <div id="fChain"></div>
+   <div class="card"><h3>🧭 情境</h3><div class="chips" id="fScen"><button class="chip" data-s="free">自由實驗</button><button class="chip" data-s="coldpass">冷鋒過境<small>（10～隔年4月）</small></button><button class="chip" data-s="meiyu">梅雨滯留鋒<small>（5～6月）</small></button><button class="chip" data-s="winter">冬季東北季風<small>（12～隔年2月）</small></button><button class="chip" data-s="summer">夏季太平洋高壓<small>（7～8月）</small></button><button class="chip" data-s="warmpass">暖鋒北上<small>（臺灣少見）</small></button></div></div>
+   <div class="card"><h3>🎛️ 氣團勢力大比拚</h3>
+    <div class="ctl"><label>🥶 大陸冷氣團</label><input type="range" id="fCold" min="0" max="10" step="0.5" value="5"><output id="fColdv"></output></div>
+    <div class="ctl"><label>🥵 太平洋暖氣團</label><input type="range" id="fWarm" min="0" max="10" step="0.5" value="5"><output id="fWarmv"></output></div>
+    <div class="chips"><button class="btn" id="fPlay">▶ 播放</button><button class="btn ghost" id="fReset">↺ 重置</button><button class="chip on" id="fView" data-v="chart">切換：地面天氣圖</button><label class="chip"><input type="checkbox" id="fMass" checked> 用顏色顯示氣團範圍</label></div>
+    <p id="fType" style="margin:6px 0 0"></p><p class="src">藍色越深：冷氣團越強；橘色越深：暖氣團越強。兩種顏色交界的地方就是鋒面。</p>
+    <p><b id="fTime"></b></p><div class="stns" id="fStations"></div></div>
+   <div class="card" id="fInfo"></div>
+   <div class="card"><h4>什麼是氣團？</h4><p>空氣在廣大、平坦的地方（大陸或海洋）上空停留一段時間，溫度、溼度變得差不多，就形成<b>氣團</b>。依發源地分成<b>大陸氣團</b>、<b>海洋氣團</b>；依溫度分成<b>冷氣團</b>、<b>暖氣團</b>。冷、暖氣團相遇時，暖空氣中的水蒸氣遇冷凝結，在交界處形成一條雲帶，就是<b>鋒面</b>。</p></div>
+  </div>
+ </div>
+ <div id="q3"></div>
+</section>
+
+<!-- ===== 4 颱風 ===== -->
+<section class="page" id="s4">
+ <div class="goal"><span><b>I</b> 從雲圖與天氣圖認識颱風特徵</span><span><b>J</b> 從行進路線圖了解路線與強度變化</span></div>
+ <div class="grid">
+  <div class="stage"><canvas id="tCv"></canvas></div>
+  <div class="panel">
+   <div id="tChain"></div>
+   <div class="card"><div class="chips" id="tMode"><button class="chip" data-m="replay">📼 楊柳颱風重播</button><button class="chip" data-m="lab">🧪 颱風實驗室</button></div>
+    <div class="chips" style="margin-top:8px"><button class="chip on" id="tView" data-v="sat">切換：地面天氣圖</button></div>
+    <div id="tReplay"><div class="ctl"><label>時間</label><input type="range" id="tIdx" min="0" max="96" value="0"><button class="btn small" id="tPlay">▶ 播放</button></div></div>
+    <div id="tLab" style="display:none">
+     <div class="ctl"><label>🌡️ 海水溫度</label><input type="range" id="tSST" min="25" max="31" step="0.5" value="29"><output id="tSSTv"></output></div>
+     <div class="ctl"><label>🅷 太平洋高氣壓</label><input type="range" id="tHigh" min="0" max="10" step="1" value="6"><output id="tHighv"></output></div>
+     <div class="chips"><label class="chip"><input type="checkbox" id="tShowSST" checked> 顯示海水溫度</label><label class="chip"><input type="checkbox" id="tShowHigh" checked> 顯示太平洋高氣壓與引導氣流</label></div><p class="src">白色箭頭是颱風會被推著走的方向（引導氣流），颱風常沿著太平洋高氣壓的邊緣移動。</p>
+     <button class="btn alt" id="tQuick">🌀 在關島附近生成颱風</button><div id="tSum"></div></div>
+    <div class="data" id="tData" style="margin-top:8px"></div></div>
+   <div class="card" id="tInfo"></div>
+   
+  </div>
+ </div>
+ <div class="card" style="margin-top:14px"><h4>颱風的強度分級與符號（看近中心最大風速）</h4>
+    <table class="mini tyt"><tr><th>符號</th><th>強度</th><th>近中心最大風速</th><th>像什麼感覺？</th></tr>
+    <tr><td><img data-sym="td" alt="熱帶性低氣壓符號"></td><td style="color:#8e24aa"><b>熱帶性低氣壓</b></td><td>每秒 17.1 公尺以下<br><small>（每小時 61 公里以下，7 級風以下）</small></td><td>大樹整棵搖晃，逆風走路很吃力，傘撐不太住。</td></tr>
+    <tr><td><img data-sym="ts" alt="輕度颱風符號"></td><td style="color:#1e5bd6"><b>輕度颱風</b></td><td>每秒 17.2～32.6 公尺<br><small>（每小時約 62～117 公里，8～11 級風）</small></td><td>風的速度和<b>高速公路上的汽車</b>差不多。樹枝會被折斷，人很難站穩往前走。</td></tr>
+    <tr><td><img data-sym="ty" alt="中度颱風符號"></td><td style="color:#1b9e3e"><b>中度颱風</b></td><td>每秒 32.7～50.9 公尺<br><small>（每小時約 118～183 公里，12～15 級風）</small></td><td><b>比高速公路上的汽車還快</b>。大樹會被吹倒，招牌、鐵皮屋頂會被掀走，人完全站不住，一定要待在屋內。</td></tr>
+    <tr><td><img data-sym="sty" alt="強烈颱風符號"></td><td style="color:#e0262b"><b>強烈颱風</b></td><td>每秒 51.0 公尺以上<br><small>（每小時約 184 公里以上，16 級風以上）</small></td><td>比高速公路上的汽車快很多，大約是<b>高鐵最快速度的六成以上</b>。能把車子吹翻、房屋嚴重損壞，非常危險。</td></tr></table>
+    <p class="src">想一想：你跑步一秒大約跑 5 公尺；輕度颱風的風，一秒就跑了 17 公尺以上，是你的 3 倍多！符號的樣子和顏色與課本、中央氣象署颱風路徑圖相同。</p>
+    <p>颱風生成在<b>溫暖的熱帶海洋</b>上，由熱帶性低氣壓發展而來。中心叫<b>颱風眼</b>，颱風眼經過的地方通常無風無雨，但不是每個颱風都有明顯的颱風眼。</p>
+    <p>颱風常在<b>夏、秋兩季</b>侵襲臺灣。路徑和強度可以預測，做好防颱準備就能減少災害；颱風帶來的雨也是臺灣重要的水源。</p></div>
+ <div id="q4"></div>
+</section>
+
+<!-- ===== 臺灣的風 ===== -->
+<section class="page" id="sw">
+ <div class="goal"><span>季風的成因與影響</span><span>臺灣的地方風：九降風、落山風、焚風</span><span>熱對流、海陸風、山谷風</span><span>地形造成的天氣差異</span></div>
+ <div class="grid">
+  <div>
+   <div class="stage"><div id="wtHost" class="wt-host"><div class="hint">🖱️ 拖曳旋轉｜滾輪放大縮小｜按住 Shift 拖曳可平移</div></div><canvas id="wtCause" style="display:none;aspect-ratio:800/560"></canvas></div>
+   <div class="card" id="wtLegend" style="margin-top:8px"><span class="src" id="wtLegendTxt"></span>　<span class="src">地形：臺灣陸域環境因子資料集 1 公里網格平均海拔（陳宛均等，2020，CC BY 4.0），高度放大 5 倍；中國大陸地形為示意。</span></div>
+   <div class="card" id="wtProfCard" style="margin-top:12px"><h3>✂️ 把山切開來看（側面圖）</h3><canvas id="wtProf" style="width:100%;aspect-ratio:800/240;display:block;border-radius:10px"></canvas></div>
+  </div>
+  <div class="panel">
+   <div id="wtChain"></div>
+   <div class="card"><h3>🧭 選擇主題</h3><div id="wtTopics"></div>
+    <div id="wtSeasonBox" class="chips" style="margin-top:8px;display:none"><span id="wtSeason" class="chips"><button class="chip on" data-v="winter">❄️ 冬天</button><button class="chip" data-v="summer">☀️ 夏天</button></span></div>
+    <div id="wtDN" class="chips" style="margin-top:8px;display:none"><button class="chip on" data-v="day">☀️ 白天</button><button class="chip" data-v="night">🌙 晚上</button></div>
+    <div id="wtTime" style="display:none"><div class="ctl"><label>時間</label><input type="range" id="wtHour" min="7" max="20" step="1" value="14"><output id="wtHourV"></output></div></div></div>
+   <div class="card" id="wtInfo"></div>
+  </div>
+ </div>
+ <div id="qw"></div>
+</section>
+
+<!-- ===== 5 氣候變遷 ===== -->
+<section class="page" id="s5">
+ <div class="goal"><span><b>K</b> 察覺氣候變遷的趨勢</span><span><b>L</b> 臺灣的極端天氣</span><span><b>M</b> 氣候變遷的影響與危機</span><span><b>N</b> 二氧化碳與全球氣溫的關係</span></div>
+ <div class="card" style="margin-bottom:12px"><p class="bigq">天氣和氣候有什麼不同？</p><p><b>天氣</b>是短時間內大氣的變化（今天下雨、明天放晴）；<b>氣候</b>是很長一段時間天氣的<b>平均狀態和趨勢</b>（例如臺灣夏天通常又熱又潮溼）。</p></div>
+ <div class="two">
+  <div class="card"><h3>📈 臺灣的年平均氣溫越來越高</h3><canvas id="twCv" class="chartcv"></canvas>
+   <p>紅色虛線是長期變化的<b>趨勢示意</b>；紅點是中央氣象署公布的紀錄：<b>2024 年全臺平均 24.97℃</b>，是 1897 年有紀錄以來最熱的一年，第二熱是 2020 年（24.91℃）。灰色虛線是百年平均 23.31℃。</p>
+   <p class="src">完整逐年資料請看課本第 33 頁或「臺灣氣候變遷推估資訊與調適知識平台」。</p></div>
+  <div class="card"><h3>🔗 全球平均氣溫 與 二氧化碳濃度</h3><canvas id="gCv" class="chartcv"></canvas>
+   <div class="chips"><label><input type="checkbox" id="kT" checked> 全球平均氣溫</label><label><input type="checkbox" id="kC" checked> 二氧化碳濃度</label></div>
+   <p id="kRead"></p><p class="src">資料：美國航太總署（全球氣溫，以 1951–1980 平均約 14℃ 換算）；美國海洋暨大氣總署夏威夷觀測站（二氧化碳，1959 年起），1959 年以前為南極冰芯約略值。</p></div>
+ </div>
+ <div class="grid" style="margin-top:14px">
+  <div><div class="stage"><canvas id="ghCv" style="aspect-ratio:2/1"></canvas></div>
+   <div class="card" style="margin-top:12px"><h3>🌫️ 溫室效應是什麼？</h3><p>陽光照到地球，地面吸收後會放出熱。大氣中的<b>溫室氣體</b>（二氧化碳、水蒸氣、甲烷等）會把一部分熱留住，讓地表維持合適的溫度。可是溫室氣體<b>太多</b>，留住的熱就太多，地球就變熱了。</p>
+    <p>燃燒煤、石油、天然氣等<b>化石燃料</b>會產生二氧化碳；牛、羊等家畜會排放甲烷。</p></div></div>
+  <div class="panel">
+   <div id="kChain"></div>
+   <div class="card"><h3>🎛️ 親手改變二氧化碳濃度</h3>
+    <div class="ctl"><label>二氧化碳</label><input type="range" id="kCo2" min="280" max="800" step="5" value="420"><output id="kCo2v"></output></div>
+    <div class="data"><div><span>全球平均氣溫（簡化模型）</span><b id="kTv"></b></div><div><span>比工業革命前（約 1880 年）</span><b id="kWv"></b></div></div>
+    <p style="margin-top:8px"><b>人類的選擇</b></p><div class="chips">
+     <button class="chip" data-c="40" data-w="燃燒化石燃料">🏭 燃燒更多煤和石油</button><button class="chip" data-c="20" data-w="砍伐森林">🪓 砍伐森林</button><button class="chip" data-c="15" data-w="養更多牛羊">🐄 養更多牛羊</button>
+     <button class="chip" data-c="-20" data-w="搭大眾運輸、節約用電">🚌 搭大眾運輸、節電</button><button class="chip" data-c="-20" data-w="種樹、買在地當季食物">🌳 種樹、吃在地當季食物</button>
+     <button class="chip" data-set="280">⏪ 回到 1880 年</button><button class="chip" data-set="420">📍 回到今天</button></div>
+    <p class="src" id="kLink"></p></div>
+   <div class="card"><p>⬇️ 往下看「<b>氣候變遷帶來的影響</b>」：每一張圖都會跟著你設定的二氧化碳濃度改變。</p></div>
+  </div>
+ </div>
+
+ <h3 style="margin-top:18px">⚠️ 氣候變遷帶來的影響（隨上方的二氧化碳濃度改變）</h3>
+ <div class="card" style="margin-bottom:12px"><p id="kImpHead"></p></div>
+ <div class="impgrid">
+  <div class="card"><h4>🧊 北極的海冰</h4><canvas id="kI1" class="impcv"></canvas><p id="kT1" class="impt"></p></div>
+  <div class="card"><h4>🌊 海平面上升</h4><canvas id="kI2" class="impcv"></canvas><p id="kT2" class="impt"></p></div>
+  <div class="card"><h4>🔥 極端高溫（熱浪）</h4><canvas id="kI3" class="impcv"></canvas><p id="kT3" class="impt"></p></div>
+  <div class="card"><h4>🌧️ 極端降雨、淹水</h4><canvas id="kI4" class="impcv"></canvas><p id="kT4" class="impt"></p></div>
+  <div class="card"><h4>🏜️ 乾旱、水庫乾涸</h4><canvas id="kI5" class="impcv"></canvas><p id="kT5" class="impt"></p></div>
+  <div class="card"><h4>🌀 強烈颱風</h4><canvas id="kI6" class="impcv"></canvas><p id="kT6" class="impt"></p></div>
+ </div>
+ <div class="card" style="margin-top:12px"><h4>🏔️ 冰河融化消退（依課本第 35 頁：秘魯奎爾卡亞冰帽的冰河）</h4><canvas id="kGlacier" style="width:100%;aspect-ratio:1000/380;border-radius:10px;display:block"></canvas><p id="kTG" class="impt"></p></div>
+ <p class="src">數值來源：聯合國政府間氣候變遷專門委員會（IPCC）第六次評估報告（2021）的概略值；北極海冰依美國國家冰雪資料中心的觀測趨勢簡化。圖中「升溫」指和工業革命前（約 1850～1900 年）相比。本頁用簡化模型把二氧化碳換算成升溫，只用來說明「越暖影響越大」，不是精確預測。</p>
+ <h3 style="margin-top:18px">🇹🇼 臺灣也常受到極端天氣影響</h3>
+ <div class="grid">
+  <div class="events">
+   <div class="ev"><h4>2020～2021 百年大旱</h4><p>梅雨季提早結束、夏天沒有颱風侵臺，秋冬到隔年春天雨又很少，發生 1910 年以來最大的乾旱。南化水庫蓄水量一度<b>不到 1%</b>。</p></div>
+   <div class="ev"><h4>2024 最熱的一年</h4><p>全臺年平均氣溫 <b>24.97℃</b>，比百年平均高出約 1.66℃，打破 2020 年的紀錄。</p></div>
+   <div class="ev"><h4>2025 年 7 月底 豪雨</h4><p>7 月 28 日到 8 月 4 日之間，有 7 天達到豪雨以上等級，創下 28 年來紀錄，中南部很多地方淹水。</p></div>
+   <div class="ev"><h4>降雨越來越不平均</h4><p>雨不是太多就是太少：雨太多會淹水、土石沖進水庫；雨太少會缺水。<b>珍惜水資源</b>很重要！</p></div>
+  </div>
+  <div class="card"><h3>☔ 雨量等級：到底有多大的雨？</h3>
+   <div class="ctl"><label>24 小時雨量</label><input type="range" id="kRain" min="0" max="600" step="10" value="120"><output id="kRainv2"></output></div>
+   <p id="kRainv"></p>
+   <div class="chips"><button class="chip" data-r="40">一般的雨</button><button class="chip" data-r="80">大雨</button><button class="chip" data-r="200">豪雨</button><button class="chip" data-r="350">大豪雨</button><button class="chip" data-r="500">超大豪雨</button></div>
+   <canvas id="kRainCv" style="width:100%;aspect-ratio:760/330;display:block;border-radius:10px;margin-top:8px"></canvas>
+   <p id="kRainLife"></p><p id="kRainBottle"></p>
+   <table class="mini"><tr><th>等級（中央氣象署）</th><th>24 小時雨量</th><th>或更短時間</th></tr><tr><td style="color:#f9a825"><b>大雨</b></td><td>80 毫米以上</td><td>1 小時 40 毫米以上</td></tr><tr><td style="color:#ef6c00"><b>豪雨</b></td><td>200 毫米以上</td><td>3 小時 100 毫米以上</td></tr><tr><td style="color:#c62828"><b>大豪雨</b></td><td>350 毫米以上</td><td>3 小時 200 毫米以上</td></tr><tr><td style="color:#6a1b9a"><b>超大豪雨</b></td><td>500 毫米以上</td><td></td></tr></table>
+   <p class="src">1 毫米的雨，表示如果雨水不流走、不滲下去，地上會積 1 毫米深的水；也等於每 1 平方公尺地面接到 1 公升的水。</p></div>
+ </div>
+ <div id="q5"></div>
+</section>
+
+<!-- ===== 老師 ===== -->
+<section class="page teacher" id="st">
+ <div class="card"><h3>👩‍🏫 教學對應表（康軒 115 學年度 六上 自然 第一單元「探索天氣的變化」）</h3>
+ <table><tr><th>學習目標</th><th>對應頁面</th><th>建議操作</th></tr>
+ <tr><td>A 了解水循環</td><td>💧 水循環</td><td>先按「雲」看完整循環；調高氣溫看連鎖反應；點「露」「霜」後做鋼杯實驗（對應課本 1-1 活動）。</td></tr>
+ <tr><td>B 衛星雲圖與地面天氣圖</td><td>🛰️ 雲圖與天氣圖</td><td>切換三種檢視；滑鼠移到地圖上讀氣壓與雲量。</td></tr>
+ <tr><td>C 用雲層分布與變化預測天氣</td><td>🛰️ 活動①、③</td><td>拖動日期滑桿（2/27→2/28）；「預報員挑戰」改用臺灣附近的地圖，共 7 種臺灣常見天氣（東北季風、冷鋒、梅雨、颱風兩種位置、西南氣流、太平洋高壓），判斷 6 個城市，可分組比賽。</td></tr>
+ <tr><td>D 用兩種圖認識天氣現象與鋒面</td><td>🛰️ 活動②</td><td>疊圖滑桿：鋒面位置＝雲帶位置。</td></tr>
+ <tr><td>E 天氣圖符號</td><td>🛰️ 天氣符號圖鑑、天氣符號小測驗</td><td>逐一點選 H、L、等壓線、冷鋒、暖鋒、滯留鋒、囚錮鋒、颱風，地圖會閃爍標示；「天氣符號小測驗」12 題涵蓋全部天氣圖符號與 4 種颱風強度符號。</td></tr>
+ <tr><td>B～E、I～J 真實資料</td><td>📡 真實天氣</td><td>需要網路。播放過去 2 天真實衛星雲圖、過去 3 天地面天氣圖與未來一週預測圖；依「觀察任務」讓學生先預測、隔天驗證；有颱風時顯示颱風消息與路徑潛勢圖。可用 單元一 資料夾的「真實天氣_立即存檔.bat」「真實天氣_設定每天自動存檔.bat」把圖存到電腦，之後切換「本機存檔」離線播放，並用「預測對答案」比較幾天前的預測與實際分析圖。</td></tr>
+ <tr><td>F 冷、暖氣團與鋒面種類</td><td>🌬️ 氣團與鋒面</td><td>「自由實驗」拉動兩個氣團滑桿、拖曳地圖上的 H 和 L，觀察藍色（冷氣團）與橘色（暖氣團）範圍改變，鋒面就在兩色交界；按「重置」回到初始位置。</td></tr>
+ <tr><td>G 冷鋒過境</td><td>🌬️ 情境「冷鋒過境」</td><td>播放後比較測站氣溫；對照課本第 29 頁表格。</td></tr>
+ <tr><td>H 滯留鋒徘徊</td><td>🌬️ 情境「梅雨滯留鋒」</td><td>播放 3 天，觀察累積雨量。</td></tr>
+ <tr><td>I 颱風特徵</td><td>🌀 颱風</td><td>切換雲圖（螺旋雲團、颱風眼）與天氣圖（密集等壓線）。</td></tr>
+ <tr><td>J 颱風路線與強度</td><td>🌀 楊柳颱風重播、颱風實驗室</td><td>重播課本的楊柳颱風；實驗室改變海水溫度與太平洋高氣壓，預測路線。</td></tr>
+ <tr><td>延伸：季風與地方風</td><td>🏔️ 臺灣的風</td><td>用真實海拔資料的 3D 臺灣，配合風向動畫與側面圖：季風成因、東北季風、西南季風、九降風、落山風、焚風、午後雷陣雨、海陸風、山谷風、狹管效應、冬季空氣品質、臺北盆地悶熱。</td></tr>
+ <tr><td>K 氣候變遷趨勢</td><td>🔥 氣候變遷</td><td>讀臺灣年均溫與全球氣溫圖。</td></tr>
+ <tr><td>L 臺灣極端天氣</td><td>🔥 事件卡、雨量等級計</td><td>討論百年大旱、2025 豪雨。</td></tr>
+ <tr><td>M 影響與危機</td><td>🔥 影響示意、地球頁</td><td>調高二氧化碳，看影響等級、冰河，回地球頁看北極海冰。</td></tr>
+ <tr><td>N 二氧化碳與氣溫</td><td>🔥 雙軸圖、溫室效應動畫</td><td>滑鼠移到圖上比較兩條線；調整二氧化碳看溫度計。</td></tr></table></div>
+ <div class="card" style="margin-top:12px"><h3>🔗 跨頁「連環影響」</h3><p>氣候變遷頁的二氧化碳濃度是全站共用的：調高後，<b>水循環頁</b>的地面氣溫會加上暖化幅度（蒸發變多）、<b>颱風頁</b>的海水溫度會提高（颱風更容易增強）、<b>地球頁</b>的北極海冰會縮小。每一頁右側的「連鎖反應」條會依學生的操作，一步一步顯示因果關係。</p></div>
+ <div class="card" style="margin-top:12px"><h3>⚠️ 使用前請注意</h3><ul>
+  <li>本網頁中的天氣圖、雲圖、颱風實驗室、溫室效應與影響等級都是<b>簡化的教學模型</b>，用來說明因果關係，不是真正的天氣預報或氣候預測。</li>
+  <li>「看雲圖猜天氣」「兩種圖比一比」「冷鋒過境」「梅雨」依課本情境重新模擬繪製，不是當天的真實雲圖；上課時建議搭配課本圖片或中央氣象署網站的真實圖資。</li>
+  <li>楊柳颱風路徑依公開報導整理為簡化示意；精確資料請查中央氣象署颱風資料庫（編號 202511）。</li>
+  <li>全球氣溫與二氧化碳為真實觀測資料（年平均）。臺灣年均溫曲線為趨勢示意，僅 2020、2024 兩點與百年平均為氣象署公布數值。</li>
+  <li>整個網頁是單一檔案，除了「📡 真實天氣」頁以外都不需網路；建議使用 Chrome 或 Edge。</li><li>「📡 真實天氣」頁會從中央氣象署網站讀取圖片清單與圖片（衛星雲圖保留約 2 天、地面天氣圖約 3 天、一週預測 8 張）。若學校網路擋住氣象署網站或氣象署改版，頁面會顯示提示，其他頁面不受影響。</li></ul></div>
+ <div class="card" style="margin-top:12px"><h3>📚 資料來源</h3><ul class="src">
+  <li>康軒版 115 學年度 國小自然 六上 第一單元 教師手冊（教學篇）、活動架構圖、重點整理</li>
+  <li>中央氣象署：颱風資料庫、雨量分級定義、2024 年氣候新聞稿</li>
+  <li>臺灣氣候變遷推估資訊與調適知識平台（TCCIP）</li>
+  <li>美國航太總署戈達德太空研究所全球地表溫度資料（GISTEMP v4）；美國海洋暨大氣總署全球監測實驗室 夏威夷茂納羅亞觀測站二氧化碳年平均</li>
+  <li>海岸線：自然地球（Natural Earth）公開地圖資料；3D 繪圖：three.js（MIT 授權）</li></ul></div>
+</section>
+<div class="foot">本網頁為教學用互動模擬，簡化模型僅供理解概念。</div>
+</main>
+<script>/*THREE*/</script>
+<script>/*APP*/</script>
+</body>
+</html>
