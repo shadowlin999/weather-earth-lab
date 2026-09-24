@@ -1,9 +1,31 @@
 /* ===== 主程式：組裝各單元 ===== */
 let current='s0';
 const inited={};
-function show(p){current=p;$$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));$$('.page').forEach(s=>s.classList.toggle('on',s.id===p));
-  initPage(p);setTimeout(()=>{window.dispatchEvent(new Event('resize'));},30);window.scrollTo({top:0});}
+function show(p){current=p;$$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));$$('#menuList button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));$$('.page').forEach(s=>s.classList.toggle('on',s.id===p));
+  closeMenu();initPage(p);leanPass(p);setTimeout(()=>{window.dispatchEvent(new Event('resize'));leanPass(p);},30);window.scrollTo({top:0});}
 $$('#nav button').forEach(b=>b.onclick=()=>show(b.dataset.p));
+
+/* ---- 單元選單（平板／手機：☰ 選單元） ---- */
+$$('#nav button').forEach(b=>{const t=b.textContent.trim();const sp=t.indexOf(' ');
+  const mb=el('button',{'data-p':b.dataset.p});mb.innerHTML=`<span class="e">${t.slice(0,sp)}</span><span>${t.slice(sp+1)}</span>`;
+  mb.onclick=()=>show(b.dataset.p);$('#menuList').appendChild(mb);});
+function openMenu(){$('#menuMask').classList.add('on');}
+function closeMenu(){$('#menuMask').classList.remove('on');}
+$$('#menuList button').forEach(b=>b.classList.toggle('on',b.dataset.p===current));
+$('#menuBtn').onclick=openMenu;$('#menuClose').onclick=closeMenu;
+$('#menuMask').onclick=e=>{if(e.target.id==='menuMask')closeMenu();};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu();});
+
+/* ---- 說明文字預設收合（平板）：點一下展開 ---- */
+const LEAN_IDS=['wInfo','cInfo','fInfo','tInfo','wtInfo','rCmp'];
+function leanPass(p){const sec=document.getElementById(p);if(!sec)return;
+  sec.querySelectorAll('.card').forEach(c=>{
+    if(c.classList.contains('lean')||c.dataset.nolean)return;
+    if(LEAN_IDS.includes(c.id)){c.classList.add('lean');return;}
+    if(c.querySelector('input,button,canvas,select,textarea,.chips'))return;
+    if(c.textContent.trim().length>80)c.classList.add('lean');});}
+document.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest('.card.lean');
+  if(c&&!e.target.closest('button,a,input,select'))c.classList.toggle('open');});
 $('#gCo2').onclick=()=>show('s5');
 function updG(){$('#gCo2').textContent=`🏭 二氧化碳 ${Math.round(G.co2)} ppm`;$('#gTmp').textContent=`🌡️ 全球平均 ${G.temp.toFixed(1)}℃`;}
 G.on(updG);updG();

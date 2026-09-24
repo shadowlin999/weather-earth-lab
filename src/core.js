@@ -43,8 +43,18 @@ function makeChain(box){
 /* ===== 小測驗 ===== */
 const QuizScore={};
 function makeQuiz(box,id,qs,title='✏️ 小測驗'){
+  const outer=box;
   box.classList.add('quiz');
-  box.innerHTML=`<h3>${title}</h3>`;
+  const wasOpen=box.classList.contains('qopen');
+  box.innerHTML='';
+  const tg=el('button',{class:'btn qtoggle'});
+  const body=el('div',{class:'qbody'});
+  box.append(tg,body);
+  const syncT=()=>{tg.textContent=(outer.classList.contains('qopen')?'▴ 收起':'▶ 開始')+title.replace(/^✏️\s*/,'　')};
+  tg.onclick=()=>{outer.classList.toggle('qopen');syncT();};
+  if(wasOpen||!matchMedia('(max-width:1100px)').matches)outer.classList.add('qopen');
+  syncT();
+  box=body;
   QuizScore[id]={n:qs.length,ok:0,done:0};
   qs.forEach((q,qi)=>{
     const card=el('div',{class:'q'});
@@ -67,7 +77,7 @@ function makeQuiz(box,id,qs,title='✏️ 小測驗'){
     card.append(opts,fb);box.appendChild(card);
   });
   const rs=el('button',{class:'btn small ghost'},'重新作答');
-  rs.onclick=()=>{makeQuiz(box,id,qs,title);updateScore();};
+  rs.onclick=()=>{makeQuiz(outer,id,qs,title);updateScore();};
   box.appendChild(rs);
 }
 function updateScore(){let n=0,ok=0,d=0;for(const k in QuizScore){n+=QuizScore[k].n;ok+=QuizScore[k].ok;d+=QuizScore[k].done;}

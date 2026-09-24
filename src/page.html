@@ -89,6 +89,65 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
 .tyc{background:var(--chip);border-radius:10px;padding:8px 10px;margin:6px 0}.tyc p{margin:4px 0;font-size:15px}figure{margin:8px 0}figure img{width:100%;max-width:720px;border-radius:10px}figcaption{font-size:13px;color:var(--ink2)}
 .tasks li{margin:6px 0}.impgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}.impcv{width:100%;aspect-ratio:320/190;display:block;border-radius:10px}.impt{font-size:15px;margin:6px 0 0}.wt-host{height:min(66vh,620px);position:relative;background:#9cc9ee;touch-action:none}.wt-host canvas{display:block}.wlabels{position:absolute;inset:0;pointer-events:none}.wl{position:absolute;transform:translate(-50%,-120%);font-size:13px;color:#fff;background:rgba(0,0,0,.45);padding:0 6px;border-radius:6px;white-space:nowrap}.wl.hl{background:#e8590c;font-weight:bold;font-size:15px}.wtg{margin:4px 0 8px}.wtg>b{font-size:14px;color:var(--ink2)}.tyt img{width:96px;min-width:96px;height:auto}.tyt td:last-child{text-align:left}.tyt td:nth-child(2){white-space:nowrap}.opt img,.qt img{width:110px;display:block;border:1px solid var(--line);border-radius:6px;background:#fff}.qt img{margin:6px 0}.tyt td{vertical-align:middle}.chip small{font-size:12px;opacity:.85}.sel{font-size:16px;padding:4px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-family:inherit}
 .bigq{font-size:18px;font-weight:bold;color:var(--accent)}
+
+/* ===== 平板／觸控介面（≤1100px：圖固定在上方、單元改成選單） ===== */
+#menuBtn{display:none}
+#menuMask{display:none;position:fixed;inset:0;background:rgba(6,14,26,.75);z-index:60;overflow:auto;padding:12px}
+#menuMask.on{display:block}
+#menuCard{background:var(--card);border-radius:18px;padding:16px;max-width:700px;margin:24px auto}
+#menuCard h3{margin:0 0 6px;font-size:20px}
+#menuList{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+#menuList button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:14px 6px;min-height:92px;font-size:17px;font-family:inherit;border:2px solid var(--line);background:var(--chip);color:var(--ink);border-radius:16px;cursor:pointer;line-height:1.25}
+#menuList button.on{border-color:var(--accent);background:var(--accent);color:#fff;font-weight:bold}
+#menuList .e{font-size:32px}
+.quiz .qbody{display:none}
+.quiz.qopen .qbody{display:block}
+.quiz>.qtoggle{width:100%;text-align:center}
+@media (max-width:1100px){
+ header{position:static;padding:6px 12px}
+ nav{display:none}
+ h1{font-size:18px}h1 small{display:block;margin:2px 0 0;font-size:13px}
+ .gstat{margin:4px 0 0;font-size:13px;width:100%}
+ #menuBtn{display:flex;align-items:center;gap:6px;position:fixed;right:14px;bottom:14px;z-index:40;background:var(--accent);color:#fff;border:0;border-radius:30px;padding:14px 22px;font-size:17px;font-weight:bold;font-family:inherit;box-shadow:0 6px 18px rgba(0,0,0,.3);cursor:pointer}
+ main{padding:6px 10px 96px}
+ .goal{display:none}
+ .card,.quiz{border:0;box-shadow:0 1px 4px rgba(0,0,0,.1);padding:10px 12px}
+ .ev{border:0;border-left:6px solid var(--accent2);box-shadow:0 1px 4px rgba(0,0,0,.1)}
+ .chain{border-style:solid;border-color:var(--line)}
+ .chip,.btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:8px 16px}
+ .btn.small{min-height:38px}
+ .opt{min-height:44px}
+ .sym{min-height:64px;min-width:78px}
+ input[type=range]{height:40px}
+ .stage{position:sticky;top:0;z-index:6;box-shadow:0 8px 16px rgba(0,0,0,.28)}
+ .card.lean{position:relative;max-height:8.4em;overflow:hidden;cursor:pointer}
+ .card.lean::after{content:'▾ 點一下看說明';position:absolute;left:0;right:0;bottom:0;text-align:center;font-size:14px;color:var(--accent);padding:16px 0 4px;background:linear-gradient(to bottom,rgba(0,0,0,0),var(--card) 60%)}
+ .card.lean.open{max-height:none}
+ .card.lean.open::after{content:''}
+}
+/* 直式（或較窄）：單欄，圖固定在最上方，操作區在下方捲動 */
+@media (max-width:1000px){
+ .grid{grid-template-columns:1fr;gap:10px}
+ .grid>div:not(.panel):not(.card):not(.stage){display:contents}
+ .grid>.stage{order:0}
+ .grid>.panel{order:1}
+ .grid>.card,.grid>div>.card{order:2}
+ .two{grid-template-columns:1fr}
+ .stage{border-radius:0 0 16px 16px;display:flex;align-items:center;justify-content:center;max-height:46vh}
+ .stage canvas{height:46vh;width:auto;max-width:100%;margin:0 auto}
+ .globe-host,.wt-host{height:46vh;width:100%}
+}
+@media (max-width:1000px) and (orientation:landscape){
+ .stage{max-height:62vh}
+ .stage canvas{height:62vh}
+ .globe-host,.wt-host{height:62vh}
+}
+/* 橫式平板：左邊的圖固定、右側操作區捲動 */
+@media (min-width:1001px) and (max-width:1100px){
+ .grid{grid-template-columns:minmax(0,1.45fr) minmax(300px,1fr);gap:10px}
+ .grid>.stage,.grid>div:not(.panel):not(.card){position:sticky;top:0;align-self:start;max-height:96vh;overflow:auto;z-index:6}
+ .globe-host,.wt-host{height:62vh}
+}
 </style>
 </head>
 <body>
@@ -99,6 +158,8 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
   <button data-p="s0" class="on">🌍 地球</button><button data-p="s1">💧 水循環</button><button data-p="s2">🛰️ 雲圖與天氣圖</button><button data-p="sr">📡 真實天氣</button><button data-p="s3">🌬️ 氣團與鋒面</button><button data-p="s4">🌀 颱風</button><button data-p="sw">🏔️ 臺灣的風</button><button data-p="s5">🔥 氣候變遷</button><button data-p="st">👩‍🏫 老師看這裡</button>
  </nav>
 </header>
+<button id="menuBtn">☰ 選單元</button>
+<div id="menuMask"><div id="menuCard"><h3>選擇單元</h3><div id="menuList"></div><button class="btn ghost" id="menuClose" style="width:100%">關閉</button></div></div>
 <main>
 <!-- ===== 0 地球 ===== -->
 <section class="page on" id="s0">
@@ -205,10 +266,7 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
  </div>
  <div class="card" id="rCmp" style="margin-top:14px"></div>
  <div class="card" id="rTy" style="margin-top:14px"></div>
- <div class="card" style="margin-top:14px"><h3>💾 把真實天氣圖存到電腦（老師用）</h3>
-  <p>氣象署網站只保留最近 2～3 天的圖。<b>單元一</b> 資料夾裡有三個檔案，按兩下就能執行（需要網路）：</p>
-  <table class="mini"><tr><th>檔案</th><th>作用</th></tr><tr><td>真實天氣_立即存檔.bat</td><td>馬上下載氣象署目前保留的圖，已存過的不會重複下載</td></tr><tr><td>真實天氣_設定每天自動存檔.bat</td><td>設定電腦每天 12:30 自動存一次（當時沒開機，下次開機會補做），並先存一次</td></tr><tr><td>真實天氣_取消自動存檔.bat</td><td>取消每天自動存檔</td></tr></table>
-  <p class="src">圖片存在「單元一\真實天氣存檔」資料夾，約每天 15 MB。存下來後，上面切換到「💾 本機存檔」就能在沒網路時播放、回顧以前的天氣，並用「預測對答案」比較預測和實際。</p></div>
+ <p class="src">💾 老師：把真實天氣圖存到電腦、設定每天自動存檔的說明，請看「👩‍🏫 老師看這裡」頁。</p>
  <p class="src">資料來源：交通部中央氣象署全球資訊網（衛星雲圖、地面天氣圖、一週天氣預測圖、颱風消息）。本頁每次開啟時從氣象署網站讀取最新圖片，需要網路。</p>
 </section>
 
@@ -369,6 +427,13 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
  <tr><td>L 臺灣極端天氣</td><td>🔥 事件卡、雨量等級計</td><td>討論百年大旱、2025 豪雨。</td></tr>
  <tr><td>M 影響與危機</td><td>🔥 影響示意、地球頁</td><td>調高二氧化碳，看影響等級、冰河，回地球頁看北極海冰。</td></tr>
  <tr><td>N 二氧化碳與氣溫</td><td>🔥 雙軸圖、溫室效應動畫</td><td>滑鼠移到圖上比較兩條線；調整二氧化碳看溫度計。</td></tr></table></div>
+ <div class="card" style="margin-top:12px"><h3>📱 平板／iPad 操作提示</h3><ul>
+  <li>螢幕寬度小於 1100 像素（平板、iPad、手機）時，上方的單元列會收成右下角的 <b>☰ 選單元</b> 按鈕，點一下會跳出大圖示的單元選單。</li>
+  <li><b>圖固定在上方</b>：主畫面（地球、天氣圖、3D 臺灣…）會黏在螢幕上方，往下捲動調整滑桿時仍看得到畫面變化。橫式（橫著拿）時圖在左邊固定、操作區在右邊捲動。</li>
+  <li><b>說明文字預設收合</b>：較長的說明只顯示前幾行，點一下卡片就展開，再點一下收合。</li>
+  <li><b>小測驗改成按鈕叫出</b>：每一頁最下方的「▶ 開始小測驗」按鈕按下去才會出現題目，可以留到最後再做。</li>
+  <li>按鈕、選項都放大到手指好按的尺寸；地圖上拖曳 H、L 或旋轉 3D 地球時不會誤捲動頁面。</li>
+  <li>電腦（寬螢幕）維持原本的上方單元列、左右兩欄與展開的測驗，不受影響。</li></ul></div>
  <div class="card" style="margin-top:12px"><h3>🔗 跨頁「連環影響」</h3><p>氣候變遷頁的二氧化碳濃度是全站共用的：調高後，<b>水循環頁</b>的地面氣溫會加上暖化幅度（蒸發變多）、<b>颱風頁</b>的海水溫度會提高（颱風更容易增強）、<b>地球頁</b>的北極海冰會縮小。每一頁右側的「連鎖反應」條會依學生的操作，一步一步顯示因果關係。</p></div>
  <div class="card" style="margin-top:12px"><h3>⚠️ 使用前請注意</h3><ul>
   <li>本網頁中的天氣圖、雲圖、颱風實驗室、溫室效應與影響等級都是<b>簡化的教學模型</b>，用來說明因果關係，不是真正的天氣預報或氣候預測。</li>
@@ -376,6 +441,10 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
   <li>楊柳颱風路徑依公開報導整理為簡化示意；精確資料請查中央氣象署颱風資料庫（編號 202511）。</li>
   <li>全球氣溫與二氧化碳為真實觀測資料（年平均）。臺灣年均溫曲線為趨勢示意，僅 2020、2024 兩點與百年平均為氣象署公布數值。</li>
   <li>整個網頁是單一檔案，除了「📡 真實天氣」頁以外都不需網路；建議使用 Chrome 或 Edge。</li><li>「📡 真實天氣」頁會從中央氣象署網站讀取圖片清單與圖片（衛星雲圖保留約 2 天、地面天氣圖約 3 天、一週預測 8 張）。若學校網路擋住氣象署網站或氣象署改版，頁面會顯示提示，其他頁面不受影響。</li></ul></div>
+ <div class="card" style="margin-top:12px"><h3>💾 把真實天氣圖存到電腦（老師用）</h3>
+  <p>氣象署網站只保留最近 2～3 天的圖。<b>單元一</b> 資料夾裡有三個檔案，按兩下就能執行（需要網路）：</p>
+  <table class="mini"><tr><th>檔案</th><th>作用</th></tr><tr><td>真實天氣_立即存檔.bat</td><td>馬上下載氣象署目前保留的圖，已存過的不會重複下載</td></tr><tr><td>真實天氣_設定每天自動存檔.bat</td><td>設定電腦每天 12:30 自動存一次（當時沒開機，下次開機會補做），並先存一次</td></tr><tr><td>真實天氣_取消自動存檔.bat</td><td>取消每天自動存檔</td></tr></table>
+  <p class="src">圖片存在「單元一\真實天氣存檔」資料夾，約每天 15 MB。存下來後，上面切換到「💾 本機存檔」就能在沒網路時播放、回顧以前的天氣，並用「預測對答案」比較預測和實際。</p></div>
  <div class="card" style="margin-top:12px"><h3>📚 資料來源</h3><ul class="src">
   <li>康軒版 115 學年度 國小自然 六上 第一單元 教師手冊（教學篇）、活動架構圖、重點整理</li>
   <li>中央氣象署：颱風資料庫、雨量分級定義、2024 年氣候新聞稿</li>
