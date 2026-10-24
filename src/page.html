@@ -142,6 +142,24 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
  .stage canvas{height:62vh}
  .globe-host,.wt-host{height:62vh}
 }
+/* 直式（單欄）：操作按鈕緊接在圖下面，連鎖反應和長說明往後放，按鈕和圖才會在同一個畫面 */
+@media (max-width:1000px){
+ .panel>[id$=Chain]{order:5}
+ .panel>.card.lean{order:6}
+}
+/* 手機（直式窄螢幕）：標題列精簡、圖矮一點、選單鈕變小 */
+@media (max-width:600px){
+ h1{font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}h1 small{display:none}
+ .gstat{flex-wrap:nowrap;overflow-x:auto;gap:6px;font-size:12px;padding-bottom:2px;scrollbar-width:none}.gstat span{white-space:nowrap;padding:1px 8px}
+ .stage{max-height:40vh}.stage canvas{height:40vh}.globe-host,.wt-host{height:40vh}
+ #menuBtn{padding:10px 16px;font-size:15px;right:10px;bottom:10px;opacity:.94}
+ main{padding-bottom:84px}
+ .wl{font-size:12px}.wl.hl{font-size:13px}
+ .hint{font-size:12px;left:8px;bottom:6px}
+}
+/* 提示文字：有滑鼠的電腦顯示滑鼠操作，平板／手機顯示觸控操作 */
+.t-only{display:none}
+@media (hover:none),(pointer:coarse){.m-only{display:none}.t-only{display:inline}}
 /* 橫式平板：左邊的圖固定、右側操作區捲動 */
 @media (min-width:1001px) and (max-width:1100px){
  .grid{grid-template-columns:minmax(0,1.45fr) minmax(300px,1fr);gap:10px}
@@ -165,7 +183,7 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
 <section class="page on" id="s0">
  <div class="goal"><span>先認識舞台：<b>天氣發生在地球的大氣層裡</b>，而天氣變化的主角是 <b>水</b></span></div>
  <div class="grid">
-  <div class="stage"><div class="globe-host" id="globeHost"><div class="hint">🖱️ 拖曳旋轉地球｜滾輪放大縮小</div></div></div>
+  <div class="stage"><div class="globe-host" id="globeHost"><div class="hint"><span class="m-only">🖱️ 拖曳旋轉地球｜滾輪放大縮小</span><span class="t-only">👆 單指拖曳旋轉地球｜兩指開合放大縮小</span></div></div></div>
   <div class="panel">
    <div class="card"><h3>這就是我們的地球</h3>
     <p>白色一團一團的是<b>雲</b>，藍色的是<b>海洋</b>（約占地球表面的七成）。雲會一直移動、變化，這就是天氣在改變。</p>
@@ -222,7 +240,7 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
    </div>
    <div class="card" id="cInfo"></div>
    <div class="card"><h3>📖 天氣符號圖鑑（點一下）</h3><div class="chips" id="cSym"></div></div>
-   <div class="card"><p class="src">🖱️ 把滑鼠移到地圖上，可以看到那個位置的<b>氣壓</b>和<b>雲量</b>。</p></div>
+   <div class="card"><p class="src"><span class="m-only">🖱️ 把滑鼠移到地圖上</span><span class="t-only">👆 用手指點一下地圖</span>，可以看到那個位置的<b>氣壓</b>和<b>雲量</b>。</p></div>
   </div>
  </div>
  <div id="q2"></div>
@@ -338,7 +356,7 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
  <div class="goal"><span>季風的成因與影響</span><span>臺灣的地方風：九降風、落山風、焚風</span><span>熱對流、海陸風、山谷風</span><span>地形造成的天氣差異</span></div>
  <div class="grid">
   <div>
-   <div class="stage"><div id="wtHost" class="wt-host"><div class="hint">🖱️ 拖曳旋轉｜滾輪放大縮小｜按住 Shift 拖曳可平移</div></div><canvas id="wtCause" style="display:none;aspect-ratio:800/560"></canvas></div>
+   <div class="stage"><div id="wtHost" class="wt-host"><div class="hint"><span class="m-only">🖱️ 拖曳旋轉｜滾輪放大縮小｜按住 Shift 拖曳可平移</span><span class="t-only">👆 單指拖曳旋轉｜兩指開合放大縮小</span></div></div><canvas id="wtCause" style="display:none;aspect-ratio:800/560"></canvas></div>
    <div class="card" id="wtLegend" style="margin-top:8px"><span class="src" id="wtLegendTxt"></span>　<span class="src">地形：臺灣陸域環境因子資料集 1 公里網格平均海拔（陳宛均等，2020，CC BY 4.0），高度放大 5 倍；中國大陸地形為示意。</span></div>
    <div class="card" id="wtProfCard" style="margin-top:12px"><h3>✂️ 把山切開來看（側面圖）</h3><canvas id="wtProf" style="width:100%;aspect-ratio:800/240;display:block;border-radius:10px"></canvas></div>
   </div>
@@ -421,7 +439,7 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
  <div class="card"><h3>👩‍🏫 教學對應表（康軒 115 學年度 六上 自然 第一單元「探索天氣的變化」）</h3>
  <table><tr><th>學習目標</th><th>對應頁面</th><th>建議操作</th></tr>
  <tr><td>A 了解水循環</td><td>💧 水循環</td><td>先按「雲」看完整循環；調高氣溫看連鎖反應；點「露」「霜」後做鋼杯實驗（對應課本 1-1 活動）。</td></tr>
- <tr><td>B 衛星雲圖與地面天氣圖</td><td>🛰️ 雲圖與天氣圖</td><td>切換三種檢視；滑鼠移到地圖上讀氣壓與雲量。</td></tr>
+ <tr><td>B 衛星雲圖與地面天氣圖</td><td>🛰️ 雲圖與天氣圖</td><td>切換三種檢視；滑鼠移到地圖上（平板：點一下地圖）讀氣壓與雲量。</td></tr>
  <tr><td>C 用雲層分布與變化預測天氣</td><td>🛰️ 活動①、③</td><td>拖動日期滑桿（2/27→2/28）；「預報員挑戰」改用臺灣附近的地圖，共 7 種臺灣常見天氣（東北季風、冷鋒、梅雨、颱風兩種位置、西南氣流、太平洋高壓），判斷 6 個城市，可分組比賽。</td></tr>
  <tr><td>D 用兩種圖認識天氣現象與鋒面</td><td>🛰️ 活動②</td><td>疊圖滑桿：鋒面位置＝雲帶位置。</td></tr>
  <tr><td>E 天氣圖符號</td><td>🛰️ 天氣符號圖鑑、天氣符號小測驗</td><td>逐一點選 H、L、等壓線、冷鋒、暖鋒、滯留鋒、囚錮鋒、颱風，地圖會閃爍標示；「天氣符號小測驗」12 題涵蓋全部天氣圖符號與 4 種颱風強度符號。</td></tr>
@@ -435,7 +453,7 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
  <tr><td>K 氣候變遷趨勢</td><td>🔥 氣候變遷</td><td>讀臺灣年均溫與全球氣溫圖。</td></tr>
  <tr><td>L 臺灣極端天氣</td><td>🔥 事件卡、雨量等級計</td><td>討論百年大旱、2025 豪雨。</td></tr>
  <tr><td>M 影響與危機</td><td>🔥 影響示意、地球頁</td><td>調高二氧化碳，看影響等級、冰河，回地球頁看北極海冰。</td></tr>
- <tr><td>N 二氧化碳與氣溫</td><td>🔥 雙軸圖、溫室效應動畫</td><td>滑鼠移到圖上比較兩條線；調整二氧化碳看溫度計。</td></tr></table></div>
+ <tr><td>N 二氧化碳與氣溫</td><td>🔥 雙軸圖、溫室效應動畫</td><td>滑鼠移到圖上（平板：點一下圖）比較兩條線；調整二氧化碳看溫度計。</td></tr></table></div>
  <div class="card" style="margin-top:12px"><h3>📱 平板／iPad 操作提示</h3><ul>
   <li>螢幕寬度小於 1100 像素（平板、iPad、手機）時，上方的單元列會收成右下角的 <b>☰ 選單元</b> 按鈕，點一下會跳出大圖示的單元選單。</li>
   <li><b>圖固定在上方</b>：主畫面（地球、天氣圖、3D 臺灣…）會黏在螢幕上方，往下捲動調整滑桿時仍看得到畫面變化。橫式（橫著拿）時圖在左邊固定、操作區在右邊捲動。</li>

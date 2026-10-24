@@ -5,7 +5,18 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const lerp=(a,b,t)=>a+(b-a)*t;
 const smooth=t=>t*t*(3-2*t);
 function el(tag,attrs={},html=''){const e=document.createElement(tag);for(const k in attrs){if(k==='class')e.className=attrs[k];else if(k.startsWith('on'))e.addEventListener(k.slice(2),attrs[k]);else e.setAttribute(k,attrs[k]);}if(html)e.innerHTML=html;return e;}
-function fitCanvas(cv){const r=cv.getBoundingClientRect();const d=Math.min(window.devicePixelRatio||1,2);const w=Math.max(10,Math.round(r.width*d)),h=Math.max(10,Math.round(r.height*d));if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;return true;}return false;}
+const TOUCH=matchMedia('(hover:none),(pointer:coarse)').matches;
+function fitCanvas(cv){const r=cv.getBoundingClientRect();const d=Math.min(window.devicePixelRatio||1,2);const w=Math.max(10,Math.round(r.width*d)),h=Math.max(10,Math.round(r.height*d));
+  cv._minFont=r.width>=200&&(r.width<640||TOUCH)?12*d:0; // 手機、平板：圖上的字至少 12px；有滑鼠的電腦維持原樣
+  if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;return true;}return false;}
+(()=>{const P=CanvasRenderingContext2D.prototype,D=Object.getOwnPropertyDescriptor(P,'font');if(!D||!D.set)return;
+  Object.defineProperty(P,'font',{get:D.get,set(v){let m=this.canvas&&this.canvas._minFont;if(m){const t=this.getTransform();m/=Math.hypot(t.a,t.b)||1; /* 換算成目前座標縮放下的大小，畫面上才會剛好是 12px */v=String(v).replace(/([\d.]+)px/,(a,n)=>Math.max(+n,m)+'px');}D.set.call(this,v);},configurable:true});})();
+// 觸控兩指開合縮放：回傳的物件 active 為 true 時代表正在縮放（拖曳旋轉要暫停）
+function addPinch(el,cb){const pts=new Map(),st={active:false};let d0=0;const dist=()=>{const[a,b]=[...pts.values()];return Math.hypot(a[0]-b[0],a[1]-b[1]);};
+  el.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')return;pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size===2){st.active=true;d0=dist();}});
+  el.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,[e.clientX,e.clientY]);if(st.active&&pts.size>=2){const d=dist();if(d0>0&&d>0)cb(d0/d);d0=d;}});
+  const up=e=>{pts.delete(e.pointerId);if(pts.size<2)st.active=false;};el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
+  return st;}
 function decodeRings(enc,q){return enc.map(a=>{const r=[];let x=0,y=0;for(let i=0;i<a.length;i+=2){x+=a[i];y+=a[i+1];r.push([x/q,y/q]);}return r;});}
 
 /* ===== 雜訊（產生雲） ===== */
@@ -98,6 +109,8 @@ class WeatherMap{
     this.cloudCv=document.createElement('canvas');
     canvas.addEventListener('mousemove',e=>{const r=canvas.getBoundingClientRect();this.hover=[(e.clientX-r.left)/r.width*canvas.width,(e.clientY-r.top)/r.height*canvas.height];});
     canvas.addEventListener('mouseleave',()=>this.hover=null);
+    // 平板：手指點一下顯示該位置的氣壓與雲量，3 秒後自動消失
+    canvas.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')return;const r=canvas.getBoundingClientRect();this.hover=[(e.clientX-r.left)/r.width*canvas.width,(e.clientY-r.top)/r.height*canvas.height];clearTimeout(this._hoverT);this._hoverT=setTimeout(()=>this.hover=null,3000);});
     this.resize();
   }
   resize(){
