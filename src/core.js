@@ -10,7 +10,7 @@ function fitCanvas(cv){const r=cv.getBoundingClientRect();const d=Math.min(windo
   cv._minFont=r.width>=200&&(r.width<640||TOUCH)?12*d:0; // 手機、平板：圖上的字至少 12px；有滑鼠的電腦維持原樣
   if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;return true;}return false;}
 (()=>{const P=CanvasRenderingContext2D.prototype,D=Object.getOwnPropertyDescriptor(P,'font');if(!D||!D.set)return;
-  Object.defineProperty(P,'font',{get:D.get,set(v){const m=this.canvas&&this.canvas._minFont;if(m)v=String(v).replace(/([\d.]+)px/,(a,n)=>Math.max(+n,m)+'px');D.set.call(this,v);},configurable:true});})();
+  Object.defineProperty(P,'font',{get:D.get,set(v){let m=this.canvas&&this.canvas._minFont;if(m){const t=this.getTransform();m/=Math.hypot(t.a,t.b)||1; /* 換算成目前座標縮放下的大小，畫面上才會剛好是 12px */v=String(v).replace(/([\d.]+)px/,(a,n)=>Math.max(+n,m)+'px');}D.set.call(this,v);},configurable:true});})();
 // 觸控兩指開合縮放：回傳的物件 active 為 true 時代表正在縮放（拖曳旋轉要暫停）
 function addPinch(el,cb){const pts=new Map(),st={active:false};let d0=0;const dist=()=>{const[a,b]=[...pts.values()];return Math.hypot(a[0]-b[0],a[1]-b[1]);};
   el.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')return;pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size===2){st.active=true;d0=dist();}});

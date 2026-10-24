@@ -158,8 +158,8 @@ const LeeExplain=(()=>{
   let cv,ctx,st=1,T=0,auto=false,autoT=0;
   const TXT={
     1:['① 颱風的風從西邊吹過臺灣','薔琵在臺灣<b>東北方</b>的海上，颱風的風是<b>逆時針</b>旋轉的。這時候吹到臺灣的是<b>從西邊來的風</b>，風必須翻過高高的<b>中央山脈</b>，才能到達花蓮、臺東。'],
-    2:['② 爬山：越高越冷，水氣變成雨','空氣沿著山坡往上爬，<b>越高越冷</b>（每升高 100 公尺約冷 0.6℃）。空氣裡的水蒸氣遇冷凝結成雲，在山的<b>西邊</b>下雨，空氣裡的水分就<b>變少</b>了。'],
-    3:['③ 下山：越往下越熱，變成焚風','翻過山頂後，<b>乾燥</b>的空氣沿著山坡往下衝，每下降 100 公尺約<b>熱 1℃</b>，比爬山時變冷得還多。所以到了東部山腳，就變成<b>又熱又乾的焚風</b>。薔琵經過時，臺東成功在<b>半夜</b>測到 <b>39.3℃</b>！'],
+    2:['② 爬山：越高越冷，水氣變成雨','空氣沿著山坡往上爬，<b>越高越冷</b>（每升高 100 公尺約冷 0.6℃）。空氣裡的水蒸氣遇冷凝結成雲，在山的<b>西邊</b>下雨，空氣裡的水分就<b>變少</b>了。<br><small>（圖上小圓點的顏色：藍＝冷、紅＝熱）</small>'],
+    3:['③ 下山：越往下越熱，變成焚風','翻過山頂後，<b>乾燥</b>的空氣沿著山坡往下衝，每下降 100 公尺約<b>熱 1℃</b>，比爬山時變冷得還多。所以到了東部山腳，就變成<b>又熱又乾的焚風</b>。薔琵經過時，臺東成功在<b>半夜</b>測到 <b>39.3℃</b>！<br><small>（圖上小圓點的顏色：藍＝冷、紅＝熱）</small>'],
     4:['④ 背風低壓把颱風拉過來','下山的空氣<b>又熱又輕</b>，花東沿海的氣壓就變低，形成一個小小的<b>背風低壓</b>（L）。它像<b>吸塵器</b>一樣把颱風中心往西南拉。這時太平洋高氣壓的<b>推力剛好很弱</b>，颱風就被拉過來，在宜蘭外海<b>繞了一圈</b>才離開。2024 年的凱米颱風也發生過類似的打轉。']};
   const CH={1:[{i:'🌀',t:'颱風在東北方、逆時針轉'},{i:'➡️',t:'臺灣吹西風'},{i:'⛰️',t:'風要翻過中央山脈'}],
     2:[{i:'⬆️',t:'空氣爬山'},{i:'🥶',t:'越高越冷',d:'down'},{i:'🌧️',t:'西邊下雨、水分變少',d:'down'}],
@@ -204,7 +204,7 @@ const LeeExplain=(()=>{
     ctx.fillStyle='#2f6fa8';ctx.fillRect(0,235,110,65);ctx.fillRect(700,235,100,65);
     ctx.beginPath();ctx.moveTo(110,235);for(let x=110;x<=700;x+=4)ctx.lineTo(sx(x),sy(G(x)));ctx.lineTo(700,235);ctx.lineTo(700,300);ctx.lineTo(110,300);ctx.closePath();
     const tg=ctx.createLinearGradient(0,80,0,235);tg.addColorStop(0,'#bdb6a8');tg.addColorStop(0.5,'#7b8a4f');tg.addColorStop(1,'#5e9a45');ctx.fillStyle=tg;ctx.fill();
-    ctx.fillStyle='#333';ctx.font='13px sans-serif';ctx.fillText('西（臺灣海峽）',6,292);ctx.textAlign='right';ctx.fillText('東（臺東 成功）',794,292);ctx.textAlign='left';
+    ctx.fillStyle='#fff';ctx.font='13px sans-serif';ctx.fillText('西',8,258);ctx.textAlign='right';ctx.fillText('東（成功）',794,258);ctx.textAlign='left';
     // 雲和雨（西坡）
     const cA=st===2?1:0.6;ctx.fillStyle=`rgba(95,105,125,${0.85*cA})`;for(let i=0;i<7;i++){ctx.beginPath();ctx.arc(250+i*24,sy(G(250+i*24))-55+(i%2)*10,22,0,7);ctx.fill();}
     ctx.strokeStyle=`rgba(70,150,255,${cA})`;ctx.lineWidth=2;for(let x=240;x<410;x+=11){const o=(T*120+x*7)%26;ctx.beginPath();ctx.moveTo(x,sy(G(x))-35+o);ctx.lineTo(x-3,sy(G(x))-25+o);ctx.stroke();}
@@ -216,8 +216,7 @@ const LeeExplain=(()=>{
     label(330,128,'爬山變冷 → 下雨','#1f5fd6');
     if(st===3){label(705,sy(G(700))-62,'成功 39.3℃ 🔥','#d12a2a');label(585,130,'下山變熱、又乾','#d12a2a');
       ctx.fillStyle='rgba(255,90,40,.18)';ctx.beginPath();ctx.ellipse(690,200,90,50,0,0,7);ctx.fill();}
-    ctx.fillStyle='#10324f';ctx.font='14px sans-serif';ctx.fillText(st===2?'每升高 100 公尺約冷 0.6℃（水氣凝結成雲雨）':'每下降 100 公尺約熱 1℃（空氣已經變乾）',12,20);
-    ctx.fillText('小圓點的顏色：藍＝冷　紅＝熱',12,40);}
+    ctx.fillStyle='#fff';ctx.font='bold 14px sans-serif';ctx.textAlign='center';ctx.fillText(st===2?'每升高 100 公尺約冷 0.6℃（水氣凝結成雲雨）':'每下降 100 公尺約熱 1℃（空氣已經變乾）',400,284);ctx.textAlign='left';}
   function frame(dt){if(!cv||$('#tLeeCard').style.display==='none')return;T+=dt;if(auto){autoT+=dt;if(autoT>9){autoT=0;step(st%4+1);}}
     fitCanvas(cv);ctx.save();ctx.scale(cv.width/800,cv.height/300);ctx.clearRect(0,0,800,300);if(st===1||st===4)topView();else sideView();ctx.restore();}
   return {init,step,frame,setAuto,get auto(){return auto}};
