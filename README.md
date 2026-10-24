@@ -4,7 +4,20 @@
 
 ## 內容
 - `index.html`：完整可執行的成品網頁（單一檔案，離線可用，「真實天氣」頁需要網路連線）
-- `src/`：原始碼（`build.py` 組裝各單元 `.js` 檔與 `page.html`，產出 `index.html`）
+- `src/`：原始碼
+  - `page.html`：版面與樣式
+  - `data.js`：氣溫、二氧化碳等資料
+  - 各單元 `.js`（`core.js`、`globe.js`、`water.js`…）
+  - `vendor/three.min.js`：three.js r160（3D 地球用）
+
+## 重建 index.html
+改完 `src/` 內的檔案後，在倉庫根目錄執行：
+
+```
+python3 src/build.py
+```
+
+只需要 Python 3，不用另外安裝套件。產生的 `index.html` 要一起 commit，Vercel 才會部署新版本。
 
 ## 部署
 本倉庫串接 Vercel，`main` 分支有變動時自動重新部署。
