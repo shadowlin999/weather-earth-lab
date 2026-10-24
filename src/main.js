@@ -88,12 +88,17 @@ function initPage(p){if(inited[p])return;inited[p]=1;
    const lab=()=>{$('#tSSTv').textContent=`${(+$('#tSST').value).toFixed(1)}℃`+(Math.abs(G.dT)>0.05?`（暖化 ${G.dT>0?'+':''}${(G.dT*0.8).toFixed(1)}）`:'');$('#tHighv').textContent=['很弱','','弱','','','普通','','強','','','很強'][+$('#tHigh').value]||$('#tHigh').value;};
    $('#tSST').oninput=e=>{Typhoon.sst=+e.target.value;lab();};$('#tHigh').oninput=e=>{Typhoon.high=+e.target.value;lab();};G.on(lab);lab();
    $('#tQuick').onclick=()=>Typhoon.quick();$('#tShowSST').onchange=e=>Typhoon.showSST=e.target.checked;$('#tShowHigh').onchange=e=>Typhoon.showHigh=e.target.checked;
+   LeeExplain.init($('#tLeeCv'),makeChain($('#tLeeChain')));$$('#tLeeSteps .chip').forEach(b=>b.onclick=()=>{LeeExplain.setAuto(false);LeeExplain.step(+b.dataset.s);});
+   $('#tLeeAuto').onclick=()=>LeeExplain.setAuto(!LeeExplain.auto);$('#tLeeGo3D').onclick=()=>{show('sw');setTimeout(()=>{try{WindTW.setTopic('foehn');}catch(e){}},120);};
+   $$('#tZoom .chip').forEach(b=>b.onclick=()=>Typhoon.zoom(b.dataset.z));$('#tShowYL').onchange=e=>Typhoon.showYL=e.target.checked;
    $('#tView').onclick=e=>{const b=e.target;b.dataset.v=b.dataset.v==='sat'?'chart':'sat';b.textContent='切換：'+(b.dataset.v==='sat'?'地面天氣圖':'衛星雲圖');};
    makeQuiz($('#q4'),'q4',[
     {q:'在衛星雲圖上，颱風看起來是什麼樣子？',o:['一條細長的雲帶','螺旋狀的濃密雲團','完全沒有雲','一個大大的 H'],a:1,w:'颱風在雲圖上是螺旋狀的濃密雲團，有時看得到颱風眼。'},
     {q:'在地面天氣圖上，颱風的特徵是什麼？',o:['等壓線分布非常密集的低氣壓','等壓線很稀疏的高氣壓','一條藍色三角形的線','沒有等壓線'],a:0,w:'颱風是等壓線非常密集的低氣壓。'},
     {q:'想知道颱風生成後往哪裡走、強度怎麼變，最適合看哪一種資料？',o:['累積雨量圖','颱風行進路線圖','溫度計','星座盤'],a:1,w:'颱風行進路線圖可以看出生成和消散地點、路線和強度變化。'},
     {q:'某颱風近中心最大風速是每秒 40 公尺，它屬於哪一級？',o:['輕度颱風','中度颱風','強烈颱風','熱帶性低氣壓'],a:1,w:'32.7～50.9 公尺／秒是中度颱風。'},
+    {q:'2026 年薔琵颱風在宜蘭外海「繞了一圈」，主要原因是什麼？',o:['海水突然結冰','太平洋高氣壓的推力變弱，又被花東的背風低壓拉住','颱風迷路了','颱風眼不見了'],a:1,w:'推力（引導氣流）弱的時候，背風低壓的拉力就占上風，颱風在原地打轉。'},
+    {q:'颱風的風從西邊翻過中央山脈往下吹，為什麼臺東會變得又熱又乾？',o:['空氣下山時溫度升高，水分已經在山的西邊下成雨了','太陽突然變大','海水變得很熱','颱風眼剛好經過'],a:0,w:'爬山變冷下雨、下山變熱變乾，這就是焚風。'},
     {q:'颱風登陸臺灣之後，強度通常會？',o:['變得更強','減弱','完全不變','變成冷鋒'],a:1,w:'高山破壞颱風結構，陸地也沒有溫暖海水供應水蒸氣，所以會減弱。'}]);}
  if(p==='s5'){const ch=makeChain($('#kChain'));Climate.init($('#gCv'),$('#twCv'),$('#ghCv'),ch);
    ch.show([{i:'🏭',t:'二氧化碳增加',d:'up'},{i:'🌫️',t:'溫室效應增強',d:'up'},{i:'🌡️',t:'全球氣溫上升',d:'up'}],'科學家的發現');
