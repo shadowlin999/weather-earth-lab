@@ -143,9 +143,9 @@ const WindTW=(()=>{
     scene.add(new THREE.HemisphereLight(0xdfefff,0x445533,0.9));const sun=new THREE.DirectionalLight(0xffffff,1.6);sun.position.set(-300,400,200);scene.add(sun);
     texW=cloudTex(false);texD=cloudTex(true);texHaze=glowTex('120,95,60');texGlow=glowTex('255,90,40');
     buildTerrain();cloudGrp=new THREE.Group();scene.add(cloudGrp);hazeGrp=new THREE.Group();glowGrp=new THREE.Group();scene.add(hazeGrp,glowGrp);initParts();mkLabels();
-    const cv=renderer.domElement;let drag=null;cv.style.touchAction='none';
+    const cv=renderer.domElement;let drag=null;cv.style.touchAction='none';const pinch=addPinch(cv,k=>{dist=clamp(dist*k,90,1100);tDist=null;});
     cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY,e.button===2||e.shiftKey];cv.setPointerCapture(e.pointerId);tAz=tEl=tDist=tTgt=null;});
-    cv.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag[0],dy=e.clientY-drag[1];if(drag[2]){const r=new THREE.Vector3(Math.cos(az),0,-Math.sin(az));tgt.x-=(dx*Math.cos(az)+dy*Math.sin(az))*dist/800;tgt.z-=(-dx*Math.sin(az)+dy*Math.cos(az))*dist/800;}else{az-=dx*0.006;cel=clamp(cel+dy*0.005,0.12,1.45);}drag[0]=e.clientX;drag[1]=e.clientY;});
+    cv.addEventListener('pointermove',e=>{if(!drag||pinch.active)return;const dx=e.clientX-drag[0],dy=e.clientY-drag[1];if(drag[2]){const r=new THREE.Vector3(Math.cos(az),0,-Math.sin(az));tgt.x-=(dx*Math.cos(az)+dy*Math.sin(az))*dist/800;tgt.z-=(-dx*Math.sin(az)+dy*Math.cos(az))*dist/800;}else{az-=dx*0.006;cel=clamp(cel+dy*0.005,0.12,1.45);}drag[0]=e.clientX;drag[1]=e.clientY;});
     cv.addEventListener('pointerup',()=>drag=null);cv.addEventListener('contextmenu',e=>e.preventDefault());
     cv.addEventListener('wheel',e=>{e.preventDefault();dist=clamp(dist*(1+e.deltaY*0.001),90,1100);tDist=null;},{passive:false});
     ok=true;resize();setTopic('ne');}
@@ -221,7 +221,11 @@ const WindTW=(()=>{
     const k=1-Math.exp(-dt*2.5);if(tAz!=null){az+=(tAz-az)*k;cel+=(tEl-cel)*k;dist+=(tDist-dist)*k;tgt.lerp(tTgt,k);if(Math.abs(tAz-az)<0.002&&Math.abs(tDist-dist)<0.5)tAz=tEl=tDist=tTgt=null;}
     camera.position.set(tgt.x+dist*Math.cos(cel)*Math.sin(az),tgt.y+dist*Math.sin(cel),tgt.z+dist*Math.cos(cel)*Math.cos(az));camera.lookAt(tgt);
     stepParts(Math.min(dt,0.05));stepRain(Math.min(dt,0.05));renderer.render(scene,camera);
-    const w=host.clientWidth,h=host.clientHeight;$$('.wl',labelBox).forEach(d=>{const[lo,la]=PLACES[d.dataset.k];const v=new THREE.Vector3(X(lo),Math.max(0,elev(lo,la))*VE+4,Z(la)).project(camera);d.style.display=v.z<1&&Math.abs(v.x)<1.05&&Math.abs(v.y)<1.05?'block':'none';d.style.left=((v.x+1)/2*w)+'px';d.style.top=((1-v.y)/2*h)+'px';});
+    const w=host.clientWidth,h=host.clientHeight;const placed=[]; // 地名互相重疊時，先顯示重點地名，其餘的先藏起來
+    $$('.wl',labelBox).sort((a,b)=>b.classList.contains('hl')-a.classList.contains('hl')).forEach(d=>{const[lo,la]=PLACES[d.dataset.k];const v=new THREE.Vector3(X(lo),Math.max(0,elev(lo,la))*VE+4,Z(la)).project(camera);
+      const x=(v.x+1)/2*w,y=(1-v.y)/2*h;let vis=v.z<1&&Math.abs(v.x)<1.05&&Math.abs(v.y)<1.05;const lw=d._w||60,lh=d._h||20;
+      if(vis&&placed.some(p=>Math.abs(p[0]-x)<(p[2]+lw)/2+2&&Math.abs(p[1]-y)<(p[3]+lh)/2+1))vis=false;if(vis)placed.push([x,y,lw,lh]);
+      d.style.display=vis?'block':'none';if(vis&&!d._w){d._w=d.offsetWidth;d._h=d.offsetHeight;}d.style.left=x+'px';d.style.top=y+'px';});
     if(topic.profile||['ne','sw','luo'].includes(Object.keys(TOPICS).find(x=>TOPICS[x]===topic)))drawProfile();}
   return {init,frame,resize,setTopic,TOPICS,elev,get scene(){return scene},get camera(){return camera}};
 })();

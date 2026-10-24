@@ -2,7 +2,7 @@
 let current='s0';
 const inited={};
 function show(p){current=p;$$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));$$('#menuList button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));$$('.page').forEach(s=>s.classList.toggle('on',s.id===p));
-  closeMenu();initPage(p);leanPass(p);setTimeout(()=>{window.dispatchEvent(new Event('resize'));leanPass(p);},30);window.scrollTo({top:0});}
+  closeMenu();const nb=$(`#nav button[data-p="${p}"]`);if(nb)$('#menuBtn').textContent='☰ '+nb.textContent.trim();initPage(p);leanPass(p);setTimeout(()=>{window.dispatchEvent(new Event('resize'));leanPass(p);},30);window.scrollTo({top:0});}
 $$('#nav button').forEach(b=>b.onclick=()=>show(b.dataset.p));
 
 /* ---- 單元選單（平板／手機：☰ 選單元） ---- */

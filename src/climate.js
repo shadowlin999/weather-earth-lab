@@ -9,7 +9,7 @@ const Climate=(()=>{
     const series=[];if(showT)series.push({data:D.temp.map((v,i)=>[D.y0+i,v]),color:'#e0452b',w:2});if(showC)series.push({data:D.co2.map((v,i)=>[D.y0+i,v]),color:'#2c6bd8',w:2.5,axis:2});
     lineChart(gcv,{x0:1880,x1:2025,xstep:20,y:{min:13.4,max:15.4,step:0.4,label:'全球平均氣溫（℃）',color:'#e0452b'},y2:{min:280,max:440,step:40,label:'二氧化碳濃度（ppm）',color:'#2c6bd8'},series,hoverX:hoverY});
     const o=$('#kRead');if(hoverY){const i=hoverY-D.y0;o.innerHTML=`西元 <b>${hoverY}</b> 年：全球平均氣溫約 <b style="color:#e0452b">${D.temp[i].toFixed(2)}℃</b>，二氧化碳濃度約 <b style="color:#2c6bd8">${D.co2[i].toFixed(0)} ppm</b>`;}
-    else o.innerHTML='把滑鼠移到圖上，看看每一年的數值。<b>ppm</b> 是「百萬分之一」：420 ppm 表示每一百萬個空氣分子中，約有 420 個是二氧化碳。';}
+    else o.innerHTML=(matchMedia('(hover:none),(pointer:coarse)').matches?'用手指點一下圖':'把滑鼠移到圖上')+'，看看每一年的數值。<b>ppm</b> 是「百萬分之一」：420 ppm 表示每一百萬個空氣分子中，約有 420 個是二氧化碳。';}
   function drawTaiwan(){ // 趨勢示意＋氣象署公布的兩個紀錄值
     const tr=[];for(let y=1965;y<=2025;y++){const k=(y-1965)/60;tr.push([y,23.35+1.45*(0.55*k+0.45*k*k)]);}
     lineChart(twcv,{x0:1965,x1:2025,xstep:10,y:{min:23,max:25.2,step:0.4,label:'全臺年平均氣溫（℃）'},series:[{data:tr,color:'#e0452b',w:3,dash:[8,5]},{data:[[1965,23.31],[2025,23.31]],color:'#888',w:1.5,dash:[3,4]}],

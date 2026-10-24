@@ -81,8 +81,9 @@ const Globe=(()=>{
     labelEl=el('div',{class:'globe-label'},'臺灣');host.appendChild(labelEl);
     // 拖曳旋轉
     let drag=null;const cvs=renderer.domElement;
+    const pinch=addPinch(cvs,k=>{tDist=clamp(tDist*k,1.5,5);});
     cvs.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];cvs.setPointerCapture(e.pointerId);tRotY=tRotX=null;});
-    cvs.addEventListener('pointermove',e=>{if(!drag)return;rotY+=(e.clientX-drag[0])*0.006;rotX=clamp(rotX+(e.clientY-drag[1])*0.006,-1.3,1.3);drag=[e.clientX,e.clientY];});
+    cvs.addEventListener('pointermove',e=>{if(!drag||pinch.active)return;rotY+=(e.clientX-drag[0])*0.006;rotX=clamp(rotX+(e.clientY-drag[1])*0.006,-1.3,1.3);drag=[e.clientX,e.clientY];});
     cvs.addEventListener('pointerup',()=>drag=null);
     cvs.addEventListener('wheel',e=>{e.preventDefault();tDist=clamp(tDist+e.deltaY*0.002,1.5,5);},{passive:false});
     G.on(paintEarth);
