@@ -299,9 +299,12 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
   <div class="stage"><canvas id="tCv"></canvas></div>
   <div class="panel">
    <div id="tChain"></div>
-   <div class="card"><div class="chips" id="tMode"><button class="chip" data-m="replay">📼 楊柳颱風重播</button><button class="chip" data-m="lab">🧪 颱風實驗室</button></div>
+   <div class="card"><div class="chips" id="tMode"><button class="chip" data-m="replay">📼 楊柳颱風重播</button><button class="chip" data-m="champi">🔄 薔琵颱風打轉</button><button class="chip" data-m="lab">🧪 颱風實驗室</button></div>
     <div class="chips" style="margin-top:8px"><button class="chip on" id="tView" data-v="sat">切換：地面天氣圖</button></div>
     <div id="tReplay"><div class="ctl"><label>時間</label><input type="range" id="tIdx" min="0" max="96" value="0"><button class="btn small" id="tPlay">▶ 播放</button></div></div>
+    <div id="tChampi" style="display:none"><div class="chips" id="tZoom"><button class="chip" data-z="ea">🗺️ 看全圖</button><button class="chip" data-z="tw">🔍 放大臺灣附近</button></div>
+     <div class="chips"><label class="chip"><input type="checkbox" id="tShowYL"> 疊上楊柳颱風路徑（比一比）</label></div>
+     <p class="src">白色箭頭＝太平洋高氣壓的<b>推力</b>，橘色箭頭＝背風低壓的<b>拉力</b>。箭頭越長，力量越大。颱風走得越慢，播放也越慢。</p></div>
     <div id="tLab" style="display:none">
      <div class="ctl"><label>🌡️ 海水溫度</label><input type="range" id="tSST" min="25" max="31" step="0.5" value="29"><output id="tSSTv"></output></div>
      <div class="ctl"><label>🅷 太平洋高氣壓</label><input type="range" id="tHigh" min="0" max="10" step="1" value="6"><output id="tHighv"></output></div>
@@ -312,6 +315,12 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
    
   </div>
  </div>
+ <div class="card" id="tLeeCard" data-nolean="1" style="margin-top:14px;display:none"><h3>⛰️ 背風低壓是怎麼來的？（薔琵為什麼會打轉、臺東為什麼半夜 39℃）</h3>
+  <div class="chips" id="tLeeSteps"><button class="chip" data-s="1">① 颱風帶來西風</button><button class="chip" data-s="2">② 爬山變冷下雨</button><button class="chip" data-s="3">③ 下山變熱：焚風</button><button class="chip" data-s="4">④ 背風低壓拉住颱風</button></div>
+  <canvas id="tLeeCv" style="width:100%;aspect-ratio:800/300;display:block;border-radius:10px;margin-top:8px"></canvas>
+  <div id="tLeeChain" style="margin-top:8px"></div><div id="tLeeTxt"></div>
+  <div class="chips"><button class="btn small" id="tLeeAuto">▶ 自動播放四個步驟</button><button class="btn small ghost" id="tLeeGo3D">🏔️ 到「臺灣的風」看 3D 焚風</button></div>
+  <p class="src">資料來源：中央氣象署、氣象專家鄭明典與吳聖宇（聯合報、中時新聞網 2026/10/23～24 報導）。溫度變化為簡化示意。</p></div>
  <div class="card" style="margin-top:14px"><h4>颱風的強度分級與符號（看近中心最大風速）</h4>
     <table class="mini tyt"><tr><th>符號</th><th>強度</th><th>近中心最大風速</th><th>像什麼感覺？</th></tr>
     <tr><td><img data-sym="td" alt="熱帶性低氣壓符號"></td><td style="color:#8e24aa"><b>熱帶性低氣壓</b></td><td>每秒 17.1 公尺以下<br><small>（每小時 61 公里以下，7 級風以下）</small></td><td>大樹整棵搖晃，逆風走路很吃力，傘撐不太住。</td></tr>
