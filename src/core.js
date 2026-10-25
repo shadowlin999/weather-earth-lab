@@ -18,6 +18,11 @@ function addPinch(el,cb){const pts=new Map(),st={active:false};let d0=0;const di
   const up=e=>{pts.delete(e.pointerId);if(pts.size<2)st.active=false;};el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
   return st;}
 function decodeRings(enc,q){return enc.map(a=>{const r=[];let x=0,y=0;for(let i=0;i<a.length;i+=2){x+=a[i];y+=a[i+1];r.push([x/q,y/q]);}return r;});}
+// 跨過 180° 經線的陸地（俄羅斯東端等）：把經度接成連續的，平面地圖才不會畫出橫跨整張圖的橫線
+function unwrapRings(rings){return rings.map(r=>{let px=null,sh=0;return r.map(([x,y])=>{if(px!==null){if(x+sh-px>180)sh-=360;else if(x+sh-px<-180)sh+=360;}px=x+sh;return [px,y];});});}
+// 捲到畫面外的動畫畫布不必每一格都重畫（一頁有很多動畫時，手機、舊電腦才不會卡）
+const OnScreen=(()=>{const m=new WeakMap();const io=typeof IntersectionObserver==='undefined'?null:new IntersectionObserver(es=>es.forEach(e=>m.set(e.target,e.isIntersecting)),{rootMargin:'150px'});
+  return e=>{if(!io)return true;if(!m.has(e)){m.set(e,true);io.observe(e);}return m.get(e);};})();
 
 /* ===== 雜訊（產生雲） ===== */
 const Noise=(()=>{const p=new Uint8Array(512);let s=1234567;const rnd=()=>{s=(s*16807)%2147483647;return s/2147483647};const perm=[...Array(256).keys()];for(let i=255;i>0;i--){const j=Math.floor(rnd()*(i+1));[perm[i],perm[j]]=[perm[j],perm[i]];}for(let i=0;i<512;i++)p[i]=perm[i&255];
