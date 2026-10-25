@@ -55,7 +55,7 @@ const Typhoon=(()=>{
       ch:[{i:'🌊',t:'溫暖海面生成'},{i:'🌀',t:'增強為強烈颱風',d:'up'},{i:'🅷',t:'高氣壓推向西北'}]},
     {until:'10/23 14時',zoom:true,h:'② 推手變弱、越走越慢',p:'越接近臺灣，高氣壓的推力<b>越來越弱</b>（白色箭頭變短），薔琵移動變慢，路徑也一直往西偏（氣象署說「路徑不斷西修」）。颱風太大，北邊的<b>共伴雲帶</b>卡在宜蘭、蘇花一帶，雨下得又久又多。',
       ch:[{i:'🅷',t:'推力變弱',d:'down'},{i:'🐢',t:'移動變慢',d:'down'},{i:'⬅️',t:'路徑往西偏、靠近臺灣'}]},
-    {until:'10/24 05時',zoom:true,h:'③ 被地形拉住、原地繞一圈',p:'颱風的風吹過中央山脈，在<b>花東的背風面</b>形成一個<b>背風低壓</b>（橘色 L），把颱風往西南<b>拉</b>（橘色箭頭＝拉力）。推力太弱，拉力就占上風 → 薔琵在宜蘭外海<b>逆時針繞了一圈</b>，凌晨 1～2 時掠過南方澳（氣象署認定<b>沒有登陸</b>）。同一時間，臺東成功在半夜飆到 <b>39.3℃</b>（焚風）！看下方「背風低壓是怎麼來的？」',
+    {until:'10/24 05時',zoom:true,h:'③ 被地形拉住、原地繞一圈',p:'颱風的風吹過中央山脈，在<b>花東的背風面</b>形成一個<b>背風低壓</b>（橘色 L），把颱風往西南<b>拉</b>（橘色箭頭＝拉力）。推力太弱，拉力就占上風 → 薔琵在宜蘭外海<b>逆時針繞了一圈</b>，凌晨 1～2 時掠過南方澳（氣象署認定<b>沒有登陸</b>）。同一時間，臺東成功在半夜飆到 <b>39.3℃</b>（焚風）！看下方「背風低壓是怎麼來的？」<br><small>⚠️ 小提醒：颱風的風「逆時針轉」和路徑「繞一圈」是兩件不同的事。颱風自己轉，不會讓它繞圈；逆時針的風決定臺灣吹西風、背風低壓出現在花東。看下方「颱風的風為什麼是逆時鐘轉？」</small>',
       ch:[{i:'⛰️',t:'風翻過中央山脈'},{i:'🔥',t:'花東焚風、背風低壓'},{i:'🧲',t:'低壓把颱風拉過來'},{i:'🔄',t:'宜蘭外海繞一圈'}]},
     {until:null,zoom:true,h:'④ 西風把它帶走',p:'颱風離開臺灣附近，背風低壓跟著消失。到了比較北邊的地方，<b>西風帶</b>接手當推手，把薔琵往北、往東北推走，移動<b>變快</b>，強度也逐漸減弱。',
       ch:[{i:'↗️',t:'西風帶推向東北'},{i:'💨',t:'移動加快',d:'up'},{i:'🌀',t:'逐漸減弱',d:'down'}]}];
@@ -146,7 +146,7 @@ const Typhoon=(()=>{
     if(mode!=='lab'&&play){let sp=24;if(mode==='champi'){const h=H0(mode)+idx;sp=h>=tyHr('10/23 14時')&&h<tyHr('10/24 08時')?3:h>=tyHr('10/22 08時')?10:30;} // 每秒走幾小時；繞圈時放慢
       idx+=dt*sp;if(idx>=HT(mode)){idx=HT(mode);play=false;$('#tPlay').textContent='▶ 播放';}$('#tIdx').value=idx;setIdx(idx);}
     if(mode==='lab'&&running){acc+=dt;while(acc>0.05){acc-=0.05;stepLab();if(!running)break;}}
-    map.mode=$('#tView').dataset.v||'sat';map.overlays=[drawLabOverlay,drawTrack,drawChampi];if(map.W!==map.cv.width)map.resize();map.draw(t);if(mode==='champi')LeeExplain.frame(dt);}
+    map.mode=$('#tView').dataset.v||'sat';map.overlays=[drawLabOverlay,drawTrack,drawChampi];if(map.W!==map.cv.width)map.resize();map.draw(t);if(mode==='champi')LeeExplain.frame(dt);SpinExplain.frame(dt);}
   return {init,setMode,frame,setIdx,togglePlay(){play=!play;if(play&&idx>=HT(mode))idx=0;$('#tPlay').textContent=play?'⏸ 暫停':'▶ 播放';},
     set sst(v){const up=v>lastSST;sst=v;lastSST=v;chain.show(up?[{i:'🌡️',t:'海水溫度',d:'up'},{i:'💨',t:'蒸發旺盛、水蒸氣多',d:'up'},{i:'🌀',t:'颱風能量多、更強',d:'up'}]:[{i:'🌡️',t:'海水溫度',d:'down'},{i:'💨',t:'水蒸氣少',d:'down'},{i:'🌀',t:'颱風不易增強',d:'down'}],'你改變了海水溫度');},
     set high(v){high=v;setHigh();chain.show(v>=6?[{i:'🅷',t:'太平洋高氣壓強、往西伸',d:'up'},{i:'⬅️',t:'颱風被推著往西走'},{i:'🏝️',t:'較可能侵襲臺灣',d:'up'}]:[{i:'🅷',t:'太平洋高氣壓弱、往東退',d:'down'},{i:'↗️',t:'颱風容易往北轉向'},{i:'🗾',t:'較可能往日本方向',d:''}],'你改變了太平洋高氣壓');},
@@ -220,4 +220,148 @@ const LeeExplain=(()=>{
   function frame(dt){if(!cv||$('#tLeeCard').style.display==='none')return;T+=dt;if(auto){autoT+=dt;if(autoT>9){autoT=0;step(st%4+1);}}
     fitCanvas(cv);ctx.save();ctx.scale(cv.width/800,cv.height/300);ctx.clearRect(0,0,800,300);if(st===1||st===4)topView();else sideView();ctx.restore();}
   return {init,step,frame,setAuto,get auto(){return auto}};
+})();
+
+/* ---- 颱風的風為什麼逆時鐘轉？步驟動畫、旋轉圓盤丟球、拖動颱風看臺灣的風 ---- */
+const SpinExplain=(()=>{
+  let cv,ctx,chainBox,tab='b1',hemi=1,spinOn=true,T=0,W=800,H=400,parts=[],cKey='';
+  const disk={a:0,balls:[]},OMEGA=0.5,BALL_V=0.75; // 圓盤每秒轉幾弧度、球速（圓盤半徑＝1）
+  let tyPos=[124.9,25.9],press=null;
+  const TXT={
+    b1:()=>['① 低氣壓：四周的空氣往中心擠','颱風的中心是一個<b>很強的低氣壓</b>（L），四周的氣壓比較高。空氣會從氣壓<b>高</b>的地方往氣壓<b>低</b>的地方跑，所以四面八方的空氣都<b>直直往中心擠</b>。<br><small>如果地球不會轉，故事到這裡就結束了：風會直直吹進中心，不會繞圈圈。</small>'],
+    b2:()=>hemi>0?['② 地球在轉：移動的空氣會往右偏','地球一直在<b>自轉</b>，從北極上空往下看，地球是<b>逆時鐘</b>轉的。在轉動的地球上，走很遠的空氣會慢慢<b>往右偏</b>（科學家叫它「<b>科氏力</b>」）。<br>虛線是「地球不轉」時的路線，實線是真正的路線。想親手試試看，按上面的「🎠 旋轉圓盤丟球」。']
+      :['② 南半球：移動的空氣往左偏','從南極上空往下看，地球是<b>順時鐘</b>轉的，所以在南半球，走很遠的空氣會慢慢<b>往左偏</b>，跟北半球相反。'],
+    b3:()=>hemi>0?['③ 往中心擠＋往右偏＝逆時鐘漩渦','每一股往中心跑的風都<b>往右偏</b>一點，結果就沒辦法直直衝進中心，只好<b>繞著中心轉、慢慢轉進去</b>。從上面看，就是一個<b>逆時鐘</b>的大漩渦，這就是北半球的颱風！<br>按「切換：南半球」看看：南半球的風往<b>左</b>偏，所以南半球的颱風是<b>順時鐘</b>轉。<br><small>🚽 迷思破解：洗手台、馬桶的小漩渦太小、時間太短，地球自轉影響不到，往哪邊轉都有可能。</small>']
+      :['③ 南半球：往中心擠＋往左偏＝順時鐘漩渦','南半球的風往<b>左</b>偏，繞著中心轉進去的方向就反過來，所以澳洲附近的颱風（他們叫<b>氣旋</b>）是<b>順時鐘</b>轉的。'],
+    a:()=>['🎠 旋轉圓盤丟球',`左邊是<b>從太空看</b>：球其實直直飛，是底下的圓盤在轉。右邊是<b>站在圓盤上看</b>：圓盤好像沒動，球卻<b>往${hemi>0?'右':'左'}彎</b>了！我們住在轉動的地球上，看到的就是右邊這樣，所以風也會${hemi>0?'往右偏':'往左偏'}。<br><span class="m-only">🖱️ 在圓盤上<b>點一下</b>，球會往中心飛；<b>按住拖曳再放開</b>，可以自己決定方向。</span><span class="t-only">👆 在圓盤上<b>點一下</b>，球會往中心飛；<b>按住拖曳再放開</b>，可以自己決定方向。</span>`],
+    c:()=>['🧭 颱風在哪裡，臺灣就吹什麼風','<span class="m-only">🖱️ 用滑鼠</span><span class="t-only">👆 用手指</span><b>拖動颱風</b>到臺灣四周，看看臺灣吹什麼風。颱風的風是逆時鐘轉的，所以颱風在不同的位置，吹到臺灣的風向就不一樣。風翻過<b>中央山脈</b>以後，山的另一邊（<b>背風面</b>）會變熱、氣壓變低，形成<b>背風低壓</b>。<br>⚠️ <b>注意</b>：颱風「自己逆時鐘轉」，<b>不會</b>讓它繞圈圈。颱風往哪裡走，是被外面的風<b>推</b>（太平洋高氣壓），或被背風低壓<b>拉</b>。逆時鐘轉決定的是：<b>臺灣吹什麼風、背風低壓出現在哪一邊</b>。']};
+  const CH={b1:[{i:'🅻',t:'颱風中心氣壓很低',d:'down'},{i:'💨',t:'四周的空氣往中心擠'},{i:'⬇️',t:'地球不轉：直直吹進去'}],
+    b2:[{i:'🌍',t:'地球自轉'},{i:'↪️',t:'北半球：走遠的空氣往右偏'},{i:'↩️',t:'南半球：往左偏'}],
+    b3:[{i:'💨',t:'往中心擠'},{i:'↪️',t:'一路往右偏'},{i:'🌀',t:'北半球颱風逆時鐘轉'}],
+    a:[{i:'⚾',t:'球直直飛'},{i:'🎠',t:'圓盤在底下轉'},{i:'↪️',t:'站在圓盤上看：球往右彎'}]};
+  const TITLE='颱風為什麼逆時鐘轉？';
+  function init(c,cb){cv=c;ctx=cv.getContext('2d');chainBox=cb;
+    cv.addEventListener('pointerdown',down);cv.addEventListener('pointermove',move);cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',()=>press=null);
+    setTab('b1');}
+  function setTab(t){tab=t;T=0;parts=[];cKey='';$$('#tSpinTabs .chip').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+    $$('#tSpinCard [data-for]').forEach(e=>e.style.display=e.dataset.for.split(' ').includes(t)?'':'none');
+    cv.style.touchAction=t==='a'||t==='c'?'none':'';cv.style.cursor=t==='a'||t==='c'?'pointer':'';
+    const[h,p]=TXT[t]();$('#tSpinTxt').innerHTML=`<h4>${h}</h4><p>${p}</p>`;$('#tSpinStat').innerHTML='';
+    if(t==='c')updC(true);else chainBox.show(hemi<0&&t==='b3'?[{i:'💨',t:'往中心擠'},{i:'↩️',t:'一路往左偏'},{i:'🌀',t:'南半球颱風順時鐘轉'}]:hemi<0&&t==='a'?[{i:'⚾',t:'球直直飛'},{i:'🎠',t:'圓盤在底下順時鐘轉'},{i:'↩️',t:'站在圓盤上看：球往左彎'}]:CH[t],TITLE);}
+  function setHemi(h){hemi=h;$('#tSpinHemi').textContent=h>0?'🌏 切換：南半球':'🌍 切換：北半球';disk.balls=[];setTab(tab);}
+  // ---- 共用小工具 ----
+  function arrow(x,y,ang,len,col,w=3){const ex=x+Math.cos(ang)*len,ey=y+Math.sin(ang)*len;ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=w;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(ex,ey);ctx.stroke();
+    const hs=4+w*1.6;ctx.beginPath();ctx.moveTo(ex+Math.cos(ang)*hs*0.8,ey+Math.sin(ang)*hs*0.8);ctx.lineTo(ex+Math.cos(ang+2.4)*hs,ey+Math.sin(ang+2.4)*hs);ctx.lineTo(ex+Math.cos(ang-2.4)*hs,ey+Math.sin(ang-2.4)*hs);ctx.fill();}
+  function label(x,y,t,col='#10324f',fs=15,bg='rgba(255,255,255,.92)'){ctx.font=`bold ${fs}px sans-serif`;const m=ctx.measureText(t).width+12,f=parseFloat(ctx.font)||fs;x=clamp(x,m/2+2,W-m/2-2);y=clamp(y,f+2,H-f*0.5-2);
+    ctx.fillStyle=bg;roundRect(ctx,x-m/2,y-f,m,f*1.5,6);ctx.fill();ctx.fillStyle=col;ctx.textAlign='center';ctx.fillText(t,x,y+f*0.28);ctx.textAlign='left';}
+  // 畫面上逆時鐘轉 a 弧度（畫布的 y 軸朝下）
+  const rot=([x,y],a)=>[x*Math.cos(a)+y*Math.sin(a),-x*Math.sin(a)+y*Math.cos(a)];
+  function swirl(X,Y,R,dir,t,alpha=0.8){for(let r=1;r<=3;r++){const RR=R*r/3,a0=-dir*t*1.5+r;ctx.strokeStyle=`rgba(255,255,255,${alpha-r*0.15})`;ctx.lineWidth=3;ctx.beginPath();ctx.arc(X,Y,RR,a0,a0-dir*4.2,dir>0);ctx.stroke();
+      const ae=a0-dir*4.2;ctx.save();ctx.translate(X+Math.cos(ae)*RR,Y+Math.sin(ae)*RR);ctx.rotate(ae+(dir>0?0:Math.PI));ctx.fillStyle=ctx.strokeStyle;ctx.beginPath();ctx.moveTo(0,-9);ctx.lineTo(-6,2);ctx.lineTo(6,2);ctx.fill();ctx.restore();}}
+  // ---- B：三步驟動畫 ----
+  function drawLow(cx,cy,R){const g=ctx.createRadialGradient(cx,cy,10,cx,cy,R*1.25);g.addColorStop(0,'#1d4f86');g.addColorStop(1,'#3d84c6');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    ctx.strokeStyle='rgba(255,255,255,.35)';ctx.lineWidth=1.5;for(let i=1;i<=4;i++){ctx.beginPath();ctx.arc(cx,cy,R*i/4,0,7);ctx.stroke();}
+    ctx.font='bold 40px sans-serif';ctx.fillStyle='#ff6b6b';ctx.textAlign='center';ctx.fillText('L',cx,cy+14);ctx.textAlign='left';
+    label(cx,cy+46,'低氣壓（颱風中心）','#d12a2a',14);}
+  function stepB(dt,cx,cy,R){const nh=hemi;
+    if(tab==='b1'){if(parts.length<16&&Math.random()<dt*10){const a=Math.random()*7;parts.push({a,r:R*(0.95+Math.random()*0.1)});}
+      parts.forEach(p=>p.r-=dt*65);parts=parts.filter(p=>p.r>32);
+      parts.forEach(p=>{const x=cx+Math.cos(p.a)*p.r,y=cy+Math.sin(p.a)*p.r;arrow(x,y,p.a+Math.PI,22,'rgba(255,255,255,.95)',3);});
+      for(let k=0;k<4;k++){const a=k*Math.PI/2+Math.PI/4;label(cx+Math.cos(a)*R*1.05,cy+Math.sin(a)*R*1.05*0.9+6,'氣壓較高','#1a56c4',13);}
+      label(W/2,22,'空氣從四面八方「直直」往中心擠','#10324f',15);return;}
+    if(tab==='b2'){if(!parts.length||T>3.4){T=0;parts=[0,1,2,3].map(k=>{const a=k*Math.PI/2+0.4;return{x:cx+Math.cos(a)*R,y:cy+Math.sin(a)*R,h:a+Math.PI,tr:[],x0:cx+Math.cos(a)*R,y0:cy+Math.sin(a)*R};});}
+      parts.forEach(p=>{if(Math.hypot(p.x-cx,p.y-cy)>30){p.h+=nh*0.42*dt;p.x+=Math.cos(p.h)*85*dt;p.y+=Math.sin(p.h)*85*dt;p.tr.push([p.x,p.y]);}
+        ctx.setLineDash([6,6]);ctx.strokeStyle='rgba(255,255,255,.55)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(p.x0,p.y0);ctx.lineTo(cx,cy);ctx.stroke();ctx.setLineDash([]);
+        ctx.strokeStyle='#ffd54f';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(p.x0,p.y0);p.tr.forEach(([x,y])=>ctx.lineTo(x,y));ctx.stroke();
+        arrow(p.x,p.y,p.h,1,'#ffd54f',4);
+        if(p.tr.length>40){const[x,y]=p.tr[Math.floor(p.tr.length*0.6)];label(x+Math.cos(p.h+nh*Math.PI/2)*28,y+Math.sin(p.h+nh*Math.PI/2)*28,nh>0?'往右偏':'往左偏','#b24a00',13);}});
+      label(W/2,22,nh>0?'虛線：地球不轉　黃線：北半球真正的路線（往右偏）':'虛線：地球不轉　黃線：南半球真正的路線（往左偏）','#10324f',14);return;}
+    // b3：繞著轉進去的漩渦
+    while(parts.length<34){parts.push({a:Math.random()*7,r:R*(0.7+Math.random()*0.35),tr:[]});}
+    parts.forEach(p=>{const vt=95*Math.sqrt(R/Math.max(p.r,30));p.a-=nh*vt/p.r*dt;p.r-=32*dt;const x=cx+Math.cos(p.a)*p.r,y=cy+Math.sin(p.a)*p.r;p.tr.push([x,y]);if(p.tr.length>22)p.tr.shift();});
+    parts=parts.filter(p=>p.r>34);
+    parts.forEach(p=>{const n=p.tr.length;if(n<2)return;for(let i=1;i<n;i++){ctx.strokeStyle=`rgba(255,255,255,${i/n*0.9})`;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(...p.tr[i-1]);ctx.lineTo(...p.tr[i]);ctx.stroke();}
+      const[a,b]=[p.tr[n-2],p.tr[n-1]];arrow(b[0],b[1],Math.atan2(b[1]-a[1],b[0]-a[0]),1,'#fff',3);});
+    // 大箭頭：逆時鐘（南半球順時鐘）
+    const a0=-nh*T*0.6;ctx.strokeStyle='#ffd54f';ctx.lineWidth=6;ctx.beginPath();ctx.arc(cx,cy,R*1.08,a0,a0-nh*4.6,nh>0);ctx.stroke();
+    const ae=a0-nh*4.6;arrow(cx+Math.cos(ae)*R*1.08,cy+Math.sin(ae)*R*1.08,ae-nh*Math.PI/2,1,'#ffd54f',6);
+    label(W/2,22,nh>0?'北半球：逆時鐘轉進中心 🌀':'南半球：順時鐘轉進中心','#10324f',15);}
+  // ---- A：旋轉圓盤 ----
+  const dGeo=()=>{const R=Math.min(W*0.22,H/2-40);return{R,L:[W*0.26,H/2+14],Rt:[W*0.74,H/2+14]};};
+  function drawDisk(c,R,ang,view){const[X,Y]=c,cols=['#5aa0d8','#f2c14e','#7cc47c','#e8835a','#a98bd6','#4fc1c1'];
+    for(let i=0;i<6;i++){const a=i*Math.PI/3;ctx.fillStyle=cols[i];ctx.beginPath();ctx.moveTo(X,Y);
+      const p0=rot([Math.cos(a),Math.sin(a)],ang);ctx.arc(X,Y,R,Math.atan2(p0[1],p0[0]),Math.atan2(p0[1],p0[0])+Math.PI/3);ctx.closePath();ctx.fill();}
+    ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.beginPath();ctx.arc(X,Y,R,0,7);ctx.stroke();
+    const hp=rot([0,-0.82],ang);ctx.font='22px sans-serif';ctx.textAlign='center';ctx.fillText('🏠',X+hp[0]*R,Y+hp[1]*R+8);
+    ctx.fillStyle='#10324f';ctx.font='bold 14px sans-serif';ctx.fillText(hemi>0?'北極':'南極',X,Y+5);ctx.textAlign='left';
+    if(view==='space'&&spinOn){const r=R+12,a0=-hemi*T*OMEGA;ctx.strokeStyle='#ffd54f';ctx.lineWidth=4;ctx.beginPath();ctx.arc(X,Y,r,a0-0.2,a0-hemi*1.6-0.2,hemi>0);ctx.stroke();const ae=a0-hemi*1.6-0.2;arrow(X+Math.cos(ae)*r,Y+Math.sin(ae)*r,ae-hemi*Math.PI/2,1,'#ffd54f',4);}}
+  function stepA(dt){const{R,L,Rt}=dGeo();ctx.fillStyle='#14263d';ctx.fillRect(0,0,W,H);
+    if(spinOn)disk.a+=hemi*OMEGA*dt;
+    disk.balls.forEach(b=>{if(!b.on)return;b.p[0]+=b.v[0]*dt;b.p[1]+=b.v[1]*dt;b.tr.push(rot(b.p,-disk.a));if(Math.hypot(...b.p)>1.02||b.tr.length>600)b.on=false;});
+    drawDisk(L,R,disk.a,'space');drawDisk(Rt,R,0,'disk');
+    const col=i=>['#ff4d4d','#ffffff','#1e3a8a','#ff9f1c','#2ec4b6','#e040fb','#222','#9be15d'][i%8];
+    disk.balls.forEach((b,i)=>{ctx.lineWidth=4;ctx.strokeStyle=col(i);
+      ctx.beginPath();b.tr.forEach((q,j)=>{const p=rot(q,disk.a);const x=L[0]+p[0]*R,y=L[1]+p[1]*R;j?ctx.lineTo(x,y):ctx.moveTo(x,y);});ctx.stroke();
+      ctx.beginPath();b.tr.forEach((q,j)=>{const x=Rt[0]+q[0]*R,y=Rt[1]+q[1]*R;j?ctx.lineTo(x,y):ctx.moveTo(x,y);});ctx.stroke();
+      if(b.on){const q=rot(b.p,-disk.a);[[L[0]+b.p[0]*R,L[1]+b.p[1]*R],[Rt[0]+q[0]*R,Rt[1]+q[1]*R]].forEach(([x,y])=>{ctx.fillStyle=col(i);ctx.beginPath();ctx.arc(x,y,8,0,7);ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();});}});
+    if(press&&press.cur){const[x0,y0]=press.scr,[x1,y1]=press.cur;if(Math.hypot(x1-x0,y1-y0)>10)arrow(x0,y0,Math.atan2(y1-y0,x1-x0),Math.hypot(x1-x0,y1-y0),'rgba(255,255,255,.8)',3);}
+    label(L[0],24,'🛰️ 從太空看：球直直飛','#10324f',14);label(Rt[0],24,`🧍 站在圓盤上看：球往${spinOn?(hemi>0?'右':'左'):'前直直'}${spinOn?'彎':'走'}`,'#b24a00',14);
+    if(!disk.balls.length)label(W/2,H-12,TOUCH?'👆 點一下圓盤丟球':'🖱️ 點一下圓盤丟球','#10324f',14);}
+  function throwBall(p,v){const n=Math.hypot(...v)||1;disk.balls.push({p:[...p],v:[v[0]/n*BALL_V,v[1]/n*BALL_V],tr:[],on:true});if(disk.balls.length>8)disk.balls.shift();}
+  function four(){for(let k=0;k<4;k++){const q=[Math.cos(k*Math.PI/2+0.3)*0.95,Math.sin(k*Math.PI/2+0.3)*0.95],p=rot(q,disk.a);throwBall(p,[-p[0],-p[1]]);}}
+  // ---- C：拖動颱風 ----
+  let LON0=114,LONS=16;const LATC=23.7,TWC=[120.95,23.7];
+  const sxk=()=>W/LONS,syk=()=>W/LONS/0.92,px=lo=>(lo-LON0)*sxk(),py=la=>H/2-(la-LATC)*syk(),lonAt=x=>LON0+x/sxk(),latAt=y=>LATC-(y-H/2)/syk();
+  const DIR8=['北','東北','東','東南','南','西南','西','西北'];
+  const dir8=(e,n)=>DIR8[Math.round(((Math.atan2(e,n)*180/Math.PI)+360)%360/45)%8];
+  // 颱風在 C 點，算 P 點的風（往哪裡吹的向量，東、北），逆時鐘旋轉＋一點往中心吹
+  function windAt(P,C){const dx=(P[0]-C[0])*0.92,dy=P[1]-C[1],d=Math.hypot(dx,dy)||1e-6;const s=d<0.9?d/0.9:Math.pow(0.9/d,0.7);
+    return{e:(-dy/d-0.35*dx/d)*s,n:(dx/d-0.35*dy/d)*s,d};}
+  function cState(){const w=windAt(TWC,tyPos),sp=Math.hypot(w.e,w.n);const pos=dir8((tyPos[0]-TWC[0])*0.92,tyPos[1]-TWC[1]),from=dir8(-w.e,-w.n);
+    if(w.d<0.8)return{k:'center',pos,from};if(w.d>7.5)return{k:'far',pos,from};
+    const cross=Math.abs(w.e)/sp;if(cross<0.45)return{k:'along',pos,from};return{k:w.e>0?'east':'west',pos,from};}
+  function updC(force){const s=cState(),key=s.k+s.pos+s.from;if(!force&&key===cKey)return;cKey=key;
+    const champi=s.k==='east'&&(s.pos==='東北'||s.pos==='北');
+    const msg={center:`颱風中心就在臺灣附近，四面八方的風向一直在變。`,far:`颱風在臺灣的<b>${s.pos}方</b>，可是離得太遠，颱風的風吹不太到臺灣。`,
+      along:`颱風在臺灣的<b>${s.pos}方</b>，臺灣吹<b>${s.from}風</b>。風大致<b>沿著中央山脈</b>吹，沒有翻過山，背風低壓不明顯。`,
+      east:`颱風在臺灣的<b>${s.pos}方</b>，臺灣吹<b>${s.from}風</b>，風從西邊翻過中央山脈，<b>背風面在花東</b>。花東變熱、氣壓變低，出現<b>背風低壓</b>（橘色 L），會把颱風往花東這邊拉。`,
+      west:`颱風在臺灣的<b>${s.pos}方</b>，臺灣吹<b>${s.from}風</b>，風從東邊翻過中央山脈，<b>背風面換到西部</b>。這時候西部可能變得比較熱，背風低壓出現在西部（橘色 L）。`}[s.k];
+    $('#tSpinStat').innerHTML=`<p class="spinstat">📍 ${msg}${champi?'<br>👉 這就是<b>薔琵</b> 10/23 晚上的情形！剛好太平洋高氣壓的推力很弱，背風低壓的拉力占上風，薔琵就在宜蘭外海<b>繞了一圈</b>。':''}</p>`;
+    const steps=s.k==='far'?[{i:'🌀',t:'颱風逆時鐘轉'},{i:'📏',t:'離臺灣太遠'},{i:'😌',t:'臺灣的風不太受影響'}]:s.k==='center'?[{i:'🌀',t:'颱風中心在臺灣附近'},{i:'🔀',t:'風向一直變'}]:
+      s.k==='along'?[{i:'🌀',t:'颱風逆時鐘轉'},{i:'💨',t:`臺灣吹${s.from}風`},{i:'↕️',t:'沿著山脈吹'},{i:'❔',t:'背風低壓不明顯'}]:
+      [{i:'🌀',t:'颱風逆時鐘轉'},{i:'💨',t:`臺灣吹${s.from}風`},{i:'⛰️',t:'翻過中央山脈'},{i:'🅻',t:`背風低壓在${s.k==='east'?'花東':'西部'}`,d:'down'},{i:'🧲',t:'把颱風往那邊拉'}];
+    chainBox.show(steps,'逆時鐘的風 ➜ 背風低壓');}
+  function stepC(){ctx.fillStyle='#2f6fa8';ctx.fillRect(0,0,W,H);
+    ctx.beginPath();for(const r of EA_RINGS){r.forEach(([x,y],i)=>i?ctx.lineTo(px(x),py(y)):ctx.moveTo(px(x),py(y)));ctx.closePath();}ctx.fillStyle='#7da35a';ctx.fill('evenodd');
+    ctx.strokeStyle='#8b6b43';ctx.lineWidth=5;ctx.lineCap='round';ctx.beginPath();for(let la=22.2;la<=24.9;la+=0.1){const x=px(ridgeLon(la)),y=py(la);la<22.25?ctx.moveTo(x,y):ctx.lineTo(x,y);}ctx.stroke();
+    // 薔琵路徑（淡淡的）
+    ctx.strokeStyle='rgba(255,225,77,.55)';ctx.lineWidth=2;ctx.setLineDash([5,5]);ctx.beginPath();TY_CHAMPI.forEach(([,la,lo],i)=>i?ctx.lineTo(px(lo),py(la)):ctx.moveTo(px(lo),py(la)));ctx.stroke();ctx.setLineDash([]);
+    ctx.fillStyle='rgba(255,225,77,.9)';ctx.font='12px sans-serif';ctx.fillText('薔琵路徑（簡化）',px(123.6),py(21.6));
+    // 風場：颱風四周的逆時鐘風
+    const step=W/16;for(let x=step/2;x<W;x+=step)for(let y=step/2;y<H;y+=step){const w=windAt([lonAt(x),latAt(y)],tyPos);const sp=Math.hypot(w.e,w.n);if(sp<0.12||w.d<0.35)continue;
+      const L=8+18*sp,ang=Math.atan2(-w.n,w.e);const f=(T*0.8+(x+y)*0.01)%1;ctx.globalAlpha=0.35+0.4*sp;arrow(x-Math.cos(ang)*L/2+Math.cos(ang)*f*6,y-Math.sin(ang)*L/2+Math.sin(ang)*f*6,ang,L,'#fff',2);ctx.globalAlpha=1;}
+    // 臺灣上空的風（大箭頭）
+    const s=cState(),w=windAt(TWC,tyPos),sp=Math.hypot(w.e,w.n);
+    if(s.k!=='far'&&s.k!=='center'){const ang=Math.atan2(-w.n,w.e);for(let k=-1;k<=1;k++){const la=23.7+k*0.8,x0=px(TWC[0])+Math.cos(ang)*(-34),y0=py(la)+Math.sin(ang)*(-34);arrow(x0,y0,ang,48,'#ffd54f',5);}
+      label(px(TWC[0])-120,py(25.9),`臺灣吹${s.from}風`,'#b24a00',15);}
+    if(s.k==='east'||s.k==='west'){const Lp=s.k==='east'?CHAMPI_LEE:[120.25,23.0];const lx=px(Lp[0]),ly=py(Lp[1]),pul=0.5+0.5*Math.sin(T*5);
+      ctx.fillStyle='rgba(240,138,36,.4)';ctx.beginPath();ctx.arc(lx,ly,14+7*pul,0,7);ctx.fill();ctx.font='bold 28px sans-serif';ctx.fillStyle='#f08a24';ctx.textAlign='center';ctx.fillText('L',lx,ly+10);ctx.textAlign='left';
+      const X=px(tyPos[0]),Y=py(tyPos[1]),dd=Math.hypot(lx-X,ly-Y);if(dd>40)arrow(X,Y,Math.atan2(ly-Y,lx-X),Math.min(dd*0.45,90),'#f08a24',5);
+      label(lx+(s.k==='east'?70:-70),ly+44,'背風低壓','#b24a00',14);}
+    const X=px(tyPos[0]),Y=py(tyPos[1]);swirl(X,Y,58,1,T);drawTySym(ctx,X,Y,13,'ty');
+    if(!press)label(X,Y-72,TOUCH?'👆 拖我':'🖱️ 拖我','#10324f',13);}
+  // ---- 觸控與滑鼠 ----
+  function xy(e){const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*W,(e.clientY-r.top)/r.height*H];}
+  function down(e){if(tab!=='a'&&tab!=='c')return;const[x,y]=xy(e);
+    if(tab==='c'){press={c:true};cv.setPointerCapture(e.pointerId);tyPos=[clamp(lonAt(x),LON0+0.5,LON0+LONS-0.5),clamp(latAt(y),latAt(H-10),latAt(10))];updC();return;}
+    const{R,L,Rt}=dGeo();for(const[c,v]of[[L,'space'],[Rt,'disk']]){let u=[(x-c[0])/R,(y-c[1])/R];const d=Math.hypot(...u);if(d>1.15)continue;if(d>0.95)u=[u[0]/d*0.95,u[1]/d*0.95];
+      press={v,p:v==='disk'?rot(u,disk.a):u,scr:[c[0]+u[0]*R,c[1]+u[1]*R],cur:null};cv.setPointerCapture(e.pointerId);e.preventDefault();return;}}
+  function move(e){if(!press)return;const[x,y]=xy(e);if(press.c){tyPos=[clamp(lonAt(x),LON0+0.5,LON0+LONS-0.5),clamp(latAt(y),latAt(H-10),latAt(10))];updC();return;}press.cur=[x,y];}
+  function up(e){if(!press)return;const P=press;press=null;if(P.c)return;const[x,y]=xy(e);const dx=x-P.scr[0],dy=y-P.scr[1];
+    let v=Math.hypot(dx,dy)<14?[-P.p[0],-P.p[1]]:[dx,dy];if(Math.hypot(dx,dy)>=14&&P.v==='disk')v=rot(v,disk.a);if(Math.hypot(...v)<0.05)v=[0,-1];throwBall(P.p,v);}
+  function frame(dt){if(!cv)return;const r=cv.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight||!r.width)return;dt=Math.min(dt,0.1);T+=dt;
+    fitCanvas(cv);W=800;H=W*cv.height/cv.width;LONS=H>W*0.6?11:16;LON0=122-LONS/2;ctx.save(); // 手機畫面比較高，地圖放大一點
+    ctx.scale(cv.width/W,cv.height/H);ctx.clearRect(0,0,W,H);
+    if(tab==='a')stepA(dt);else if(tab==='c')stepC();else{const R=Math.min(H/2-40,250),cx=W/2,cy=H/2+14;drawLow(cx,cy,R);stepB(dt,cx,cy,R);}ctx.restore();}
+  return{init,setTab,setHemi,frame,four,champi(){tyPos=[122.8,24.9];updC();},get hemi(){return hemi},set spin(v){spinOn=v;disk.balls=[];setTab(tab);}};
 })();

@@ -90,6 +90,10 @@ function initPage(p){if(inited[p])return;inited[p]=1;
    $('#tQuick').onclick=()=>Typhoon.quick();$('#tShowSST').onchange=e=>Typhoon.showSST=e.target.checked;$('#tShowHigh').onchange=e=>Typhoon.showHigh=e.target.checked;
    LeeExplain.init($('#tLeeCv'),makeChain($('#tLeeChain')));$$('#tLeeSteps .chip').forEach(b=>b.onclick=()=>{LeeExplain.setAuto(false);LeeExplain.step(+b.dataset.s);});
    $('#tLeeAuto').onclick=()=>LeeExplain.setAuto(!LeeExplain.auto);$('#tLeeGo3D').onclick=()=>{show('sw');setTimeout(()=>{try{WindTW.setTopic('foehn');}catch(e){}},120);};
+   SpinExplain.init($('#tSpinCv'),makeChain($('#tSpinChain')));$$('#tSpinTabs .chip').forEach(b=>b.onclick=()=>SpinExplain.setTab(b.dataset.t));
+   $('#tSpinHemi').onclick=()=>SpinExplain.setHemi(-SpinExplain.hemi);$('#tSpinFour').onclick=()=>SpinExplain.four();$('#tSpinRot').onchange=e=>SpinExplain.spin=e.target.checked;
+   $('#tSpinClear').onclick=()=>SpinExplain.spin=$('#tSpinRot').checked;$('#tSpinChampi').onclick=()=>SpinExplain.champi();
+   $('#tLeeSpin').onclick=()=>{SpinExplain.setTab('c');$('#tSpinCard').scrollIntoView({behavior:'smooth',block:'start'});};
    $$('#tZoom .chip').forEach(b=>b.onclick=()=>Typhoon.zoom(b.dataset.z));$('#tShowYL').onchange=e=>Typhoon.showYL=e.target.checked;
    $('#tView').onclick=e=>{const b=e.target;b.dataset.v=b.dataset.v==='sat'?'chart':'sat';b.textContent='切換：'+(b.dataset.v==='sat'?'地面天氣圖':'衛星雲圖');};
    makeQuiz($('#q4'),'q4',[
@@ -97,6 +101,8 @@ function initPage(p){if(inited[p])return;inited[p]=1;
     {q:'在地面天氣圖上，颱風的特徵是什麼？',o:['等壓線分布非常密集的低氣壓','等壓線很稀疏的高氣壓','一條藍色三角形的線','沒有等壓線'],a:0,w:'颱風是等壓線非常密集的低氣壓。'},
     {q:'想知道颱風生成後往哪裡走、強度怎麼變，最適合看哪一種資料？',o:['累積雨量圖','颱風行進路線圖','溫度計','星座盤'],a:1,w:'颱風行進路線圖可以看出生成和消散地點、路線和強度變化。'},
     {q:'某颱風近中心最大風速是每秒 40 公尺，它屬於哪一級？',o:['輕度颱風','中度颱風','強烈颱風','熱帶性低氣壓'],a:1,w:'32.7～50.9 公尺／秒是中度颱風。'},
+    {q:'北半球颱風的風為什麼是逆時鐘方向旋轉？',o:['因為海水是逆時鐘流動的','因為往中心吹的風，受地球自轉影響往右偏','因為月亮把它轉起來','每個颱風都不一樣，隨便轉'],a:1,w:'空氣往低氣壓中心擠，在北半球一路往右偏（科氏力），就繞成逆時鐘的漩渦；南半球相反，是順時鐘。'},
+    {q:'颱風的風「逆時鐘轉」，跟薔琵打轉有什麼關係？',o:['逆時鐘轉會讓颱風自己繞圈圈','逆時鐘的風決定臺灣吹西風，在花東形成背風低壓把颱風拉住','兩者完全沒有關係','逆時鐘轉讓颱風變成順時鐘'],a:1,w:'颱風自己旋轉不會讓它繞圈。颱風在東北方時，逆時鐘的風讓臺灣吹西風，翻過中央山脈在花東形成背風低壓；推力又弱，才被拉住繞了一圈。'},
     {q:'2026 年薔琵颱風在宜蘭外海「繞了一圈」，主要原因是什麼？',o:['海水突然結冰','太平洋高氣壓的推力變弱，又被花東的背風低壓拉住','颱風迷路了','颱風眼不見了'],a:1,w:'推力（引導氣流）弱的時候，背風低壓的拉力就占上風，颱風在原地打轉。'},
     {q:'颱風的風從西邊翻過中央山脈往下吹，為什麼臺東會變得又熱又乾？',o:['空氣下山時溫度升高，水分已經在山的西邊下成雨了','太陽突然變大','海水變得很熱','颱風眼剛好經過'],a:0,w:'爬山變冷下雨、下山變熱變乾，這就是焚風。'},
     {q:'颱風登陸臺灣之後，強度通常會？',o:['變得更強','減弱','完全不變','變成冷鋒'],a:1,w:'高山破壞颱風結構，陸地也沒有溫暖海水供應水蒸氣，所以會減弱。'}]);}

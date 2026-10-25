@@ -47,6 +47,8 @@ input[type=range]{width:100%;accent-color:var(--accent);height:28px}
 .chain-node{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:3px 10px;font-size:15px;opacity:.25;transform:scale(.9);transition:all .35s}
 .chain-node.on{opacity:1;transform:scale(1)}.chain-node.up.on{border-color:#e53935}.chain-node.down.on{border-color:#1e88e5}
 .chain-node.up b{color:#e53935}.chain-node.down b{color:#1e88e5}
+#tSpinCv{aspect-ratio:800/400;max-width:920px;margin-left:auto;margin-right:auto}@media (max-width:600px){#tSpinCv{aspect-ratio:800/580}}
+.spinstat{background:rgba(255,213,79,.18);border-left:4px solid #f0b400;border-radius:8px;padding:6px 10px;margin:8px 0 0}
 .chain-arrow{color:var(--accent2);font-weight:bold}
 .quiz{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:14px}
 .quiz h3{margin:0 0 8px}
@@ -333,11 +335,17 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
    
   </div>
  </div>
+ <div class="card" id="tSpinCard" data-nolean="1" style="margin-top:14px"><h3>🌀 颱風的風為什麼是逆時鐘轉？（跟薔琵打轉有什麼關係？）</h3>
+  <div class="chips" id="tSpinTabs"><button class="chip" data-t="b1">① 往低壓擠</button><button class="chip" data-t="b2">② 地球自轉往右偏</button><button class="chip" data-t="b3">③ 逆時鐘漩渦</button><button class="chip" data-t="a">🎠 旋轉圓盤丟球</button><button class="chip" data-t="c">🧭 拖動颱風看臺灣的風</button></div>
+  <canvas id="tSpinCv" style="width:100%;display:block;border-radius:10px;margin-top:8px"></canvas>
+  <div class="chips"><button class="btn small ghost" id="tSpinHemi" data-for="b2 b3 a">🌏 切換：南半球</button><button class="btn small" id="tSpinFour" data-for="a">🎯 從四個方向一起丟</button><label class="chip" data-for="a"><input type="checkbox" id="tSpinRot" checked> 圓盤會轉</label><button class="btn small ghost" id="tSpinClear" data-for="a">🧽 擦掉</button><button class="btn small" id="tSpinChampi" data-for="c">📍 放到薔琵 10/23 晚上的位置</button></div>
+  <div id="tSpinStat"></div><div id="tSpinChain" style="margin-top:8px"></div><div id="tSpinTxt"></div>
+  <p class="src">「往右偏」就是科氏力（地球自轉造成的偏向），圖中的偏轉和風場都是簡化示意。</p></div>
  <div class="card" id="tLeeCard" data-nolean="1" style="margin-top:14px;display:none"><h3>⛰️ 背風低壓是怎麼來的？（薔琵為什麼會打轉、臺東為什麼半夜 39℃）</h3>
   <div class="chips" id="tLeeSteps"><button class="chip" data-s="1">① 颱風帶來西風</button><button class="chip" data-s="2">② 爬山變冷下雨</button><button class="chip" data-s="3">③ 下山變熱：焚風</button><button class="chip" data-s="4">④ 背風低壓拉住颱風</button></div>
   <canvas id="tLeeCv" style="width:100%;aspect-ratio:800/300;display:block;border-radius:10px;margin-top:8px"></canvas>
   <div id="tLeeChain" style="margin-top:8px"></div><div id="tLeeTxt"></div>
-  <div class="chips"><button class="btn small" id="tLeeAuto">▶ 自動播放四個步驟</button><button class="btn small ghost" id="tLeeGo3D">🏔️ 到「臺灣的風」看 3D 焚風</button></div>
+  <div class="chips"><button class="btn small" id="tLeeAuto">▶ 自動播放四個步驟</button><button class="btn small ghost" id="tLeeSpin">🌀 颱風的風為什麼逆時鐘轉？</button><button class="btn small ghost" id="tLeeGo3D">🏔️ 到「臺灣的風」看 3D 焚風</button></div>
   <p class="src">資料來源：中央氣象署、氣象專家鄭明典與吳聖宇（聯合報、中時新聞網 2026/10/23～24 報導）。溫度變化為簡化示意。</p></div>
  <div class="card" style="margin-top:14px"><h4>颱風的強度分級與符號（看近中心最大風速）</h4>
     <table class="mini tyt"><tr><th>符號</th><th>強度</th><th>近中心最大風速</th><th>像什麼感覺？</th></tr>
