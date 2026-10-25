@@ -181,6 +181,9 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
 #enCv{aspect-ratio:800/440}
 #enMap{width:100%;min-width:680px;aspect-ratio:1000/430;display:block;border-radius:10px}.mapscroll{overflow-x:auto;border-radius:10px;max-width:100%}#sg .two>*,#sg .grid>*{min-width:0}
 @media (max-width:1000px){#enCv{height:auto;width:100%;max-height:none}}
+.gterm{border:0;background:none;padding:0;font:inherit;color:var(--accent);text-decoration:underline dotted 2px;text-underline-offset:3px;cursor:help;font-weight:bold}
+#glTip{position:fixed;z-index:80;background:var(--card);color:var(--ink);border:2px solid var(--accent);border-radius:12px;padding:8px 12px;box-shadow:0 6px 20px rgba(0,0,0,.3);font-size:15px;line-height:1.55;display:none}#glTip.on{display:block}
+#twdCv{width:100%;max-width:960px;aspect-ratio:800/400;display:block;margin:0 auto;border-radius:10px}
 /* 提示文字：有滑鼠的電腦顯示滑鼠操作，平板／手機顯示觸控操作 */
 .t-only{display:none}
 @media (hover:none),(pointer:coarse){.m-only{display:none}.t-only{display:inline}}
@@ -470,8 +473,9 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
  <div class="goal"><span><b>延伸</b> 世界各地近三年有名的氣候事件</span><span><b>延伸</b> 找原因：全球暖化與聖嬰現象</span><span><b>延伸</b> 和臺灣比一比</span></div>
  <div class="card" style="margin-bottom:12px"><h3>🌡️ 地球的「暖化條紋」：一條代表一年</h3><canvas id="gsCv"></canvas>
   <p id="gsRead"></p>
-  <p>藍色是比較涼的年，紅色是比較熱的年。越右邊越紅：<b>2024 年</b>是有紀錄以來全球最熱的一年，也是第一次整年比工業革命前高出超過 <b>1.5℃</b>；2023、2025 年也都是前三熱。<span class="m-only">把滑鼠移到條紋上</span><span class="t-only">用手指點條紋</span>看看每一年。</p>
+  <p>藍色是比較涼的年，紅色是比較熱的年。越右邊越紅：<b>2024 年</b>是有紀錄以來全球最熱的一年，也是第一次整年比<button class="gterm" data-g="工業革命前">工業革命前</button>高出超過 <button class="gterm" data-g="1.5℃">1.5℃</button>；2023、2025 年也都是前三熱。<span class="m-only">把滑鼠移到條紋上</span><span class="t-only">用手指點條紋</span>看看每一年。</p>
   <p class="src">資料：美國航太總署（全球年平均氣溫）；2024 年 1.55℃ 為世界氣象組織公布值。</p></div>
+ <div class="card" style="margin-bottom:12px"><h3>📖 名詞小辭典 <small class="src">點一下名詞看解釋；事件卡裡藍色虛線的字也可以點</small></h3><div class="chips" id="glChips"></div></div>
  <div class="grid">
   <div class="stage"><div class="globe-host" id="wgHost"><div class="wpins"></div><div class="hint"><span class="m-only">🖱️ 拖曳旋轉｜滾輪縮放｜點圖示看事件</span><span class="t-only">👆 拖曳旋轉｜兩指縮放｜點圖示看事件</span></div></div></div>
   <div class="panel">
@@ -500,18 +504,23 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
  </div>
  <p class="src">前後對比圖是依新聞照片和衛星影像重新繪製的示意圖，不是真實照片。</p>
 
+ <div class="card" id="twdCard" data-nolean="1" style="margin-top:18px"><h3>💨 先認識「信風」：赤道附近為什麼一直吹東風？</h3>
+  <canvas id="twdCv"></canvas>
+  <div class="chips" id="twdSteps" style="margin-top:8px"><button class="chip" data-s="1">① 赤道最熱，空氣上升</button><button class="chip" data-s="2">② 兩邊空氣補過來</button><button class="chip" data-s="3">③ 地球自轉一偏：信風</button><button class="btn small ghost" id="twdAuto"></button></div>
+  <p id="twdCap" style="margin-top:6px"></p>
+  <p class="src">從太空往下看的示意圖：上面是北、右邊是東。「往右偏」就是颱風頁學過的科氏力（地球自轉造成的偏向）。</p></div>
  <h3 style="margin-top:18px" id="enCard">🌊 聖嬰實驗室：太平洋的海水一搬家，全世界的天氣都跟著變</h3>
  <div class="grid">
   <div class="stage"><canvas id="enCv"></canvas></div>
   <div class="panel">
+   <div class="card" data-nolean="1"><h3>🤔 聖嬰是什麼？</h3><p>赤道附近一直吹著從東往西的<button class="gterm" data-g="信風">信風</button>（<button class="btn small ghost" data-twd="1">往上看動畫</button>），把太陽曬暖的海水推到西邊的印尼附近，那裡的海水最熱、雲最多、雨也最多；東邊的秘魯外海則有冰冷的深層海水湧上來（<button class="gterm" data-g="冷水上湧">冷水上湧</button>），帶來很多魚。</p>
+    <p>當信風<b>變弱</b>，溫暖的海水就往東流回來，下雨的地方也跟著往東搬家，這就是<b>聖嬰現象</b>。信風<b>特別強</b>的時候則相反，叫做<button class="gterm" data-g="反聖嬰">反聖嬰</button>（拉尼娜）。</p></div>
    <div class="card"><h3>🎛️ 改變信風的強弱</h3>
     <div class="ctl"><label>信風</label><input type="range" id="enWind" min="-20" max="180" step="5" value="100"><output id="enWindv"></output></div>
     <div class="chips" id="enPre"><button class="chip" data-v="1">😊 正常年</button><button class="chip" data-v="0.45">🔥 聖嬰</button><button class="chip" data-v="-0.2">🚨 2026 超強聖嬰</button><button class="chip" data-v="1.6">🧊 反聖嬰</button></div>
     <div class="data" style="margin-top:8px"><div><span>現在的狀態</span><b id="enState"></b></div><div><span>赤道東太平洋海水（和平常比）</span><b id="enSST"></b></div></div>
     <p id="enWho" style="margin-top:6px"></p></div>
    <div id="enChain"></div>
-   <div class="card"><h3>🤔 聖嬰是什麼？</h3><p>赤道附近一直吹著從東往西的<b>信風</b>，把太陽曬暖的海水推到西邊的印尼附近，那裡的海水最熱、雲最多、雨也最多；東邊的秘魯外海則有冰冷的深層海水湧上來，帶來很多魚。</p>
-    <p>當信風<b>變弱</b>，溫暖的海水就往東流回來，下雨的地方也跟著往東搬家，這就是<b>聖嬰現象</b>。信風<b>特別強</b>的時候則相反，叫做<b>反聖嬰</b>（拉尼娜）。</p></div>
   </div>
  </div>
  <div class="two" style="margin-top:12px">
@@ -544,7 +553,7 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
  <tr><td>K 氣候變遷趨勢</td><td>🔥 氣候變遷</td><td>讀臺灣年均溫與全球氣溫圖。</td></tr>
  <tr><td>L 臺灣極端天氣</td><td>🔥 事件卡、雨量等級計</td><td>討論百年大旱、2025 豪雨。</td></tr>
  <tr><td>M 影響與危機</td><td>🔥 影響示意、地球頁</td><td>調高二氧化碳，看影響等級、冰河，回地球頁看北極海冰。</td></tr>
- <tr><td>延伸：全球近年氣候事件</td><td>🗺️ 全球氣候事件</td><td>暖化條紋看 2023～2025 最熱的年；3D 地球上 15 個 2023～2026 年的事件，可依年份、類型篩選或「依時間順序看一遍」，每張卡片都有「和臺灣有什麼關係」；5 組前後對比圖（拖動中間的線）；聖嬰實驗室拖動信風滑桿，看暖水、雲雨移動與全球乾溼變化。</td></tr>
+ <tr><td>延伸：全球近年氣候事件</td><td>🗺️ 全球氣候事件</td><td>暖化條紋看 2023～2025 最熱的年；3D 地球上 15 個 2023～2026 年的事件，可依年份、類型篩選或「依時間順序看一遍」，每張卡片都有「和臺灣有什麼關係」；5 組前後對比圖（拖動中間的線）；名詞小辭典（點名詞看白話解釋）；「信風是什麼？」三步驟動畫（連結颱風頁的科氏力）；聖嬰實驗室拖動信風滑桿，看暖水、雲雨移動與全球乾溼變化。</td></tr>
  <tr><td>N 二氧化碳與氣溫</td><td>🔥 雙軸圖、溫室效應動畫</td><td>滑鼠移到圖上（平板：點一下圖）比較兩條線；調整二氧化碳看溫度計。</td></tr></table></div>
  <div class="card" style="margin-top:12px"><h3>📱 平板／iPad 操作提示</h3><ul>
   <li>螢幕寬度小於 1100 像素（平板、iPad、手機）時，上方的單元列會收成右下角的 <b>☰ 選單元</b> 按鈕，點一下會跳出大圖示的單元選單。</li>

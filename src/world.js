@@ -250,7 +250,7 @@ const Enso=(()=>{
     drawMap();}
   function cloud(x,y,r,a){ctx.fillStyle=`rgba(245,248,252,${a})`;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.arc(x-r*.9,y+r*.35,r*.7,0,7);ctx.arc(x+r*.9,y+r*.35,r*.75,0,7);ctx.arc(x,y-r*.6,r*.75,0,7);ctx.fill();}
   function arrow(x1,y1,x2,y2,col,w){const c=ctx;c.strokeStyle=c.fillStyle=col;c.lineWidth=w;c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();const a=Math.atan2(y2-y1,x2-x1);c.beginPath();c.moveTo(x2,y2);c.lineTo(x2-12*Math.cos(a-0.45),y2-12*Math.sin(a-0.45));c.lineTo(x2-12*Math.cos(a+0.45),y2-12*Math.sin(a+0.45));c.fill();}
-  function frame(t,dt){if(!cv)return;fitCanvas(cv);shown+=(s-shown)*Math.min(1,dt*3);const v=shown,c=ctx;c.save();c.scale(cv.width/W,cv.height/H);
+  function frame(t,dt){if(!cv)return;fitCanvas(cv);const nar=cv.clientWidth<560;shown+=(s-shown)*Math.min(1,dt*3);const v=shown,c=ctx;c.save();c.scale(cv.width/W,cv.height/H);
     const sky=c.createLinearGradient(0,0,0,175);sky.addColorStop(0,'#5b9bd8');sky.addColorStop(1,'#cfe6fa');c.fillStyle=sky;c.fillRect(0,0,W,H);
     // 海洋：溫暖海水層（依海溫上色）＋冰冷深層
     const deep=c.createLinearGradient(0,200,0,H);deep.addColorStop(0,'#1f4f8a');deep.addColorStop(1,'#0b2340');c.fillStyle=deep;c.fillRect(0,150,W,H-150);
@@ -261,6 +261,7 @@ const Enso=(()=>{
     c.fillStyle='rgba(255,255,255,.75)';for(const p of parts){p.u-=dt*0.03*v;if(p.u<0.08)p.u=0.86;if(p.u>0.88)p.u=0.09;const x=p.u*W,a=ys(p.u,v),b=yt(p.u,v);c.fillRect(x,a+4+p.d*(b-a-8),3,2);}
     // 秘魯沿岸冷水上湧
     if(v>0.55){const k=clamp((v-0.55)/0.8,0,1);for(let i=0;i<3;i++){const x=640+i*30,yy=360-((t*30+i*40)%80)*k;arrow(x,yy+40,x,yy,`rgba(140,210,255,${0.35+0.5*k})`,3);}
+      if(!nar){c.font='bold 13px sans-serif';c.textAlign='right';c.fillStyle=`rgba(190,230,255,${0.5+0.5*k})`;c.fillText('冷水上湧：深層冷水往上冒 ➜',628,392);}
       c.font='22px sans-serif';for(let i=0;i<Math.round(1+k*3);i++)c.fillText('🐟',600+i*30,ys(0.78,v)+28+(i%2)*14);}
     // 陸地：西邊印尼／澳洲，東邊南美洲
     const a0=anom(v);const dryW=clamp(a0/2.4,0,1),wetE=clamp((a0-0.8)/1.8,0,1);
@@ -276,13 +277,14 @@ const Enso=(()=>{
     if(dryW>0.35){c.font='24px sans-serif';c.globalAlpha=clamp((dryW-0.35)/0.4,0,1);c.fillText('🔥',18,132);c.fillText('☀️',30,40);c.globalAlpha=1;}
     // 大氣的風（沃克環流）：海面的信風往西、高空往東、東邊下沉
     const wv=v;if(wv>0.05){const n=Math.round(2+wv*2.2);for(let i=0;i<n;i++){const x=W*0.86-i*(W*0.62/n);const L=26+wv*30;arrow(x,150,x-L,150,'rgba(255,255,255,.95)',3+wv);}
-      arrow(xc+70,40,Math.min(W*0.85,xc+260),40,'rgba(255,255,255,.6)',2.5);arrow(W*0.9,55,W*0.9,120,'rgba(255,255,255,.6)',2.5);}
+      const ux=Math.min(W*0.85,xc+260);arrow(xc+70,40,ux,40,'rgba(255,255,255,.75)',2.5);arrow(W*0.9,55,W*0.9,120,'rgba(255,255,255,.75)',2.5);
+      if(!nar){c.font='bold 13px sans-serif';c.textAlign='center';c.fillStyle='#fff';c.fillText('空氣在高空往東回去',(xc+70+ux)/2,60);c.textAlign='right';c.fillText('空氣往下沉：',W*0.9-8,92);c.fillText('晴朗少雨',W*0.9-8,108);c.textAlign='left';c.fillText('⬆ 空氣上升：',xc+62,96);c.fillText('多雲多雨',xc+62,112);}}
     else{for(let i=0;i<3;i++){const x=W*0.2+i*90;arrow(x,150,x+40,150,'rgba(255,220,120,.95)',3);}}
     // 文字標籤
     c.font='bold 15px sans-serif';c.textAlign='left';c.fillStyle='#173a5e';c.fillText('印尼・澳洲',6,112);c.textAlign='right';c.fillText('南美洲（秘魯）',W-4,52);
-    c.textAlign='center';c.fillStyle='rgba(255,255,255,.95)';c.font='bold 14px sans-serif';c.fillText(wv>0.05?'⬅ 信風（從東往西吹）':'西風爆發（往東吹）➡',W*0.5,140);
+    c.textAlign='center';c.fillStyle='rgba(255,255,255,.95)';c.font='bold 14px sans-serif';c.fillText(wv>0.05?'⬅ 信風（從東往西吹）':'風反過來往東吹 ➡',W*0.5,140);
     c.fillText('溫暖的海水',W*0.3,Math.min(yt(0.3,v)-10,ys(0.3,v)+40));c.fillStyle='rgba(200,225,255,.85)';c.fillText('冰冷的深層海水',W*0.5,415);
-    c.fillStyle='rgba(255,255,255,.9)';c.font='13px sans-serif';c.fillText('赤道太平洋：從側面切開來看（示意）',W*0.5,20);
+    if(!nar){c.fillStyle='rgba(255,255,255,.9)';c.font='13px sans-serif';c.fillText('赤道太平洋：從側面切開來看（示意）',W*0.5,20);}
     // 尼諾 3.4 區
     const xa=0.5*W,xb=0.74*W;c.strokeStyle='#ffd54f';c.lineWidth=2;c.setLineDash([4,4]);c.strokeRect(xa,ys(0.62,v)-4,xb-xa,30);c.setLineDash([]);c.fillStyle='#ffd54f';c.font='bold 13px sans-serif';c.fillText('科學家量海溫的地方',(xa+xb)/2,ys(0.62,v)+42);
     c.restore();}
@@ -311,6 +313,73 @@ const Enso=(()=>{
   return {init,set,frame,drawMap,get s(){return s}};
 })();
 
+
+/* ---- 信風是什麼？（三步驟動畫，上北下南、左西右東） ---- */
+const TradeWind=(()=>{
+  let cv,ctx,stepN=1,auto=true,tAcc=0,parts=[],ship=0;
+  const W=800,H=400,Y=lat=>200-lat*170/35;
+  const CAP={1:'① 太陽直射赤道附近，海面和地面最熱，空氣受熱<b>往上升</b>，在赤道上空排成一整排雲（所以赤道附近常下雨）。',
+    2:'② 赤道的空氣往上走了，南北兩邊比較涼的空氣就<b>往赤道補過來</b>：北半球的風往南吹，南半球的風往北吹。',
+    3:'③ 可是地球在自轉！就像颱風頁學過的：<b>北半球往右偏、南半球往左偏</b>。兩邊的風都被偏成<b>從東往西吹</b>，這就是<b>信風</b>（北邊叫東北信風，南邊叫東南信風）。以前的帆船靠它橫越大海做買賣，所以英文叫 trade wind（貿易風）。'};
+  function init(c){cv=c;ctx=c.getContext('2d');for(let i=0;i<46;i++)parts.push(spawn(Math.random()));set(1,true);}
+  function spawn(r){const n=Math.random()<0.5?1:-1;return {x:40+Math.random()*720,lat:n*(14+(r??0)*16+Math.random()*2),n};}
+  function set(k,keepAuto){stepN=k;tAcc=0;if(!keepAuto)auto=false;$$('#twdSteps .chip').forEach(b=>b.classList.toggle('on',+b.dataset.s===k));$('#twdCap').innerHTML=CAP[k];
+    $('#twdAuto').textContent=auto?'⏸ 停止自動播放':'▶ 自動播放';}
+  function cloud(x,y,r){const c=ctx;c.fillStyle='rgba(255,255,255,.92)';c.beginPath();c.arc(x,y,r,0,7);c.arc(x-r*.9,y+r*.3,r*.7,0,7);c.arc(x+r*.9,y+r*.3,r*.7,0,7);c.fill();}
+  function arrow(x1,y1,x2,y2,col,w,cx,cy){const c=ctx;c.strokeStyle=c.fillStyle=col;c.lineWidth=w;c.beginPath();c.moveTo(x1,y1);if(cx!=null)c.quadraticCurveTo(cx,cy,x2,y2);else c.lineTo(x2,y2);c.stroke();
+    const a=cx!=null?Math.atan2(y2-cy,x2-cx):Math.atan2(y2-y1,x2-x1);c.beginPath();c.moveTo(x2,y2);c.lineTo(x2-16*Math.cos(a-0.45),y2-16*Math.sin(a-0.45));c.lineTo(x2-16*Math.cos(a+0.45),y2-16*Math.sin(a+0.45));c.fill();}
+  function frame(t,dt){if(!cv)return;fitCanvas(cv);const nar=cv.clientWidth<560;if(auto){tAcc+=dt;if(tAcc>7)set(stepN%3+1,true);}
+    const c=ctx;c.save();c.scale(cv.width/W,cv.height/H);
+    const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#2d6fae');g.addColorStop(.5,'#3f8fd0');g.addColorStop(1,'#2d6fae');c.fillStyle=g;c.fillRect(0,0,W,H);
+    const hot=c.createLinearGradient(0,Y(12),0,Y(-12));hot.addColorStop(0,'rgba(255,120,60,0)');hot.addColorStop(.5,'rgba(255,120,60,.45)');hot.addColorStop(1,'rgba(255,120,60,0)');c.fillStyle=hot;c.fillRect(0,Y(12),W,Y(-12)-Y(12));
+    c.strokeStyle='rgba(255,255,255,.5)';c.setLineDash([6,6]);c.lineWidth=1.5;for(const la of [30,-30]){c.beginPath();c.moveTo(0,Y(la));c.lineTo(W,Y(la));c.stroke();}c.setLineDash([]);
+    c.strokeStyle='rgba(255,230,120,.9)';c.lineWidth=2.5;c.beginPath();c.moveTo(0,Y(0));c.lineTo(W,Y(0));c.stroke();
+    c.font='bold 14px sans-serif';c.textAlign='left';c.fillStyle='#fff';c.fillText('北緯 30°',8,Y(30)+(nar?30:-6));c.fillText('南緯 30°',8,Y(-30)+(nar?-10:18));c.fillStyle='#ffe58a';c.fillText('赤道（最熱）',8,Y(0)-8);
+    if(!nar){c.fillStyle='rgba(255,255,255,.75)';c.fillText('北半球',8,24);c.fillText('南半球',8,H-10);}
+    c.textAlign='center';c.fillStyle='#fff';c.font='bold 13px sans-serif';const cx0=nar?W-120:W-60;c.fillText('北 ↑',cx0,22);c.fillText('西 ←　→ 東',cx0,42);
+    // ① 上升＋雲
+    const sx=W*0.5;if(stepN===1){c.font='34px sans-serif';c.fillText('☀️',sx,Y(0)-118);c.strokeStyle='rgba(255,230,120,.6)';c.lineWidth=2;for(let i=-2;i<=2;i++){c.beginPath();c.moveTo(sx+i*14,Y(0)-100);c.lineTo(sx+i*60,Y(0)-24);c.stroke();}}
+    for(let x=170;x<W;x+=95)cloud(x+Math.sin(t+x)*3,Y(0),stepN===1?16:12);
+    if(stepN===1){c.fillStyle='#fff';c.font='bold 15px sans-serif';for(let x=215;x<W;x+=190){const b=Math.sin(t*3+x)*3;c.beginPath();c.arc(x,Y(0)+b,13,0,7);c.strokeStyle='#fff';c.lineWidth=2;c.stroke();c.fillText('⬆',x,Y(0)+5+b);}
+      c.fillStyle='#ffe58a';c.fillText(nar?'熱空氣往上升':'熱空氣往上升 ⬆（從地面往天空，所以畫成圓圈）',W*0.5,Y(0)+(nar?70:44));}
+    // ② ③ 空氣流向赤道
+    if(stepN>=2){const sp=34*dt,dfl=stepN===3;
+      c.lineCap='round';for(const p of parts){const a=Math.abs(p.lat);const vy=sp*0.9,vx=dfl?-sp*2.2*clamp((32-a)/12,0.25,1):0;
+        const ox=p.x,oy=Y(p.lat);p.lat-=p.n*vy*(35/170);p.x+=vx;if(p.x<0)p.x+=W;
+        if(Math.abs(p.lat)<3){Object.assign(p,spawn(1));continue;}
+        const nx=p.x,ny=Y(p.lat),dx=nx-ox,dy=ny-oy;if(Math.abs(dx)>50)continue;c.strokeStyle='rgba(255,255,255,.8)';c.lineWidth=2.5;c.beginPath();c.moveTo(nx-dx*7,ny-dy*7);c.lineTo(nx,ny);c.stroke();}
+      if(!dfl){for(const x of [200,400,600]){arrow(x,Y(28),x,Y(8),'rgba(255,255,255,.95)',4);arrow(x,Y(-28),x,Y(-8),'rgba(255,255,255,.95)',4);}
+        c.font='bold 15px sans-serif';const pl=(t,x,y)=>{const w=c.measureText(t).width+18;c.fillStyle='rgba(10,40,80,.75)';roundRect(c,x-w/2,y-17,w,24,9);c.fill();c.fillStyle='#fff';c.fillText(t,x,y);};pl('涼空氣往赤道補過來',W*0.5,Y(18));pl('涼空氣往赤道補過來',W*0.5,Y(-18)+5);}
+      else{for(const x of [300,520,740]){arrow(x,Y(28),x-150,Y(7),'#ffd54f',5,x-20,Y(10));arrow(x,Y(-28),x-150,Y(-7),'#ffd54f',5,x-20,Y(-10));}
+        c.font='bold 17px sans-serif';const pill=(t,x,y)=>{const w=c.measureText(t).width+20;c.fillStyle='rgba(10,40,80,.75)';roundRect(c,x-w/2,y-19,w,27,10);c.fill();c.fillStyle='#ffe58a';c.fillText(t,x,y);};pill('東北信風（北半球：往右偏）',W*0.5,Y(24));pill('東南信風（南半球：往左偏）',W*0.5,Y(-24)+8);
+        ship=(ship-dt*40+W)%W;c.font='26px sans-serif';c.fillText('⛵',ship,Y(16)+8);}}
+    c.restore();}
+  return {init,frame,set,toggle(){auto=!auto;tAcc=0;set(stepN,true);}};
+})();
+
+/* ---- 名詞小辭典：點一下名詞跳出白話解釋 ---- */
+const GLOSS={
+ '信風':'赤道兩旁一年到頭都在吹的風，從東往西吹（北半球從東北吹來、南半球從東南吹來）。以前的帆船靠它橫越大海做買賣，英文叫 trade wind（貿易風）。',
+ '聖嬰現象':'信風變弱，原本堆在西太平洋的溫暖海水往東流，讓赤道中、東太平洋的海水比平常熱，全世界的風和雨都跟著改變。秘魯漁民常在聖誕節前後發現海水變暖，就用西班牙文的「小男孩（聖嬰）」來稱呼它。',
+ '反聖嬰':'也叫「拉尼娜」（西班牙文的小女孩），和聖嬰相反：信風特別強，東太平洋的海水比平常冷，印尼、澳洲一帶雨變多。',
+ '冷水上湧':'海面的水被風吹走後，底下冰冷、養分多的深層海水會往上冒出來補充。養分讓浮游生物變多，魚也跟著變多，所以秘魯外海是有名的漁場。',
+ '溫帶氣旋':'在中緯度、比較冷的地方形成的低氣壓，常常和鋒面一起出現，會帶來大風和下雨。它和颱風不一樣：颱風是在熱帶溫暖的海上形成的。',
+ '永凍土':'高山或很冷的地方，連續兩年以上都結凍的土壤和岩石。冰像水泥一樣把石頭黏在一起，融化以後石頭就容易鬆動、崩落。',
+ '熱穹頂':'高氣壓在同一個地方停很久，像一個大鍋蓋罩住天空：空氣往下沉、雲很少、太陽一直曬，熱氣散不出去，就變成持續好幾天的熱浪。',
+ '颶風':'在大西洋和東北太平洋形成的熱帶氣旋，和颱風是同一種天氣系統，只是發生在不同的海洋，名字就不同（在印度洋叫「氣旋」）。',
+ '1.5℃':'2015 年的《巴黎協定》中，世界各國約定要盡量把全球升溫控制在「比工業革命前高 1.5℃」以內，因為超過越多，熱浪、暴雨、乾旱就越嚴重。2024 年第一次整年超過，但科學家是看 20 年的平均，所以還不算正式突破。',
+ '工業革命前':'大約 1850～1900 年，人類還沒有大量燒煤、石油的時候。科學家用那段時間的平均氣溫當作「起點」，來比較現在熱了多少。'};
+const Gloss=(()=>{let tip;
+  function wrap(html,used){for(const k of Object.keys(GLOSS)){if(used.has(k))continue;const i=html.indexOf(k);if(i<0)continue;used.add(k);html=html.slice(0,i)+`<button class="gterm" data-g="${k}">${k}</button>`+html.slice(i+k.length);}return html;}
+  function show(btn){const k=btn.dataset.g;tip.innerHTML=`<b>📖 ${k}</b><br>${GLOSS[k]}`;tip.classList.add('on');const r=btn.getBoundingClientRect(),w=Math.min(340,innerWidth-24);tip.style.width=w+'px';
+    tip.style.left=clamp(r.left+r.width/2-w/2,12,innerWidth-w-12)+'px';const h=tip.offsetHeight;tip.style.top=(r.bottom+8+h<innerHeight?r.bottom+8:Math.max(8,r.top-h-8))+'px';}
+  function init(box){tip=el('div',{id:'glTip'});document.body.appendChild(tip);
+    Object.keys(GLOSS).forEach(k=>box.appendChild(el('button',{class:'chip gterm-chip','data-g':k},k)));
+    document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#sg [data-g]');if(b){show(b);e.stopPropagation();return;}if(!e.target.closest('#glTip'))tip.classList.remove('on');},true);
+    window.addEventListener('scroll',()=>tip.classList.remove('on'),{passive:true});}
+  return {init,wrap};
+})();
+
 /* ---- 組裝本頁 ---- */
 const World=(()=>{
   let types=new Set(Object.keys(EV_TYPES)),year='all',sel=null,tour=null,chain;
@@ -322,7 +391,7 @@ const World=(()=>{
     const T=EV_TYPES[e.k],btn=[];if(e.ba)btn.push(`<button class="btn small" data-ba="${e.ba}">📸 看前後對比</button>`);if(e.enso)btn.push(`<button class="btn small alt" data-en="1">🌊 去聖嬰實驗室</button>`);if(e.go)btn.push(`<button class="btn small ghost" data-go="${e.go[0]}">➡ ${e.go[1]}</button>`);
     box.innerHTML=`<div class="evhead"><span class="evico" style="--c:${T.c}">${e.i}</span><div><h3>${e.t}</h3><div class="src">📅 ${e.when}｜📍 ${e.place}｜<span style="color:${T.c};font-weight:bold">${T.n}</span></div></div></div>
       <div class="bignum">${e.big}</div><p class="cmpb">${e.cmp}</p>
-      <p><b>📍 發生什麼事？</b>${e.what}</p><p><b>🔍 為什麼會這樣？</b>${e.why}</p><p class="twb"><b>🇹🇼 和臺灣有什麼關係？</b>${e.tw}</p>
+      ${(()=>{const u=new Set();return `<p><b>📍 發生什麼事？</b>${Gloss.wrap(e.what,u)}</p><p><b>🔍 為什麼會這樣？</b>${Gloss.wrap(e.why,u)}</p><p class="twb"><b>🇹🇼 和臺灣有什麼關係？</b>${Gloss.wrap(e.tw,u)}</p>`;})()}
       <div class="chips" style="margin-top:8px">${btn.join('')}</div>
       <div class="chips" style="margin-top:8px"><button class="btn small ghost" data-nav="-1">◀ 上一個</button><button class="btn small ghost" data-nav="1">下一個 ▶</button></div>`;
     $$('[data-ba]',box).forEach(b=>b.onclick=()=>BeforeAfter.show(b.dataset.ba));$$('[data-en]',box).forEach(b=>b.onclick=()=>{$('#enCard').scrollIntoView({behavior:'smooth',block:'start'});Enso.set(-0.2);});
@@ -343,9 +412,11 @@ const World=(()=>{
     $('#wgReset').onclick=()=>{stopTour();sel=null;WorldGlobe.mark(null);WorldGlobe.reset();card(null);};
     card(null);apply();
     $$('.bacv').forEach(c=>BeforeAfter.add(c,c.dataset.k));
-    Enso.init($('#enCv'),makeChain($('#enChain')),$('#enMap'));
+    Enso.init($('#enCv'),makeChain($('#enChain')),$('#enMap'));Gloss.init($('#glChips'));
+    TradeWind.init($('#twdCv'));$$('#twdSteps .chip').forEach(b=>b.onclick=()=>TradeWind.set(+b.dataset.s));$('#twdAuto').onclick=()=>TradeWind.toggle();
+    $$('[data-twd]').forEach(b=>b.onclick=()=>$('#twdCard').scrollIntoView({behavior:'smooth',block:'start'}));
     $('#enWind').oninput=e=>Enso.set(+e.target.value/100);$$('#enPre .chip').forEach(b=>b.onclick=()=>Enso.set(+b.dataset.v));}
-  function frame(t,dt){WorldGlobe.frame();Enso.frame(t,dt);}
+  function frame(t,dt){WorldGlobe.frame();Enso.frame(t,dt);TradeWind.frame(t,dt);}
   function resize(){WorldGlobe.resize();Stripes.draw();BeforeAfter.redraw();Enso.drawMap();}
   return {init,frame,resize};
 })();
