@@ -159,6 +159,28 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
  .wl{font-size:12px}.wl.hl{font-size:13px}
  .hint{font-size:12px;left:8px;bottom:6px}
 }
+/* 全球氣候事件 */
+.wpins{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.wpin{position:absolute;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:2px solid #fff;background:var(--c);color:#fff;font-size:17px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;pointer-events:auto;box-shadow:0 2px 8px rgba(0,0,0,.55);padding:0;transition:opacity .25s;font-family:inherit}
+.wpin.off{display:none}.wpin:hover{z-index:4}
+.wpin .wpl{position:absolute;left:38px;top:50%;transform:translateY(-50%);white-space:nowrap;background:rgba(0,0,0,.75);color:#fff;font-size:13px;padding:1px 8px;border-radius:8px;display:none;pointer-events:none}
+.wpin:hover .wpl,.wpin.pick .wpl{display:block}
+.wpin.pick{z-index:3;box-shadow:0 0 0 3px #ffd54f,0 2px 8px rgba(0,0,0,.55)}
+.wpin.pick::after{content:'';position:absolute;inset:-8px;border-radius:50%;border:3px solid #ffd54f;animation:wping 1.6s infinite;pointer-events:none}
+@keyframes wping{from{transform:scale(.7);opacity:1}to{transform:scale(1.7);opacity:0}}
+.wtw{background:rgba(255,59,48,.9);font-size:12px;padding:0 6px}
+.evhead{display:flex;gap:10px;align-items:center}.evhead h3{margin:0}.evico{font-size:30px;min-width:52px;height:52px;border-radius:50%;background:var(--c);display:flex;align-items:center;justify-content:center;flex:none}
+.bignum{font-size:26px;font-weight:bold;color:var(--accent2);margin:8px 0 2px;line-height:1.25}
+.cmpb{background:var(--chip);border-radius:10px;padding:4px 10px;font-size:15px}
+.twb{background:rgba(211,47,47,.08);border-left:4px solid #d32f2f;border-radius:8px;padding:4px 10px}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.lg{display:inline-flex;align-items:center;gap:4px;font-size:14px}.lg i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--c);display:inline-flex;align-items:center;justify-content:center;font-size:14px}
+.tchip{border-color:var(--c)}.tchip.on{background:var(--c);border-color:var(--c);color:#fff}
+#gsCv{width:100%;aspect-ratio:1000/120;display:block;border-radius:8px;cursor:crosshair;touch-action:pan-y}
+.bagrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.bacv{width:100%;aspect-ratio:400/240;display:block;border-radius:10px;touch-action:pan-y;cursor:ew-resize}
+#enCv{aspect-ratio:800/440}
+#enMap{width:100%;min-width:680px;aspect-ratio:1000/430;display:block;border-radius:10px}.mapscroll{overflow-x:auto;border-radius:10px;max-width:100%}#sg .two>*,#sg .grid>*{min-width:0}
+@media (max-width:1000px){#enCv{height:auto;width:100%;max-height:none}}
 /* 提示文字：有滑鼠的電腦顯示滑鼠操作，平板／手機顯示觸控操作 */
 .t-only{display:none}
 @media (hover:none),(pointer:coarse){.m-only{display:none}.t-only{display:inline}}
@@ -175,7 +197,7 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
  <div class="hrow"><h1>🌏 探索天氣的變化 <small>互動地球實驗室｜六年級上學期 自然 第一單元</small></h1>
  <div class="gstat"><span id="gCo2" title="到氣候變遷頁調整">🏭 二氧化碳 420 ppm</span><span id="gTmp">🌡️ 全球平均 15.0℃</span><span id="scoreBadge"></span></div></div>
  <nav id="nav">
-  <button data-p="s0" class="on">🌍 地球</button><button data-p="s1">💧 水循環</button><button data-p="s2">🛰️ 雲圖與天氣圖</button><button data-p="sr">📡 真實天氣</button><button data-p="s3">🌬️ 氣團與鋒面</button><button data-p="s4">🌀 颱風</button><button data-p="sw">🏔️ 臺灣的風</button><button data-p="s5">🔥 氣候變遷</button><button data-p="st">👩‍🏫 老師看這裡</button>
+  <button data-p="s0" class="on">🌍 地球</button><button data-p="s1">💧 水循環</button><button data-p="s2">🛰️ 雲圖與天氣圖</button><button data-p="sr">📡 真實天氣</button><button data-p="s3">🌬️ 氣團與鋒面</button><button data-p="s4">🌀 颱風</button><button data-p="sw">🏔️ 臺灣的風</button><button data-p="s5">🔥 氣候變遷</button><button data-p="sg">🗺️ 全球氣候事件</button><button data-p="st">👩‍🏫 老師看這裡</button>
  </nav>
 </header>
 <button id="menuBtn">☰ 選單元</button>
@@ -443,6 +465,67 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
 </section>
 
 <!-- ===== 老師 ===== -->
+<!-- ===== 全球氣候事件 ===== -->
+<section class="page" id="sg">
+ <div class="goal"><span><b>延伸</b> 世界各地近三年有名的氣候事件</span><span><b>延伸</b> 找原因：全球暖化與聖嬰現象</span><span><b>延伸</b> 和臺灣比一比</span></div>
+ <div class="card" style="margin-bottom:12px"><h3>🌡️ 地球的「暖化條紋」：一條代表一年</h3><canvas id="gsCv"></canvas>
+  <p id="gsRead"></p>
+  <p>藍色是比較涼的年，紅色是比較熱的年。越右邊越紅：<b>2024 年</b>是有紀錄以來全球最熱的一年，也是第一次整年比工業革命前高出超過 <b>1.5℃</b>；2023、2025 年也都是前三熱。<span class="m-only">把滑鼠移到條紋上</span><span class="t-only">用手指點條紋</span>看看每一年。</p>
+  <p class="src">資料：美國航太總署（全球年平均氣溫）；2024 年 1.55℃ 為世界氣象組織公布值。</p></div>
+ <div class="grid">
+  <div class="stage"><div class="globe-host" id="wgHost"><div class="wpins"></div><div class="hint"><span class="m-only">🖱️ 拖曳旋轉｜滾輪縮放｜點圖示看事件</span><span class="t-only">👆 拖曳旋轉｜兩指縮放｜點圖示看事件</span></div></div></div>
+  <div class="panel">
+   <div class="card"><h3>🗺️ 世界氣候地圖（2023～2026）</h3>
+    <div class="chips" id="wgYears"><button class="chip on" data-y="all">全部</button><button class="chip" data-y="2023">2023</button><button class="chip" data-y="2024">2024</button><button class="chip" data-y="2025">2025</button><button class="chip" data-y="2026">2026</button></div>
+    <div class="chips" id="wgTypes" style="margin-top:6px"></div>
+    <div class="chips" style="margin-top:8px"><button class="btn" id="wgTour">▶ 依時間順序看一遍</button><button class="btn ghost" id="wgReset">看整個地球</button></div>
+    <p class="src" id="wgCount" style="margin-top:4px"></p></div>
+   <div class="card" id="wgCard" data-nolean="1"></div>
+   <div id="wgChain"></div>
+  </div>
+ </div>
+
+ <h3 style="margin-top:18px">📸 前後對比：拖動中間的線，看看發生了什麼改變</h3>
+ <div class="bagrid">
+  <div class="card"><h4>🔥 2023 加拿大野火：紐約的天空變橘色</h4><canvas class="bacv" data-k="smoke"></canvas><input type="range" min="2" max="98" value="50" aria-label="前後對比">
+   <p class="impt">野火的煙飄了上千公里，遮住陽光，連太陽都變成暗紅色。</p></div>
+  <div class="card"><h4>🏞️ 2023 亞馬遜河：船擱淺在河床上</h4><canvas class="bacv" data-k="amazon"></canvas><input type="range" min="2" max="98" value="50" aria-label="前後對比">
+   <p class="impt">河水退了十幾公尺，高腳屋的柱子整根露出來，船只能停在泥地上。</p></div>
+  <div class="card"><h4>🏜️ 2024 撒哈拉沙漠：沙丘之間出現湖</h4><canvas class="bacv" data-k="sahara"></canvas><input type="range" min="2" max="98" value="50" aria-label="前後對比">
+   <p class="impt">兩天的大雨比平常一整年還多，乾了約 50 年的伊里基湖重新裝滿水。</p></div>
+  <div class="card"><h4>🏔️ 2025 瑞士冰河崩塌：村莊被埋</h4><canvas class="bacv" data-k="glacier"></canvas><input type="range" min="2" max="98" value="50" aria-label="前後對比">
+   <p class="impt">冰河和岩石衝進山谷，把村莊和河流埋住，河水被堵成一座湖。村民事先撤離了。</p></div>
+  <div class="card"><h4>🪸 2023～2025 全球珊瑚白化</h4><canvas class="bacv" data-k="coral"></canvas><input type="range" min="2" max="98" value="50" aria-label="前後對比">
+   <p class="impt">海水太熱，住在珊瑚裡的藻類離開，珊瑚就失去顏色；魚也跟著變少。</p></div>
+ </div>
+ <p class="src">前後對比圖是依新聞照片和衛星影像重新繪製的示意圖，不是真實照片。</p>
+
+ <h3 style="margin-top:18px" id="enCard">🌊 聖嬰實驗室：太平洋的海水一搬家，全世界的天氣都跟著變</h3>
+ <div class="grid">
+  <div class="stage"><canvas id="enCv"></canvas></div>
+  <div class="panel">
+   <div class="card"><h3>🎛️ 改變信風的強弱</h3>
+    <div class="ctl"><label>信風</label><input type="range" id="enWind" min="-20" max="180" step="5" value="100"><output id="enWindv"></output></div>
+    <div class="chips" id="enPre"><button class="chip" data-v="1">😊 正常年</button><button class="chip" data-v="0.45">🔥 聖嬰</button><button class="chip" data-v="-0.2">🚨 2026 超強聖嬰</button><button class="chip" data-v="1.6">🧊 反聖嬰</button></div>
+    <div class="data" style="margin-top:8px"><div><span>現在的狀態</span><b id="enState"></b></div><div><span>赤道東太平洋海水（和平常比）</span><b id="enSST"></b></div></div>
+    <p id="enWho" style="margin-top:6px"></p></div>
+   <div id="enChain"></div>
+   <div class="card"><h3>🤔 聖嬰是什麼？</h3><p>赤道附近一直吹著從東往西的<b>信風</b>，把太陽曬暖的海水推到西邊的印尼附近，那裡的海水最熱、雲最多、雨也最多；東邊的秘魯外海則有冰冷的深層海水湧上來，帶來很多魚。</p>
+    <p>當信風<b>變弱</b>，溫暖的海水就往東流回來，下雨的地方也跟著往東搬家，這就是<b>聖嬰現象</b>。信風<b>特別強</b>的時候則相反，叫做<b>反聖嬰</b>（拉尼娜）。</p></div>
+  </div>
+ </div>
+ <div class="two" style="margin-top:12px">
+  <div class="card"><h3>🌍 聖嬰、反聖嬰時，世界哪裡變乾、哪裡變溼？</h3><div class="mapscroll"><canvas id="enMap"></canvas></div><p class="src"><span class="t-only">👉 地圖可以左右滑動。</span>依美國海洋暨大氣總署整理的「聖嬰年常見影響」簡化，實際每一次都不太一樣。地圖會跟著上面的信風滑桿改變。</p></div>
+  <div class="card"><h3>🇹🇼 聖嬰和臺灣</h3>
+   <table class="mini"><tr><th></th><th>聖嬰年常見</th><th>反聖嬰年常見</th></tr>
+    <tr><td><b>冬天</b></td><td>比較暖</td><td>比較冷</td></tr>
+    <tr><td><b>春天的雨</b></td><td>比較多</td><td>比較少</td></tr>
+    <tr><td><b>颱風</b></td><td>生成位置偏東南、比較容易變強</td><td>生成位置偏西北、離臺灣比較近</td></tr></table>
+   <p>2020～2021 年臺灣的百年大旱，當時太平洋正處在<b>反聖嬰</b>狀態，是秋冬少雨的原因之一。2026 年秋天正在發生<b>有紀錄以來最強的聖嬰</b>，科學家正密切注意今年冬天和明年春天臺灣的天氣。</p>
+   <p class="src">「常見」表示比較容易發生，不是每一次都一樣。資料：中央氣象署聖嬰與反聖嬰說明。</p></div>
+ </div>
+ <div id="qg"></div>
+</section>
 <section class="page teacher" id="st">
  <div class="card"><h3>👩‍🏫 教學對應表（康軒 115 學年度 六上 自然 第一單元「探索天氣的變化」）</h3>
  <table><tr><th>學習目標</th><th>對應頁面</th><th>建議操作</th></tr>
@@ -461,6 +544,7 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
  <tr><td>K 氣候變遷趨勢</td><td>🔥 氣候變遷</td><td>讀臺灣年均溫與全球氣溫圖。</td></tr>
  <tr><td>L 臺灣極端天氣</td><td>🔥 事件卡、雨量等級計</td><td>討論百年大旱、2025 豪雨。</td></tr>
  <tr><td>M 影響與危機</td><td>🔥 影響示意、地球頁</td><td>調高二氧化碳，看影響等級、冰河，回地球頁看北極海冰。</td></tr>
+ <tr><td>延伸：全球近年氣候事件</td><td>🗺️ 全球氣候事件</td><td>暖化條紋看 2023～2025 最熱的年；3D 地球上 15 個 2023～2026 年的事件，可依年份、類型篩選或「依時間順序看一遍」，每張卡片都有「和臺灣有什麼關係」；5 組前後對比圖（拖動中間的線）；聖嬰實驗室拖動信風滑桿，看暖水、雲雨移動與全球乾溼變化。</td></tr>
  <tr><td>N 二氧化碳與氣溫</td><td>🔥 雙軸圖、溫室效應動畫</td><td>滑鼠移到圖上（平板：點一下圖）比較兩條線；調整二氧化碳看溫度計。</td></tr></table></div>
  <div class="card" style="margin-top:12px"><h3>📱 平板／iPad 操作提示</h3><ul>
   <li>螢幕寬度小於 1100 像素（平板、iPad、手機）時，上方的單元列會收成右下角的 <b>☰ 選單元</b> 按鈕，點一下會跳出大圖示的單元選單。</li>
@@ -485,6 +569,7 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
   <li>中央氣象署：颱風資料庫、雨量分級定義、2024 年氣候新聞稿</li>
   <li>臺灣氣候變遷推估資訊與調適知識平台（TCCIP）</li>
   <li>美國航太總署戈達德太空研究所全球地表溫度資料（GISTEMP v4）；美國海洋暨大氣總署全球監測實驗室 夏威夷茂納羅亞觀測站二氧化碳年平均</li>
+  <li>全球氣候事件：世界氣象組織（WMO）全球氣候狀況報告；歐盟哥白尼氣候變遷服務（2026 年 8 月最熱月份、2026 西歐夏季）；美國海洋暨大氣總署（聖嬰監測、第 4 次全球珊瑚白化、聖嬰全球影響）；美國國家冰雪資料中心（2025 北極海冰最大面積）；Carbon Brief（2026 年 9 月尼諾 3.4 區 3.11℃ 紀錄）；英國氣象局（2026 年 5 月 35.1℃）；日本氣象廳（2025 年 41.8℃）；美國國家颶風中心（梅莉莎颶風）；巴西地質調查局（內格羅河水位）；美國航太總署地球觀測站（撒哈拉湖泊衛星影像）；西班牙氣象局（瓦倫西亞雨量）；加拿大林火中心；各國新聞報導。前後對比圖為重新繪製的示意圖。</li>
   <li>海岸線：自然地球（Natural Earth）公開地圖資料；3D 繪圖：three.js（MIT 授權）</li></ul></div>
 </section>
 <div class="foot">本網頁為教學用互動模擬，簡化模型僅供理解概念。</div>
@@ -839,9 +924,9 @@ const Globe=(()=>{
     c.drawImage(l,0,0);
     baseCv._mask=m;
   }
-  function paintEarth(){ // 依二氧化碳濃度畫海冰
-    const W=2048,H=1024,c=texCtx;c.drawImage(baseCv,0,0);
-    const dT=G.dT; // 相對今日
+  function paintEarth(){paintInto(texCtx,G.dT);if(earthTex)earthTex.needsUpdate=true;}
+  function paintInto(c,dT){ // 依暖化幅度畫海冰（dT：相對今日）
+    const W=2048,H=1024;c.drawImage(baseCv,0,0);
     const iceLat=clamp(72+dT*2.5,68,88); // 北極海冰邊界（示意）
     const Y=lat=>(90-lat)/180*H;
     const gi=c.createLinearGradient(0,0,0,Y(iceLat-3));gi.addColorStop(0,'rgba(240,248,255,.97)');gi.addColorStop(.85,'rgba(230,242,250,.9)');gi.addColorStop(1,'rgba(230,242,250,0)');
@@ -855,7 +940,6 @@ const Globe=(()=>{
     const sLat=clamp(-62-dT*1.5,-70,-58);const gs=c.createLinearGradient(0,Y(sLat+2),0,H);gs.addColorStop(0,'rgba(235,245,252,0)');gs.addColorStop(.25,'rgba(235,245,252,.85)');gs.addColorStop(1,'rgba(240,248,255,1)');c.fillStyle=gs;c.fillRect(0,Y(sLat+2),W,H);
     // 格陵蘭冰層隨暖化縮小（示意）
     c.restore();
-    if(earthTex)earthTex.needsUpdate=true;
   }
   function buildClouds(){const W=1024,H=512;const cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');const id=c.createImageData(W,H),D=id.data;
     for(let y=0;y<H;y++){const lat=90-y/H*180;const band=0.25+0.55*Math.exp(-(((lat-6)/8)**2))+0.45*Math.exp(-(((Math.abs(lat)-52)/12)**2))-0.25*Math.exp(-(((Math.abs(lat)-25)/7)**2));
@@ -912,7 +996,8 @@ const Globe=(()=>{
     const wp=marker.getWorldPosition(new THREE.Vector3());const facing=wp.clone().normalize().dot(camera.position.clone().sub(wp).normalize())>0.1;
     const sp=wp.project(camera);const hEl=renderer.domElement;labelEl.style.left=((sp.x+1)/2*hEl.clientWidth)+'px';labelEl.style.top=((1-sp.y)/2*hEl.clientHeight)+'px';labelEl.style.display=facing?'block':'none';
   }
-  return {init,frame,resize,flyTo,set spin(v){spin=v},set clouds(v){showClouds=v},set season(v){season=v},reset(){tRotY=0;tRotX=0.35;tDist=3.2;}};
+  return {init,frame,resize,flyTo,set spin(v){spin=v},set clouds(v){showClouds=v},set season(v){season=v},reset(){tRotY=0;tRotX=0.35;tDist=3.2;},
+    paintTexture(c){if(!baseCv)buildBase();paintInto(c,0);}}; // 給「全球氣候事件」頁的地球共用貼圖
 })();
 
 /* ===== 單元 1：水循環 ===== */
@@ -2274,6 +2359,358 @@ const WindTW=(()=>{
   return {init,frame,resize,setTopic,TOPICS,elev,get scene(){return scene},get camera(){return camera}};
 })();
 
+/* ===== 延伸單元：全球近年氣候事件（世界地圖、前後對比、聖嬰實驗室） ===== */
+const EV_TYPES={heat:{n:'熱浪高溫',i:'🔥',c:'#e53935'},rain:{n:'暴雨洪水',i:'🌧️',c:'#1e6fd9'},dry:{n:'乾旱野火',i:'🏜️',c:'#e67700'},
+  ice:{n:'冰雪融化',i:'🧊',c:'#0097a7'},storm:{n:'強烈風暴',i:'🌀',c:'#8e24aa'},ocean:{n:'海洋變暖',i:'🌊',c:'#00897b'}};
+// 事件資料：數字依各國氣象單位、WMO、NOAA、NASA、Copernicus 公布值整理（見老師頁資料來源）
+const EV_LIST=[
+ {id:'canada',y:2023,m:6,when:'2023 年 5～10 月',place:'加拿大',lon:-105,lat:57,k:'dry',i:'🔥',t:'加拿大史上最大的野火季',
+  big:'燒掉約 1,800 萬公頃森林',cmp:'大約是 <b>5 個臺灣</b> 那麼大的面積',
+  what:'從春天一路燒到秋天，同時有上千個火場。濃煙飄到幾千公里外的美國紐約，2023 年 6 月 7 日紐約的天空整片變成橘色。',
+  why:'春天雪太早融化，天氣又熱又乾，森林變得像一堆乾柴，一道閃電就能點燃。氣溫越高，容易起火的季節就越長。',
+  tw:'煙和空氣汙染不分國界。每年春天，中南半島燒稻草、森林的煙也會被西風吹到臺灣上空。',ba:'smoke'},
+ {id:'amazon',y:2023,m:10,when:'2023 年 10 月（2024 年又更低）',place:'巴西・亞馬遜',lon:-60,lat:-3.1,k:'dry',i:'🏞️',t:'亞馬遜河乾到看見河底',
+  big:'內格羅河水位 12.70 公尺',cmp:'1902 年有紀錄以來最低；2024 年又降到 <b>12.11 公尺</b>，再創新低',
+  what:'世界上水量最大的河流，船卻卡在沙洲上，很多村莊送不進食物和飲用水。有一座湖的水溫接近 40℃，上百隻亞馬遜河豚死亡。',
+  why:'2023 年的<b>聖嬰現象</b>讓亞馬遜少下雨，全球暖化又讓天氣更熱、水分蒸發更快。',
+  tw:'很像臺灣 2021 年的百年大旱：雨太少，河流和水庫就乾了。',ba:'amazon',enso:1,go:['s5','看臺灣的百年大旱']},
+ {id:'zambia',y:2024,m:2,when:'2024 年 1～3 月',place:'尚比亞、辛巴威（南部非洲）',lon:27,lat:-16.5,k:'dry',i:'🌽',t:'南部非洲大旱',
+  big:'雨季幾乎不下雨',cmp:'卡里巴水庫水位太低，水力發電廠幾乎停擺，有些地方<b>一天停電超過 20 小時</b>',
+  what:'本來應該下雨的季節卻很少下雨，田裡的玉米枯死，好幾個國家宣布進入災難狀態，上千萬人糧食不夠。',
+  why:'<b>聖嬰現象</b>常讓南部非洲在雨季變乾，氣溫升高又讓土壤乾得更快。',
+  tw:'臺灣 2021 年大旱時也要限水。水庫不只供應喝的水，也供應農田灌溉和工廠用水。',enso:1},
+ {id:'dubai',y:2024,m:4,when:'2024 年 4 月 16 日',place:'阿拉伯聯合大公國・杜拜',lon:55.3,lat:25.2,k:'rain',i:'🌧️',t:'沙漠城市杜拜淹大水',
+  big:'一天下了約 160 毫米',cmp:'杜拜平常<b>一整年</b>只下約 100 毫米，等於一天下了一年半的雨；附近有地方超過 250 毫米，是 1949 年有紀錄以來最多',
+  what:'機場跑道變成河，汽車泡在水裡，學校停課、航班取消。',
+  why:'一個移動很慢的低氣壓帶來大量水氣。空氣越暖，能裝的水蒸氣越多，下起雨來就越猛烈。',
+  tw:'160 毫米在臺灣只是「大雨」等級，還不到豪雨。杜拜的排水系統是為了很少下雨而設計的，所以淹得特別嚴重。',go:['s5','用雨量等級計比一比']},
+ {id:'mecca',y:2024,m:6,when:'2024 年 6 月 17 日',place:'沙烏地阿拉伯・麥加',lon:39.8,lat:21.4,k:'heat',i:'🌡️',t:'麥加熱到 51.8℃',
+  big:'51.8℃',cmp:'比臺北有紀錄以來最熱的 39.7℃（2020 年）還高 <b>12℃</b>',
+  what:'上百萬人到麥加朝聖時遇上熱浪，在大太陽下走路、排隊，很多人中暑。',
+  why:'沙漠本來就很熱，全球暖化讓熱浪更熱、更常發生，持續的時間也更久。',
+  tw:'臺灣的夏天也越來越熱。天氣很熱時要多喝水、避開中午的大太陽、注意中暑。'},
+ {id:'reef',y:2024,m:4,when:'2023～2025 年',place:'澳洲・大堡礁（全世界）',lon:147,lat:-18,k:'ocean',i:'🪸',t:'全世界的珊瑚大白化',
+  big:'約 84% 的珊瑚礁受到影響',cmp:'有紀錄以來<b>規模最大</b>的一次全球珊瑚白化（第 4 次）',
+  what:'五顏六色的珊瑚變成白色，像生病了一樣。海水如果一直太熱，珊瑚會死掉，住在珊瑚礁的魚也會失去家。',
+  why:'珊瑚身體裡住著幫它製造養分、也讓它有顏色的藻類。海水太熱時藻類會離開，珊瑚就變白、變虛弱。',
+  tw:'臺灣墾丁、綠島的珊瑚也發生過白化。海洋變暖不只影響颱風，也影響海裡的生物。',ba:'coral'},
+ {id:'sahara',y:2024,m:9,when:'2024 年 9 月',place:'摩洛哥・撒哈拉沙漠',lon:-6.3,lat:29.9,k:'rain',i:'🏜️',t:'撒哈拉沙漠出現湖泊',
+  big:'兩天下了超過 100 毫米',cmp:'比當地平常<b>一整年</b>的雨還多；伊里基湖乾了大約 50 年，第一次重新裝滿水',
+  what:'衛星照片裡，黃色的沙漠中間出現了藍色的湖和一個個水塘。',
+  why:'一個很少見的溫帶氣旋把水氣帶進沙漠。科學家說，地上的水蒸發後可能讓之後幾個月出現更多雲和雨。',
+  tw:'降雨越來越不平均：本來很乾的地方突然下大雨，本來雨多的地方反而缺水。',ba:'sahara'},
+ {id:'valencia',y:2024,m:10,when:'2024 年 10 月 29 日',place:'西班牙・瓦倫西亞',lon:-0.6,lat:39.4,k:'rain',i:'🌊',t:'西班牙瓦倫西亞大洪水',
+  big:'8 小時下了 491 毫米',cmp:'差不多是當地<b>一整年</b>的雨，在臺灣已經接近「超大豪雨」（500 毫米）',
+  what:'大水沖進城鎮，路上的汽車被沖走、疊在一起，是西班牙幾十年來最嚴重的洪水。',
+  why:'高空有一團冷空氣停著不走，底下的地中海海水又特別溫暖、提供大量水氣。上冷下暖，雲就長得又高又猛。',
+  tw:'臺灣的午後雷陣雨也是暖空氣往上衝形成的。海水和空氣越熱，雨下起來越兇。'},
+ {id:'la',y:2025,m:1,when:'2025 年 1 月',place:'美國・洛杉磯',lon:-118.4,lat:34.1,k:'dry',i:'🔥',t:'洛杉磯大火',
+  big:'超過 1 萬 6 千棟建築被燒毀',cmp:'強風時速超過 100 公里，把火星吹到很遠的地方',
+  what:'大火從山區一路燒進城市的住宅區，很多人緊急撤離。',
+  why:'前兩年雨多，草長得很茂盛；後來半年多幾乎沒下雨，草全乾了。這時又吹起從山上往下衝的「聖塔安娜風」，又乾又強。',
+  tw:'從山上往下吹的風會變熱、變乾，很像臺灣的<b>焚風</b>和<b>落山風</b>！',go:['sw','去「臺灣的風」看焚風']},
+ {id:'arctic',y:2025,m:3,when:'2025 年 3 月',place:'北極海',lon:-30,lat:84,k:'ice',i:'🧊',t:'北極海冰：冬天最多的時候也創新低',
+  big:'約 1,433 萬平方公里',cmp:'比 1981～2010 年的平均少了約 130 萬平方公里，大約是 <b>36 個臺灣</b>',
+  what:'北極的海冰每年 3 月最多、9 月最少。2025 年連最多的時候都是 1979 年衛星觀測以來最少。北極熊需要海冰當作打獵的平台。',
+  why:'北極暖化的速度大約是全球平均的 3～4 倍。白色的冰會把陽光反射回去；冰變少，深色的海水吸收更多陽光，又更暖。',
+  tw:'冰融化會讓海平面上升，臺灣是島嶼，沿海低窪的地方要特別注意。',go:['s0','去地球頁看北極海冰']},
+ {id:'blatten',y:2025,m:5,when:'2025 年 5 月 28 日',place:'瑞士・布拉滕村',lon:7.82,lat:46.42,k:'ice',i:'🏔️',t:'冰河崩塌，埋住整個村莊',
+  big:'村子大約九成被埋',cmp:'幾分鐘內，冰、泥和石頭衝下山，還把河流堵成一座湖',
+  what:'村子上方的冰河突然崩塌，冰和岩石衝進山谷。好消息是：科學家<b>提早 9 天</b>發現山在移動，先讓 300 位村民撤離。',
+  why:'暖化讓高山上原本一直結凍的地層（永凍土）融化，岩石鬆動、掉到冰河上，冰河撐不住就崩下來。',
+  tw:'臺灣沒有冰河，但颱風、豪雨時山區也會有土石流和堰塞湖（例如 2025 年花蓮馬太鞍溪）。監測和提早撤離能救命！',ba:'glacier'},
+ {id:'japan',y:2025,m:8,when:'2025 年 8 月 5 日',place:'日本・群馬縣伊勢崎',lon:139.2,lat:36.3,k:'heat',i:'🌡️',t:'日本 41.8℃，打破全國紀錄',
+  big:'41.8℃',cmp:'日本有紀錄以來的最高溫；2025 年夏天也是日本有紀錄以來最熱的夏天',
+  what:'很多城市超過 40℃，很多人因為中暑被送到醫院。',
+  why:'太平洋高氣壓特別強，一直罩在日本上空，空氣往下沉、天氣晴朗又悶熱；全球暖化讓氣溫的「起點」越來越高。',
+  tw:'臺灣的夏天也受太平洋高氣壓（暖氣團）影響，晴朗又炎熱。',go:['s3','去「氣團與鋒面」看太平洋暖氣團']},
+ {id:'melissa',y:2025,m:10,when:'2025 年 10 月 28 日',place:'牙買加（加勒比海）',lon:-77.6,lat:18.1,k:'storm',i:'🌀',t:'五級颶風梅莉莎',
+  big:'風速每秒約 82 公尺',cmp:'臺灣「強烈颱風」的門檻是每秒 51 公尺，梅莉莎大約是它的 <b>1.6 倍</b>；是牙買加有紀錄以來最強的',
+  what:'颶風就是大西洋的颱風。梅莉莎在海上一天多就從比較弱變成最強的五級，登陸時掀掉屋頂，造成嚴重淹水和停電。',
+  why:'加勒比海的海水比平常熱很多，像一個超大的能量補給站，讓颶風「快速增強」。',
+  tw:'和颱風頁的「颱風實驗室」一樣：海水越熱，颱風越容易變強！',go:['s4','去颱風實驗室試試']},
+ {id:'europe',y:2026,m:6,when:'2026 年 5～8 月',place:'西歐（英國、法國等）',lon:0,lat:49,k:'heat',i:'🥵',t:'西歐有紀錄以來最熱的夏天',
+  big:'英國 5 月就熱到 35.1℃',cmp:'舊的 5 月紀錄是 32.8℃（1922 年），一下子高了 <b>2℃ 多</b>',
+  what:'從 5 月開始一波又一波熱浪，萊茵河、多瑙河的水位很低，船很難通行，也發生多起野火。2026 年 8 月和 2023 年 7 月並列<b>全球有紀錄以來最熱的月份</b>。',
+  why:'高氣壓停在上空不走，像一個蓋子把熱空氣悶住（「熱穹頂」），陽光一直曬，再加上全球暖化。',
+  tw:'熱浪不只讓人不舒服，也會讓河流和水庫變乾，影響用水和用電。'},
+ {id:'enso',y:2026,m:9,when:'2026 年 9 月（還在增強）',place:'赤道太平洋',lon:-140,lat:0,k:'ocean',i:'🌊',t:'有紀錄以來最強的聖嬰現象',
+  big:'海水比平常高 3.11℃',cmp:'2026 年 9 月打破 2015 年的紀錄（3.08℃），科學家預估冬天可能更強',
+  what:'赤道太平洋中部和東部的海水變得特別熱。聖嬰會改變全世界的風和雨：有的地方大旱、有的地方淹水。',
+  why:'平常「信風」把溫暖的海水往西吹到印尼附近；信風變弱時，溫暖的海水往東流回來，就是聖嬰現象。',
+  tw:'聖嬰年的冬天和春天，臺灣常常比較暖、春雨比較多；颱風生成的位置也常偏東南。往下到「聖嬰實驗室」自己試試！',enso:1}
+];
+EV_LIST.sort((a,b)=>a.y-b.y||a.m-b.m);
+
+/* ---- A：世界氣候地圖（3D 地球＋圖釘） ---- */
+const WorldGlobe=(()=>{
+  let renderer,scene,camera,group,host,pinBox,twLabel,ok=false,pins=[],onPick=null;
+  let rotY=-1.2,rotX=0.3,tRotY=null,tRotX=null,dist=3.4,tDist=3.4,spin=true,last=0;
+  const v3=(lon,lat,r=1)=>{const phi=(lon+180)/180*Math.PI,la=lat*Math.PI/180;return new THREE.Vector3(-Math.cos(phi)*Math.cos(la)*r,Math.sin(la)*r,Math.sin(phi)*Math.cos(la)*r);};
+  function init(h,pick){host=h;onPick=pick;pinBox=$('.wpins',host);
+    if(typeof THREE==='undefined'){host.insertAdjacentHTML('beforeend','<p style="padding:2em;color:#fff">此瀏覽器無法載入 3D 地球。</p>');return;}
+    try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(e){host.insertAdjacentHTML('beforeend','<p style="padding:2em;color:#fff">這台電腦不支援 3D 繪圖（WebGL），請直接看下方的事件卡片。</p>');return;}
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));host.prepend(renderer.domElement);
+    scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(40,1,0.1,100);camera.position.set(0,0,dist);
+    const sg=new THREE.BufferGeometry();const sp=[];for(let i=0;i<1200;i++){const v=new THREE.Vector3().randomDirection().multiplyScalar(40+Math.random()*10);sp.push(v.x,v.y,v.z);}
+    sg.setAttribute('position',new THREE.Float32BufferAttribute(sp,3));scene.add(new THREE.Points(sg,new THREE.PointsMaterial({color:0xffffff,size:0.08,transparent:true,opacity:.7})));
+    group=new THREE.Group();scene.add(group);
+    const cv=document.createElement('canvas');cv.width=2048;cv.height=1024;Globe.paintTexture(cv.getContext('2d'));
+    const tex=new THREE.CanvasTexture(cv);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=4;
+    group.add(new THREE.Mesh(new THREE.SphereGeometry(1,96,64),new THREE.MeshPhongMaterial({map:tex,shininess:14,specular:new THREE.Color(0x335577)})));
+    scene.add(new THREE.Mesh(new THREE.SphereGeometry(1.08,64,48),new THREE.ShaderMaterial({transparent:true,side:THREE.BackSide,depthWrite:false,blending:THREE.AdditiveBlending,
+      vertexShader:'varying vec3 vN;varying vec3 vP;void main(){vN=normalize(normalMatrix*normal);vec4 p=modelViewMatrix*vec4(position,1.);vP=p.xyz;gl_Position=projectionMatrix*p;}',
+      fragmentShader:'varying vec3 vN;varying vec3 vP;void main(){float i=clamp(pow(1.0-abs(dot(vN,normalize(-vP))),2.5),0.,1.);gl_FragColor=vec4(0.35,0.65,1.0,1.0)*i*1.3;}'})));
+    // 光從觀看者這一側照過來：轉到哪裡都是白天，圖釘才看得清楚
+    scene.add(new THREE.AmbientLight(0x445566,1.1));const sun=new THREE.DirectionalLight(0xffffff,2.2);sun.position.set(1.2,1,3);scene.add(sun);
+    EV_LIST.forEach(e=>{const T=EV_TYPES[e.k];const b=el('button',{class:'wpin',style:`--c:${T.c}`,'aria-label':e.t},`${e.i}<span class="wpl">${e.y}｜${e.place}</span>`);
+      b.onclick=()=>onPick(e.id);pinBox.appendChild(b);pins.push({e,b,v:v3(e.lon,e.lat,1.01),on:true});});
+    twLabel={v:v3(121,23.7,1.005),b:el('div',{class:'globe-label wtw'},'臺灣')};pinBox.appendChild(twLabel.b);
+    let drag=null;const cvs=renderer.domElement;
+    const pinch=addPinch(cvs,k=>{tDist=clamp(tDist*k,1.6,5);});
+    cvs.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];cvs.setPointerCapture(e.pointerId);tRotY=tRotX=null;spin=false;});
+    cvs.addEventListener('pointermove',e=>{if(!drag||pinch.active)return;rotY+=(e.clientX-drag[0])*0.006;rotX=clamp(rotX+(e.clientY-drag[1])*0.006,-1.3,1.3);drag=[e.clientX,e.clientY];});
+    cvs.addEventListener('pointerup',()=>drag=null);
+    cvs.addEventListener('wheel',e=>{e.preventDefault();tDist=clamp(tDist+e.deltaY*0.002,1.6,5);},{passive:false});
+    ok=true;resize();}
+  function resize(){if(!ok)return;const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix();}
+  function flyTo(lon,lat,d=2.3){if(!ok)return;const v=v3(lon,lat);let ty=Math.atan2(-v.x,v.z);while(ty-rotY>Math.PI)ty-=2*Math.PI;while(ty-rotY<-Math.PI)ty+=2*Math.PI;
+    tRotY=ty;tRotX=clamp(lat,-70,70)*Math.PI/180;tDist=d;spin=false;}
+  function setVisible(f){pins.forEach(p=>{p.on=f(p.e);p.b.classList.toggle('off',!p.on);});}
+  function mark(id){pins.forEach(p=>p.b.classList.toggle('pick',p.e.id===id));}
+  function place(o,wp,cam){const n=wp.clone().normalize();const face=n.dot(cam.clone().sub(wp).normalize());const s=wp.clone().project(camera);
+    o.style.left=((s.x+1)/2*host.clientWidth)+'px';o.style.top=((1-s.y)/2*host.clientHeight)+'px';return face;}
+  function frame(){if(!ok)return;const now=performance.now();const dt=Math.min(0.05,(now-last)/1000||0);last=now;
+    const kk=1-Math.exp(-dt*3.5);if(tRotY!=null){rotY+=(tRotY-rotY)*kk;rotX+=(tRotX-rotX)*kk;if(Math.abs(tRotY-rotY)<1e-3&&Math.abs(tRotX-rotX)<1e-3)tRotY=tRotX=null;}
+    else if(spin)rotY+=dt*0.1;
+    dist+=(tDist-dist)*kk;camera.position.z=dist;group.rotation.set(rotX,rotY,0,'XYZ');
+    renderer.render(scene,camera);group.updateMatrixWorld();const cam=camera.position;
+    for(const p of pins){if(!p.on)continue;const wp=p.v.clone().applyMatrix4(group.matrixWorld);const f=place(p.b,wp,cam);
+      p.b.style.opacity=f>0.12?1:0;p.b.style.pointerEvents=f>0.12?'auto':'none';}
+    const f=place(twLabel.b,twLabel.v.clone().applyMatrix4(group.matrixWorld),cam);twLabel.b.style.display=f>0.1?'block':'none';}
+  return {init,resize,frame,flyTo,setVisible,mark,reset(){tRotY=-1.2;tRotX=0.3;tDist=3.4;spin=true;},get ok(){return ok}};
+})();
+
+/* ---- 暖化條紋：一條代表一年 ---- */
+const Stripes=(()=>{
+  const PAL=['#08306b','#08519c','#2171b5','#4292c6','#6baed6','#9ecae1','#c6dbef','#deebf7','#fee0d2','#fcbba1','#fc9272','#fb6a4a','#ef3b2c','#cb181d','#a50f15','#67000d'];
+  let cv,hover=null;
+  const col=a=>PAL[clamp(Math.round((a+0.55)/1.85*(PAL.length-1)),0,PAL.length-1)];
+  function draw(){fitCanvas(cv);const c=cv.getContext('2d'),W=cv.width,H=cv.height,d=Math.min(window.devicePixelRatio||1,2);const T=DATA_GLOBAL.temp,n=T.length,y0=DATA_GLOBAL.y0;
+    const axis=22*d,top=24*d,sw=W/n;c.clearRect(0,0,W,H);
+    T.forEach((v,i)=>{c.fillStyle=col(v-14);c.fillRect(Math.floor(i*sw),top,Math.ceil(sw)+1,H-axis-top);});
+    c.fillStyle=getComputedStyle(document.body).getPropertyValue('--ink2')||'#555';c.font=`${12*d}px sans-serif`;c.textAlign='center';
+    c.textAlign='left';c.fillText(y0,0,H-6*d);c.textAlign='center';for(const y of [1920,1960,2000])c.fillText(y,(y-y0+0.5)*sw,H-6*d);c.textAlign='right';c.fillText(y0+n-1,W-2*d,H-6*d);
+    const mk=(y,t)=>{const x=(y-y0+0.5)*sw;c.strokeStyle='#ffd54f';c.lineWidth=2*d;c.strokeRect(x-sw/2,top,sw,H-axis-top);c.fillStyle='#c62828';c.font=`bold ${13*d}px sans-serif`;c.textAlign='right';c.fillText(t,x+sw/2,top-7*d);};
+    mk(2024,'2024 年 最熱 ▾');
+    if(hover!=null){const x=(hover-y0+0.5)*sw;c.strokeStyle='#111';c.lineWidth=2*d;c.strokeRect(x-sw/2,top,sw,H-axis-top);}
+    const i=(hover??2024)-y0,a=T[i]-13.8;
+    $('#gsRead').innerHTML=`西元 <b>${y0+i}</b> 年：全球平均氣溫約 <b>${T[i].toFixed(2)}℃</b>，比工業革命前（約 1880 年）${a>=0?'高':'低'} <b style="color:${a>0.5?'#c62828':'#1e5bd6'}">${Math.abs(a).toFixed(2)}℃</b>`;}
+  function init(c){cv=c;const at=e=>{const r=cv.getBoundingClientRect();const n=DATA_GLOBAL.temp.length;hover=clamp(DATA_GLOBAL.y0+Math.floor((e.clientX-r.left)/r.width*n),DATA_GLOBAL.y0,DATA_GLOBAL.y0+n-1);draw();};
+    cv.addEventListener('pointermove',at);cv.addEventListener('pointerdown',at);cv.addEventListener('mouseleave',()=>{hover=null;draw();});draw();}
+  return {init,draw};
+})();
+
+/* ---- B：前後對比（拖動中間的線） ---- */
+const BeforeAfter=(()=>{
+  const rnd=s=>()=>{s=(s*16807)%2147483647;return s/2147483647;};
+  const SC={};
+  // 每個場景都畫在 400×240 的座標裡；k=0 之前、k=1 之後
+  SC.smoke=(c,k)=>{const g=c.createLinearGradient(0,0,0,240);if(k){g.addColorStop(0,'#b5651d');g.addColorStop(.6,'#e09a4f');g.addColorStop(1,'#d9a066');}else{g.addColorStop(0,'#4f9be8');g.addColorStop(1,'#cfe8ff');}c.fillStyle=g;c.fillRect(0,0,400,240);
+    if(k){c.fillStyle='rgba(255,90,40,.85)';c.beginPath();c.arc(320,58,15,0,7);c.fill();}else{const s=c.createRadialGradient(320,50,4,320,50,40);s.addColorStop(0,'#fffbe0');s.addColorStop(1,'rgba(255,240,150,0)');c.fillStyle=s;c.beginPath();c.arc(320,50,40,0,7);c.fill();}
+    const r=rnd(7);let x=0;c.fillStyle=k?'#5b4636':'#2d3e55';
+    while(x<400){const w=14+r()*22,h=50+r()*90;c.fillRect(x,200-h,w,h+5);if(x>150&&x<175){c.fillRect(x+w/2-3,200-h-40,6,40);c.fillRect(x+w/2-8,200-h-14,16,14);}x+=w+1;}
+    c.fillStyle=k?'#9c6b3c':'#3a78b5';c.fillRect(0,200,400,40);
+    if(k){c.fillStyle='rgba(200,110,50,.45)';c.fillRect(0,0,400,240);}};
+  SC.amazon=(c,k)=>{const g=c.createLinearGradient(0,0,0,90);g.addColorStop(0,'#7fb8ef');g.addColorStop(1,'#d8ecff');c.fillStyle=g;c.fillRect(0,0,400,90);
+    c.fillStyle='#2f6b2a';c.beginPath();c.moveTo(0,95);for(let x=0;x<=400;x+=12)c.lineTo(x,78+Math.sin(x*0.13)*6+Math.sin(x*0.05)*5);c.lineTo(400,100);c.fill();
+    const wl=k?205:112; // 水面高度
+    c.fillStyle='#b48a5a';c.fillRect(0,95,400,145);c.strokeStyle='rgba(90,60,30,.5)';c.lineWidth=1;
+    if(k){const r=rnd(3);for(let i=0;i<26;i++){const x=r()*400,y=120+r()*80;c.beginPath();c.moveTo(x,y);c.lineTo(x+8+r()*10,y+r()*6-3);c.lineTo(x+14+r()*10,y+r()*6);c.stroke();}}
+    const wg=c.createLinearGradient(0,wl,0,240);wg.addColorStop(0,'#5d8f73');wg.addColorStop(1,'#3a6455');c.fillStyle=wg;c.fillRect(0,wl,400,240-wl);
+    // 高腳屋
+    for(const hx of [40,96]){c.fillStyle='#6b4a2b';for(const lx of [4,26])c.fillRect(hx+lx,100,3,120);c.fillStyle='#a0703f';c.fillRect(hx,86,34,16);c.fillStyle='#7a3b1e';c.beginPath();c.moveTo(hx-4,88);c.lineTo(hx+17,72);c.lineTo(hx+38,88);c.fill();}
+    // 船
+    const boat=(x,y,a)=>{c.save();c.translate(x,y);c.rotate(a);c.fillStyle='#e9e2d0';c.beginPath();c.moveTo(-34,0);c.lineTo(34,0);c.lineTo(24,12);c.lineTo(-24,12);c.closePath();c.fill();c.fillStyle='#2a6fb0';c.fillRect(-12,-12,24,12);c.restore();};
+    if(k){boat(250,186,0.22);boat(330,170,-0.12);}else{boat(250,wl-2,0);boat(330,wl+8,0);}};
+  SC.sahara=(c,k)=>{c.fillStyle='#e7c48a';c.fillRect(0,0,400,240);
+    const dune=(y,a,col)=>{c.fillStyle=col;c.beginPath();c.moveTo(0,240);for(let x=0;x<=400;x+=8)c.lineTo(x,y+Math.sin(x*0.03+a)*14+Math.sin(x*0.011+a*2)*10);c.lineTo(400,240);c.fill();};
+    dune(40,0,'#dcb273');dune(95,1.3,'#d4a865');
+    if(k){c.fillStyle='#2f78b7';c.beginPath();c.ellipse(205,160,130,34,-0.05,0,7);c.fill();c.fillStyle='rgba(255,255,255,.3)';c.beginPath();c.ellipse(185,152,70,8,-0.05,0,7);c.fill();
+      c.fillStyle='#3d7fb8';for(const [x,y,r] of [[60,205,16],[350,200,12],[320,120,9]]){c.beginPath();c.ellipse(x,y,r*1.8,r*0.6,0,0,7);c.fill();}
+      c.fillStyle='#6f9a3a';for(const [x,y] of [[80,140],[330,175],[110,200],[290,214]]){c.beginPath();c.arc(x,y,5,0,7);c.arc(x+6,y+2,4,0,7);c.fill();}}
+    dune(200,2.4,'#c99a55');
+    c.fillStyle='rgba(255,255,255,.65)';c.font='bold 13px sans-serif';c.fillText('▲ 從衛星往下看（示意）',8,18);};
+  SC.glacier=(c,k)=>{const g=c.createLinearGradient(0,0,0,120);g.addColorStop(0,'#7db6ea');g.addColorStop(1,'#d9ecfb');c.fillStyle=g;c.fillRect(0,0,400,240);
+    c.fillStyle='#7c7f86';c.beginPath();c.moveTo(0,170);c.lineTo(70,40);c.lineTo(120,80);c.lineTo(180,18);c.lineTo(250,90);c.lineTo(310,50);c.lineTo(400,120);c.lineTo(400,240);c.lineTo(0,240);c.fill();
+    c.fillStyle='#eef6fb';c.beginPath();c.moveTo(180,18);c.lineTo(150,45);c.lineTo(162,48);c.lineTo(205,40);c.fill(); // 山頂積雪
+    c.fillStyle='#6aa84f';c.beginPath();c.moveTo(0,200);c.quadraticCurveTo(200,170,400,195);c.lineTo(400,240);c.lineTo(0,240);c.fill();
+    if(!k){c.fillStyle='#e8f4fb';c.beginPath();c.moveTo(175,30);c.quadraticCurveTo(140,90,150,140);c.lineTo(185,140);c.quadraticCurveTo(195,90,205,40);c.fill();c.strokeStyle='#b8d6ea';c.lineWidth=1.5;for(let i=0;i<4;i++){c.beginPath();c.moveTo(160+i*7,60+i*18);c.lineTo(185+i*3,58+i*18);c.stroke();}}
+    else{c.fillStyle='#e8f4fb';c.beginPath();c.moveTo(178,30);c.quadraticCurveTo(165,55,168,70);c.lineTo(190,70);c.quadraticCurveTo(195,50,203,40);c.fill();}
+    // 河流與村莊
+    c.fillStyle='#4a90c8';c.beginPath();c.moveTo(0,222);c.quadraticCurveTo(200,205,400,218);c.lineTo(400,226);c.quadraticCurveTo(200,213,0,230);c.fill();
+    const r=rnd(11);for(let i=0;i<11;i++){const x=110+i*16+r()*6,y=192+r()*10;c.fillStyle='#f3ead8';c.fillRect(x,y,11,9);c.fillStyle='#b23a2a';c.beginPath();c.moveTo(x-2,y);c.lineTo(x+5.5,y-6);c.lineTo(x+13,y);c.fill();}
+    c.fillStyle='#f3ead8';c.fillRect(196,180,8,20);c.fillStyle='#555';c.beginPath();c.moveTo(194,180);c.lineTo(200,166);c.lineTo(206,180);c.fill();
+    if(k){c.fillStyle='#8b7d6b';c.beginPath();c.moveTo(150,70);c.quadraticCurveTo(130,150,90,210);c.quadraticCurveTo(180,236,300,206);c.quadraticCurveTo(230,150,195,70);c.fill();
+      const r2=rnd(5);c.fillStyle='#6e6355';for(let i=0;i<40;i++){c.beginPath();c.arc(110+r2()*170,150+r2()*60,2+r2()*4,0,7);c.fill();}
+      c.fillStyle='#3d7fb8';c.beginPath();c.ellipse(345,214,40,8,0,0,7);c.fill();}};
+  SC.coral=(c,k)=>{const g=c.createLinearGradient(0,0,0,240);g.addColorStop(0,'#3fa9d6');g.addColorStop(1,'#0b4f7a');c.fillStyle=g;c.fillRect(0,0,400,240);
+    c.fillStyle='rgba(255,255,255,.08)';for(let i=0;i<4;i++){c.beginPath();c.moveTo(60+i*90,0);c.lineTo(100+i*90,0);c.lineTo(40+i*90,240);c.lineTo(10+i*90,240);c.fill();}
+    c.fillStyle='#d8c79a';c.beginPath();c.moveTo(0,215);c.quadraticCurveTo(200,195,400,212);c.lineTo(400,240);c.lineTo(0,240);c.fill();
+    const W=k?['#f4f1ea','#e9e4d8','#fbf9f4','#ece6da']:['#ff6f91','#ff9f43','#b06ab3','#ffd166'];
+    const branch=(x,y,len,a,d,col)=>{if(d===0||len<4)return;const x2=x+Math.cos(a)*len,y2=y+Math.sin(a)*len;c.strokeStyle=col;c.lineWidth=d*1.8;c.lineCap='round';c.beginPath();c.moveTo(x,y);c.lineTo(x2,y2);c.stroke();branch(x2,y2,len*0.72,a-0.45,d-1,col);branch(x2,y2,len*0.72,a+0.4,d-1,col);};
+    branch(70,215,34,-Math.PI/2,5,W[0]);branch(300,212,30,-Math.PI/2-0.1,5,W[2]);
+    c.fillStyle=W[1];c.beginPath();c.ellipse(170,205,34,22,0,Math.PI,0);c.fill();c.strokeStyle=k?'#d8d0c0':'#d9772c';c.lineWidth=2;for(let i=0;i<4;i++){c.beginPath();c.ellipse(170,205,30-i*7,19-i*4.5,0,Math.PI,0);c.stroke();}
+    c.fillStyle=W[3];c.beginPath();c.ellipse(372,190,16,30,0.1,0,7);c.fill();c.fillStyle=W[1];c.beginPath();c.ellipse(232,208,18,10,0,Math.PI,0);c.fill();
+    const fish=(x,y,s,col)=>{c.fillStyle=col;c.beginPath();c.ellipse(x,y,9*s,5*s,0,0,7);c.fill();c.beginPath();c.moveTo(x+8*s,y);c.lineTo(x+15*s,y-5*s);c.lineTo(x+15*s,y+5*s);c.fill();c.fillStyle='#111';c.beginPath();c.arc(x-5*s,y-1*s,1.2*s,0,7);c.fill();};
+    if(k)fish(240,120,1,'#8aa0ad');else{fish(120,110,1.1,'#ffb703');fish(150,80,0.9,'#fb8500');fish(250,130,1.2,'#219ebc');fish(330,100,1,'#ff5d8f');fish(210,60,0.8,'#ffd166');}};
+  const LAB={smoke:['平常的紐約','2023 年 6 月 7 日：野火的煙'],amazon:['水量正常的河','2023 年 10 月：乾到見底'],sahara:['平常的沙漠','2024 年 9 月：出現湖泊'],glacier:['崩塌之前','2025 年 5 月：冰河崩塌'],coral:['健康的珊瑚','海水太熱：珊瑚白化']};
+  const items=[];
+  function add(cv,key){const it={cv,key,x:0.5,a:null,b:null,w:0};items.push(it);
+    const set=e=>{const r=cv.getBoundingClientRect();it.x=clamp((e.clientX-r.left)/r.width,0.02,0.98);draw(it);};let dn=false;
+    cv.addEventListener('pointerdown',e=>{dn=true;set(e);});cv.addEventListener('pointermove',e=>{if(dn||e.pointerType==='mouse'&&e.buttons)set(e);});
+    window.addEventListener('pointerup',()=>dn=false);cv.addEventListener('pointercancel',()=>dn=false);
+    const rg=cv.parentElement.querySelector('input[type=range]');if(rg)rg.oninput=()=>{it.x=+rg.value/100;draw(it,true);};
+    draw(it);return it;}
+  function render(key,W,H,k){const o=document.createElement('canvas');o.width=W;o.height=H;const c=o.getContext('2d');c.scale(W/400,H/240);SC[key](c,k);return o;}
+  function draw(it,fromRange){const ch=fitCanvas(it.cv);const W=it.cv.width,H=it.cv.height;if(ch||!it.a||it.w!==W){it.a=render(it.key,W,H,0);it.b=render(it.key,W,H,1);it.w=W;}
+    const c=it.cv.getContext('2d'),d=Math.min(window.devicePixelRatio||1,2),X=it.x*W;
+    c.drawImage(it.a,0,0);c.save();c.beginPath();c.rect(X,0,W-X,H);c.clip();c.drawImage(it.b,0,0);c.restore();
+    c.fillStyle='#fff';c.fillRect(X-1.5*d,0,3*d,H);c.beginPath();c.arc(X,H/2,15*d,0,7);c.fill();c.fillStyle='#333';c.font=`bold ${15*d}px sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillText('⇆',X,H/2+1*d);
+    const [l,r]=LAB[it.key];c.font=`bold ${13*d}px sans-serif`;c.textBaseline='alphabetic';
+    const tag=(t,x,al)=>{const w=c.measureText(t).width+14*d;const x0=al==='left'?x:x-w;c.fillStyle='rgba(0,0,0,.6)';roundRect(c,x0,H-30*d,w,22*d,8*d);c.fill();c.fillStyle='#fff';c.textAlign='left';c.fillText(t,x0+7*d,H-14*d);};
+    if(X>90*d)tag('◀ '+l,6*d,'left');if(W-X>90*d)tag(r+' ▶',W-6*d,'right');
+    if(!fromRange){const rg=it.cv.parentElement.querySelector('input[type=range]');if(rg)rg.value=Math.round(it.x*100);}}
+  function redraw(){items.forEach(it=>draw(it));}
+  function show(key){const it=items.find(i=>i.key===key);if(!it)return;it.cv.closest('.card').scrollIntoView({behavior:'smooth',block:'center'});
+    // 自動拉一次：先看之前，再慢慢看到之後
+    let t0=null;const go=t=>{if(t0==null)t0=t;const p=Math.min(1,(t-t0)/1800);it.x=0.95-0.9*smooth(p);draw(it);if(p<1)requestAnimationFrame(go);};setTimeout(()=>requestAnimationFrame(go),500);}
+  return {add,redraw,show};
+})();
+
+/* ---- C：聖嬰實驗室（赤道太平洋剖面） ---- */
+const Enso=(()=>{
+  let cv,ctx,s=1,shown=1,parts=[],drops=[],chain,map,lastState='';
+  const W=800,H=440;
+  const anom=v=>(1-v)*2.6;                        // 赤道中東太平洋（尼諾 3.4 區）海溫距平，s=1 正常
+  const ys=(u,v)=>172-7*v*(1-2*u);                 // 海面高度：信風強時西邊海面堆高
+  const yt=(u,v)=>clamp(270+v*72*(1-2*u),ys(u,v)+3,432); // 溫暖海水層的底
+  const sst=(u,v)=>29.5-4.6*u*u+anom(v)*Math.exp(-(((u-0.62)/0.3)**2));
+  const tcol=t=>{const k=clamp((t-22)/9,0,1);const st=[[30,80,170],[60,150,210],[120,200,200],[250,220,120],[245,140,60],[215,40,40]];const f=k*(st.length-1),i=Math.min(st.length-2,Math.floor(f)),r=f-i;
+    return `rgb(${st[i].map((a,j)=>Math.round(lerp(a,st[i+1][j],r))).join(',')})`;};
+  function state(v){const a=anom(v);return a>=2.3?['超強聖嬰','#b71c1c']:a>=0.5?['聖嬰現象','#e65100']:a<=-0.5?['反聖嬰（拉尼娜）','#1565c0']:['正常年','#2e7d32'];}
+  function init(c,ch,mapCv){cv=c;ctx=c.getContext('2d');chain=ch;map=mapCv;for(let i=0;i<70;i++)parts.push({u:Math.random(),d:Math.random()});set(1);}
+  function set(v){s=v;const rg=$('#enWind');if(rg)rg.value=Math.round(v*100);
+    const a=anom(v),[n,c]=state(v);const wind=v>1.3?'很強':v>0.8?'正常':v>0.3?'變弱':v>0?'很弱':'反過來吹西風';
+    $('#enWindv').textContent=wind;$('#enState').innerHTML=`<b style="color:${c}">${n}</b>`;$('#enSST').innerHTML=`<b style="color:${a>0.4?'#c62828':a<-0.4?'#1565c0':'inherit'}">${a>=0?'+':''}${a.toFixed(1)}℃</b>`;
+    $('#enWho').innerHTML=a>=0.5?'印尼、澳洲<b>少雨、野火</b>｜秘魯<b>豪雨</b>':a<=-0.5?'印尼、澳洲<b>多雨</b>｜秘魯<b>更乾冷</b>':'印尼附近多雨｜秘魯乾燥';
+    if(n!==lastState){lastState=n;
+      if(a>=0.5)chain.show([{i:'💨',t:'信風',d:'down'},{i:'🌊',t:'暖水往東流'},{i:'🌡️',t:'東太平洋海水',d:'up'},{i:'☁️',t:'下雨的地方往東移'},{i:'🔥',t:'印尼、澳洲乾旱'},{i:'🌧️',t:'秘魯淹水'}],'聖嬰的連環影響');
+      else if(a<=-0.5)chain.show([{i:'💨',t:'信風',d:'up'},{i:'🌊',t:'暖水堆在西邊'},{i:'🧊',t:'東太平洋海水',d:'down'},{i:'🌧️',t:'印尼、澳洲多雨'},{i:'🏜️',t:'美洲西岸更乾'}],'反聖嬰的連環影響');
+      else chain.show([{i:'💨',t:'信風往西吹'},{i:'🌊',t:'溫暖海水堆在印尼附近'},{i:'☁️',t:'印尼上空多雲多雨'},{i:'🐟',t:'秘魯冷水上湧、魚多'}],'正常年的太平洋');}
+    drawMap();}
+  function cloud(x,y,r,a){ctx.fillStyle=`rgba(245,248,252,${a})`;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.arc(x-r*.9,y+r*.35,r*.7,0,7);ctx.arc(x+r*.9,y+r*.35,r*.75,0,7);ctx.arc(x,y-r*.6,r*.75,0,7);ctx.fill();}
+  function arrow(x1,y1,x2,y2,col,w){const c=ctx;c.strokeStyle=c.fillStyle=col;c.lineWidth=w;c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();const a=Math.atan2(y2-y1,x2-x1);c.beginPath();c.moveTo(x2,y2);c.lineTo(x2-12*Math.cos(a-0.45),y2-12*Math.sin(a-0.45));c.lineTo(x2-12*Math.cos(a+0.45),y2-12*Math.sin(a+0.45));c.fill();}
+  function frame(t,dt){if(!cv)return;fitCanvas(cv);shown+=(s-shown)*Math.min(1,dt*3);const v=shown,c=ctx;c.save();c.scale(cv.width/W,cv.height/H);
+    const sky=c.createLinearGradient(0,0,0,175);sky.addColorStop(0,'#5b9bd8');sky.addColorStop(1,'#cfe6fa');c.fillStyle=sky;c.fillRect(0,0,W,H);
+    // 海洋：溫暖海水層（依海溫上色）＋冰冷深層
+    const deep=c.createLinearGradient(0,200,0,H);deep.addColorStop(0,'#1f4f8a');deep.addColorStop(1,'#0b2340');c.fillStyle=deep;c.fillRect(0,150,W,H-150);
+    for(let x=0;x<W;x+=4){const u=x/W,a=ys(u,v),b=yt(u,v);const g=c.createLinearGradient(0,a,0,b);g.addColorStop(0,tcol(sst(u,v)));g.addColorStop(1,tcol(sst(u,v)-3.5));c.fillStyle=g;c.fillRect(x,a,4.6,b-a);}
+    c.strokeStyle='rgba(255,255,255,.55)';c.setLineDash([6,5]);c.lineWidth=1.5;c.beginPath();for(let x=0;x<=W;x+=10){const y=yt(x/W,v);x?c.lineTo(x,y):c.moveTo(x,y);}c.stroke();c.setLineDash([]);
+    c.strokeStyle='rgba(255,255,255,.9)';c.lineWidth=2;c.beginPath();for(let x=0;x<=W;x+=10){const y=ys(x/W,v)+Math.sin(x*0.08+t*2)*1.2;x?c.lineTo(x,y):c.moveTo(x,y);}c.stroke();
+    // 表層海流的小粒子：信風推著往西走
+    c.fillStyle='rgba(255,255,255,.75)';for(const p of parts){p.u-=dt*0.03*v;if(p.u<0.08)p.u=0.86;if(p.u>0.88)p.u=0.09;const x=p.u*W,a=ys(p.u,v),b=yt(p.u,v);c.fillRect(x,a+4+p.d*(b-a-8),3,2);}
+    // 秘魯沿岸冷水上湧
+    if(v>0.55){const k=clamp((v-0.55)/0.8,0,1);for(let i=0;i<3;i++){const x=640+i*30,yy=360-((t*30+i*40)%80)*k;arrow(x,yy+40,x,yy,`rgba(140,210,255,${0.35+0.5*k})`,3);}
+      c.font='22px sans-serif';for(let i=0;i<Math.round(1+k*3);i++)c.fillText('🐟',600+i*30,ys(0.78,v)+28+(i%2)*14);}
+    // 陸地：西邊印尼／澳洲，東邊南美洲
+    const a0=anom(v);const dryW=clamp(a0/2.4,0,1),wetE=clamp((a0-0.8)/1.8,0,1);
+    c.fillStyle=`rgb(${Math.round(lerp(60,170,dryW))},${Math.round(lerp(130,130,dryW))},${Math.round(lerp(60,70,dryW))})`;c.beginPath();c.moveTo(0,ys(0,v)+30);c.lineTo(0,140);c.quadraticCurveTo(40,128,70,ys(0.09,v));c.lineTo(80,ys(0.1,v)+40);c.lineTo(0,ys(0,v)+60);c.fill();
+    c.fillStyle='#8a6b4a';c.beginPath();c.moveTo(W,H);c.lineTo(W,60);c.lineTo(775,70);c.lineTo(755,130);c.lineTo(735,ys(0.92,v));c.lineTo(722,H);c.fill();
+    c.fillStyle='#eef3f6';c.beginPath();c.moveTo(775,70);c.lineTo(790,64);c.lineTo(800,62);c.lineTo(800,80);c.lineTo(782,84);c.fill();
+    // 對流雲：跟著暖水中心移動
+    const uc=clamp(0.13+(1-v)*0.42,0.08,0.68),xc=uc*W,big=0.75+0.35*clamp(sst(uc,v)-28,0,2)/2;
+    c.fillStyle='rgba(120,140,170,.25)';c.fillRect(xc-55,70,110,ys(uc,v)-70);
+    for(let i=0;i<3;i++)cloud(xc+(i-1)*40,62-i%2*18,24*big,0.95);
+    c.strokeStyle='rgba(60,110,200,.75)';c.lineWidth=2;for(let i=0;i<22;i++){const x=xc-50+(i*37%100),y0=95+((t*160+i*41)%(ys(uc,v)-95));c.beginPath();c.moveTo(x,y0);c.lineTo(x-2,y0+9);c.stroke();}
+    if(wetE>0){for(let i=0;i<2;i++)cloud(740+i*30,70,18*wetE+6,0.9*wetE);c.strokeStyle=`rgba(60,110,200,${0.7*wetE})`;for(let i=0;i<10;i++){const x=720+(i*23%70),y0=90+((t*150+i*37)%80);c.beginPath();c.moveTo(x,y0);c.lineTo(x-2,y0+9);c.stroke();}}
+    if(dryW>0.35){c.font='24px sans-serif';c.globalAlpha=clamp((dryW-0.35)/0.4,0,1);c.fillText('🔥',18,132);c.fillText('☀️',30,40);c.globalAlpha=1;}
+    // 大氣的風（沃克環流）：海面的信風往西、高空往東、東邊下沉
+    const wv=v;if(wv>0.05){const n=Math.round(2+wv*2.2);for(let i=0;i<n;i++){const x=W*0.86-i*(W*0.62/n);const L=26+wv*30;arrow(x,150,x-L,150,'rgba(255,255,255,.95)',3+wv);}
+      arrow(xc+70,40,Math.min(W*0.85,xc+260),40,'rgba(255,255,255,.6)',2.5);arrow(W*0.9,55,W*0.9,120,'rgba(255,255,255,.6)',2.5);}
+    else{for(let i=0;i<3;i++){const x=W*0.2+i*90;arrow(x,150,x+40,150,'rgba(255,220,120,.95)',3);}}
+    // 文字標籤
+    c.font='bold 15px sans-serif';c.textAlign='left';c.fillStyle='#173a5e';c.fillText('印尼・澳洲',6,112);c.textAlign='right';c.fillText('南美洲（秘魯）',W-4,52);
+    c.textAlign='center';c.fillStyle='rgba(255,255,255,.95)';c.font='bold 14px sans-serif';c.fillText(wv>0.05?'⬅ 信風（從東往西吹）':'西風爆發（往東吹）➡',W*0.5,140);
+    c.fillText('溫暖的海水',W*0.3,Math.min(yt(0.3,v)-10,ys(0.3,v)+40));c.fillStyle='rgba(200,225,255,.85)';c.fillText('冰冷的深層海水',W*0.5,415);
+    c.fillStyle='rgba(255,255,255,.9)';c.font='13px sans-serif';c.fillText('赤道太平洋：從側面切開來看（示意）',W*0.5,20);
+    // 尼諾 3.4 區
+    const xa=0.5*W,xb=0.74*W;c.strokeStyle='#ffd54f';c.lineWidth=2;c.setLineDash([4,4]);c.strokeRect(xa,ys(0.62,v)-4,xb-xa,30);c.setLineDash([]);c.fillStyle='#ffd54f';c.font='bold 13px sans-serif';c.fillText('科學家量海溫的地方',(xa+xb)/2,ys(0.62,v)+42);
+    c.restore();}
+  // 全球影響地圖（聖嬰年典型的影響，依 NOAA 整理簡化）
+  const RINGS=decodeRings(GEO_WORLD,10);const L0=-25;
+  const IMP=[[120,-3,26,11,'dry','乾旱、野火'],[145,-27,12,9,'dry',''],[28,-18,12,9,'dry','乾旱'],[-60,-4,13,8,'dry','乾旱',8],[78,21,9,8,'dry','季風雨變少'],
+    [-80,-4,6,7,'wet','豪雨',-15],[-105,32,17,6,'wet','冬天多雨'],[-56,-30,8,6,'wet','多雨'],[40,-1,7,8,'wet','多雨']];
+  function drawMap(){if(!map)return;fitCanvas(map);const c=map.getContext('2d'),MW=map.width,MH=map.height,d=Math.min(window.devicePixelRatio||1,2);
+    const X=lon=>((lon-L0+720)%360)/360*MW,Y=lat=>(80-lat)/140*MH;
+    c.fillStyle='#bcd9ef';c.fillRect(0,0,MW,MH);
+    c.fillStyle='#e9e3d4';for(const off of [0,360]){c.beginPath();for(const r of RINGS){r.forEach(([x,y],i)=>{const px=(x+off-L0)/360*MW,py=Y(y);i?c.lineTo(px,py):c.moveTo(px,py);});c.closePath();}c.fill('evenodd');}
+    const a=anom(s),k=clamp(Math.abs(a)/2.4,0,1),nino=a>0;
+    // 尼諾 3.4 區
+    c.fillStyle=a>0.4?`rgba(220,40,40,${0.25+0.6*k})`:a<-0.4?`rgba(30,90,200,${0.25+0.6*k})`:'rgba(255,255,255,.4)';c.fillRect(X(-170),Y(5),X(-120)-X(-170),Y(-5)-Y(5));
+    c.font=`bold ${12*d}px sans-serif`;c.textAlign='center';
+    if(Math.abs(a)>=0.5){for(const [lon,lat,rx,ry,t,lab,dx] of IMP){const dry=(t==='dry')===nino;c.fillStyle=dry?`rgba(230,110,0,${0.25+0.5*k})`:`rgba(30,110,220,${0.25+0.5*k})`;
+        c.beginPath();c.ellipse(X(lon),Y(lat),rx/360*MW,ry/140*MH,0,0,7);c.fill();
+        const L=nino?lab:(lab?(dry?'偏乾':'偏多雨'):'');if(L){c.fillStyle='#222';c.fillText((dry?'☀️ ':'🌧️ ')+L,X(lon+(dx||0)),Y(lat)+4*d);}}}
+    // 臺灣
+    c.fillStyle='#d32f2f';c.beginPath();c.arc(X(121),Y(23.7),4*d,0,7);c.fill();c.textAlign='left';c.fillStyle='#b71c1c';c.font=`bold ${13*d}px sans-serif`;
+    c.fillText(a>=0.5?'臺灣：冬天偏暖、春雨偏多':a<=-0.5?'臺灣：冬天偏冷、秋冬偏乾':'臺灣',X(121)+7*d,Y(23.7)-6*d);
+    c.fillStyle='rgba(255,255,255,.75)';c.fillRect(0,MH-28*d,MW,28*d);c.textAlign='left';c.fillStyle='#173a5e';c.font=`bold ${13*d}px sans-serif`;
+    c.fillText(a>=0.5?'🟠 比平常乾　🔵 比平常多雨（聖嬰年常見的影響）':a<=-0.5?'🟠 比平常乾　🔵 比平常多雨（反聖嬰年常見的影響）':'正常年：沒有特別的乾、溼變化。試試把信風調弱或調強！',8*d,MH-10*d);
+    // 聖嬰相關的真實事件
+    if(nino){c.font=`${12*d}px sans-serif`;c.fillStyle='#4a2a00';c.textAlign='center';c.fillText('2023 亞馬遜河乾',X(-52),Y(-4)+22*d);c.fillText('2024 南部非洲大旱',X(28),Y(-18)+26*d);}}
+  return {init,set,frame,drawMap,get s(){return s}};
+})();
+
+/* ---- 組裝本頁 ---- */
+const World=(()=>{
+  let types=new Set(Object.keys(EV_TYPES)),year='all',sel=null,tour=null,chain;
+  function list(){return EV_LIST.filter(e=>types.has(e.k)&&(year==='all'||e.y===+year));}
+  function apply(){WorldGlobe.setVisible(e=>types.has(e.k)&&(year==='all'||e.y===+year));$('#wgCount').textContent=`地球上有 ${list().length} 個事件`;}
+  function card(e){const box=$("#wgCard");
+    if(!e){box.innerHTML=`<h3>👆 點地球上的圖示</h3><p>每一個圖示是 2023～2026 年發生的一個有名的氣候事件。點一下，地球會轉過去，這裡會告訴你<b>發生什麼</b>、<b>為什麼</b>，還有<b>和臺灣有什麼關係</b>。</p>
+      <div class="legend">${Object.values(EV_TYPES).map(t=>`<span class="lg" style="--c:${t.c}"><i>${t.i}</i>${t.n}</span>`).join('')}</div>`;return;}
+    const T=EV_TYPES[e.k],btn=[];if(e.ba)btn.push(`<button class="btn small" data-ba="${e.ba}">📸 看前後對比</button>`);if(e.enso)btn.push(`<button class="btn small alt" data-en="1">🌊 去聖嬰實驗室</button>`);if(e.go)btn.push(`<button class="btn small ghost" data-go="${e.go[0]}">➡ ${e.go[1]}</button>`);
+    box.innerHTML=`<div class="evhead"><span class="evico" style="--c:${T.c}">${e.i}</span><div><h3>${e.t}</h3><div class="src">📅 ${e.when}｜📍 ${e.place}｜<span style="color:${T.c};font-weight:bold">${T.n}</span></div></div></div>
+      <div class="bignum">${e.big}</div><p class="cmpb">${e.cmp}</p>
+      <p><b>📍 發生什麼事？</b>${e.what}</p><p><b>🔍 為什麼會這樣？</b>${e.why}</p><p class="twb"><b>🇹🇼 和臺灣有什麼關係？</b>${e.tw}</p>
+      <div class="chips" style="margin-top:8px">${btn.join('')}</div>
+      <div class="chips" style="margin-top:8px"><button class="btn small ghost" data-nav="-1">◀ 上一個</button><button class="btn small ghost" data-nav="1">下一個 ▶</button></div>`;
+    $$('[data-ba]',box).forEach(b=>b.onclick=()=>BeforeAfter.show(b.dataset.ba));$$('[data-en]',box).forEach(b=>b.onclick=()=>{$('#enCard').scrollIntoView({behavior:'smooth',block:'start'});Enso.set(-0.2);});
+    $$('[data-go]',box).forEach(b=>b.onclick=()=>show(b.dataset.go));$$('[data-nav]',box).forEach(b=>b.onclick=()=>{stopTour();step(+b.dataset.nav);});}
+  function pick(id,fromTour){const e=EV_LIST.find(x=>x.id===id);if(!e)return;if(!fromTour)stopTour();sel=id;WorldGlobe.mark(id);WorldGlobe.flyTo(e.lon,e.lat,TOUCH||innerWidth<700?2.5:2.3);card(e);
+    const T=EV_TYPES[e.k];chain.show([{i:e.i,t:`${e.y} ${e.place}`},{i:T.i,t:T.n},{i:'🔍',t:e.enso?'聖嬰現象＋全球暖化':'全球暖化讓極端天氣更常見'},{i:'🇹🇼',t:'想想臺灣'}],'這個事件');}
+  function step(k){const L=list();if(!L.length)return;let i=L.findIndex(e=>e.id===sel);i=i<0?(k>0?0:L.length-1):(i+k+L.length)%L.length;pick(L[i].id,!!tour);}
+  function stopTour(){if(tour){clearInterval(tour);tour=null;$('#wgTour').textContent='▶ 依時間順序看一遍';}}
+  function init(){chain=makeChain($('#wgChain'));
+    chain.show([{i:'🏭',t:'溫室氣體增加',d:'up'},{i:'🌡️',t:'全球變暖',d:'up'},{i:'🌍',t:'各地的極端天氣更常見',d:'up'}],'為什麼世界各地都出現極端天氣？');
+    WorldGlobe.init($('#wgHost'),pick);Stripes.init($('#gsCv'));
+    const tb=$('#wgTypes');Object.entries(EV_TYPES).forEach(([k,T])=>{const b=el('button',{class:'chip tchip on',style:`--c:${T.c}`},`${T.i} ${T.n}`);
+      b.onclick=()=>{if(types.has(k)&&types.size===Object.keys(EV_TYPES).length){types=new Set([k]);}else if(types.has(k)){types.delete(k);if(!types.size)types=new Set(Object.keys(EV_TYPES));}else types.add(k);
+        $$('.tchip',tb).forEach((x,i)=>x.classList.toggle('on',types.has(Object.keys(EV_TYPES)[i])));apply();};tb.appendChild(b);});
+    $$('#wgYears .chip').forEach(b=>b.onclick=()=>{$$('#wgYears .chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');year=b.dataset.y;apply();
+      const L=list();if(year!=='all'&&L.length)pick(L[0].id);});
+    $('#wgTour').onclick=()=>{if(tour){stopTour();return;}$('#wgTour').textContent='⏸ 停止';sel=null;step(1);tour=setInterval(()=>step(1),9000);};
+    $('#wgReset').onclick=()=>{stopTour();sel=null;WorldGlobe.mark(null);WorldGlobe.reset();card(null);};
+    card(null);apply();
+    $$('.bacv').forEach(c=>BeforeAfter.add(c,c.dataset.k));
+    Enso.init($('#enCv'),makeChain($('#enChain')),$('#enMap'));
+    $('#enWind').oninput=e=>Enso.set(+e.target.value/100);$$('#enPre .chip').forEach(b=>b.onclick=()=>Enso.set(+b.dataset.v));}
+  function frame(t,dt){WorldGlobe.frame();Enso.frame(t,dt);}
+  function resize(){WorldGlobe.resize();Stripes.draw();BeforeAfter.redraw();Enso.drawMap();}
+  return {init,frame,resize};
+})();
+
 /* ===== 主程式：組裝各單元 ===== */
 let current='s0';
 const inited={};
@@ -2395,6 +2832,16 @@ function initPage(p){if(inited[p])return;inited[p]=1;
     {q:'觀察這一百多年的圖表，全球平均氣溫和二氧化碳濃度有什麼關係？',o:['二氧化碳增加，氣溫也跟著上升','二氧化碳增加，氣溫下降','兩者都沒有改變','氣溫上升讓二氧化碳消失'],a:0,w:'兩條線都一起往上升，科學家發現氣候變遷和溫室氣體增加有關。'},
     {q:'在臺灣，24 小時內累積雨量超過多少毫米，稱為豪雨？',o:['50 毫米','80 毫米','200 毫米','1000 毫米'],a:2,w:'24 小時累積 200 毫米以上（或 3 小時 100 毫米以上）稱為豪雨。'},
     {q:'下列哪一種做法，對減少碳足跡比較有幫助？',o:['多吃牛肉','使用一次性餐具','多搭乘大眾運輸工具','把冷氣開到最冷'],a:2,w:'搭大眾運輸能減少燃燒化石燃料產生的二氧化碳。'}]);}
+ if(p==='sg'){World.init();
+   makeQuiz($('#qg'),'qg',[
+    {q:'看「暖化條紋」，到 2025 年為止，全球有紀錄以來最熱的是哪一年？',o:['1880 年','1998 年','2016 年','2024 年'],a:3,w:'2024 年是有紀錄以來最熱的一年，也是第一次整年比工業革命前高出超過 1.5℃。'},
+    {q:'2024 年杜拜一天下了約 160 毫米的雨，為什麼淹得那麼嚴重？',o:['因為 160 毫米是臺灣的超大豪雨','杜拜平常一年只下約 100 毫米，排水系統不是為大雨設計的','因為杜拜在海底','因為下的是冰雹'],a:1,w:'160 毫米在臺灣只是大雨等級，但杜拜很少下雨，一天就下了一年半的雨量，排水來不及。'},
+    {q:'「聖嬰現象」是怎麼發生的？',o:['北極的冰全部融化','赤道太平洋的信風變弱，溫暖的海水往東流','月亮離地球太近','臺灣的颱風太多'],a:1,w:'信風變弱，原本堆在印尼附近的溫暖海水往東流回來，下雨的地方也跟著往東移。'},
+    {q:'聖嬰年時，下列哪一個地方比較容易發生乾旱、野火？',o:['印尼和澳洲','秘魯沿海','美國南部','東非'],a:0,w:'暖水和雨雲往東移，印尼、澳洲一帶就少雨，容易乾旱和野火。'},
+    {q:'2025 年颶風梅莉莎一天多就變成最強的五級，最主要的原因是什麼？',o:['加勒比海的海水特別熱','颶風碰到高山','冬天的冷氣團','月亮的引力'],a:0,w:'海水越熱，提供颶風（颱風）越多能量，就越容易快速增強，和颱風頁的實驗一樣。'},
+    {q:'2025 年洛杉磯大火時，從山上往下衝、又乾又熱的聖塔安娜風，很像臺灣的哪一種風？',o:['海風','焚風','梅雨','東北季風帶來的雨'],a:1,w:'空氣從山上往下衝會變熱、變乾，和臺灣的焚風、落山風很像。'},
+    {q:'珊瑚為什麼會「白化」？',o:['被魚吃掉顏色','海水太熱，住在珊瑚裡的藻類離開了','太陽太大把珊瑚曬白','海水太冷'],a:1,w:'珊瑚的顏色和養分大多來自共生的藻類，海水太熱時藻類離開，珊瑚就變白、變虛弱。'},
+    {q:'2025 年瑞士冰河崩塌埋住村莊，但大部分村民平安，是因為什麼？',o:['運氣好','科學家監測到山在移動，提早讓村民撤離','冰河會先發出警報聲','村民剛好去旅行'],a:1,w:'持續監測和提早撤離能救命，就像臺灣颱風、豪雨時山區的預防性撤離。'}],'✏️ 全球氣候事件小測驗');}
  if(p==='sr'){RealWx.init();}
  if(p==='sw'){const ch=makeChain($('#wtChain'));WindTW.init($('#wtHost'),ch,$('#wtInfo'),$('#wtProf'),$('#wtCause'));
    makeQuiz($('#qw'),'qw',[
@@ -2406,7 +2853,7 @@ function initPage(p){if(inited[p])return;inited[p]=1;
     {q:'恆春半島的落山風最常出現在什麼時候？',o:['夏天午後','颱風眼經過時','約 10 月到隔年 4 月東北季風強時','每天早上'],a:2,w:'東北季風翻過中央山脈南端較低的山頭，沿坡往下衝，形成強勁的落山風。'}],'✏️ 臺灣的風小測驗');}
  updateScore();
 }
-window.addEventListener('resize',()=>{Globe.resize();if(inited.sw)WindTW.resize();});
+window.addEventListener('resize',()=>{Globe.resize();if(inited.sw)WindTW.resize();if(inited.sg)World.resize();});
 let lastT=performance.now();
 function loop(now){const dt=Math.min(0.05,(now-lastT)/1000);lastT=now;const t=now/1000;
   try{
@@ -2417,6 +2864,7 @@ function loop(now){const dt=Math.min(0.05,(now-lastT)/1000);lastT=now;const t=no
   if(current==='s4')Typhoon.frame(t,dt);
   if(current==='s5'){Climate.drawGH(t,dt);Impacts.frame(dt);Impacts.drawRain(dt);}
   if(current==='sr')RealWx.frame(dt);
+  if(current==='sg')World.frame(t,dt);
   if(current==='sw')WindTW.frame(t,dt);
   }catch(e){console.error(e);}
   requestAnimationFrame(loop);}
