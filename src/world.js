@@ -391,13 +391,13 @@ const World=(()=>{
     const T=EV_TYPES[e.k],btn=[];if(e.ba)btn.push(`<button class="btn small" data-ba="${e.ba}">📸 看前後對比</button>`);if(e.enso)btn.push(`<button class="btn small alt" data-en="1">🌊 去聖嬰實驗室</button>`);if(e.go)btn.push(`<button class="btn small ghost" data-go="${e.go[0]}">➡ ${e.go[1]}</button>`);
     box.innerHTML=`<div class="evhead"><span class="evico" style="--c:${T.c}">${e.i}</span><div><h3>${e.t}</h3><div class="src">📅 ${e.when}｜📍 ${e.place}｜<span style="color:${T.c};font-weight:bold">${T.n}</span></div></div></div>
       <div class="bignum">${e.big}</div><p class="cmpb">${e.cmp}</p>
-      ${(()=>{const u=new Set();return `<p><b>📍 發生什麼事？</b>${Gloss.wrap(e.what,u)}</p><p><b>🔍 為什麼會這樣？</b>${Gloss.wrap(e.why,u)}</p><p class="twb"><b>🇹🇼 和臺灣有什麼關係？</b>${Gloss.wrap(e.tw,u)}</p>`;})()}
+      ${(()=>{const u=new Set();return `<p><b>📍 發生什麼事？</b>${Gloss.wrap(e.what,u)}</p><p><b>🔍 為什麼會這樣？</b>${Gloss.wrap(e.why,u)}</p><p class="twb"><b>📍 和臺灣有什麼關係？</b>${Gloss.wrap(e.tw,u)}</p>`;})()}
       <div class="chips" style="margin-top:8px">${btn.join('')}</div>
       <div class="chips" style="margin-top:8px"><button class="btn small ghost" data-nav="-1">◀ 上一個</button><button class="btn small ghost" data-nav="1">下一個 ▶</button></div>`;
     $$('[data-ba]',box).forEach(b=>b.onclick=()=>BeforeAfter.show(b.dataset.ba));$$('[data-en]',box).forEach(b=>b.onclick=()=>{$('#enCard').scrollIntoView({behavior:'smooth',block:'start'});Enso.set(-0.2);});
     $$('[data-go]',box).forEach(b=>b.onclick=()=>show(b.dataset.go));$$('[data-nav]',box).forEach(b=>b.onclick=()=>{stopTour();step(+b.dataset.nav);});}
   function pick(id,fromTour){const e=EV_LIST.find(x=>x.id===id);if(!e)return;if(!fromTour)stopTour();sel=id;WorldGlobe.mark(id);WorldGlobe.flyTo(e.lon,e.lat,TOUCH||innerWidth<700?2.5:2.3);card(e);
-    const T=EV_TYPES[e.k];chain.show([{i:e.i,t:`${e.y} ${e.place}`},{i:T.i,t:T.n},{i:'🔍',t:e.enso?'聖嬰現象＋全球暖化':'全球暖化讓極端天氣更常見'},{i:'🇹🇼',t:'想想臺灣'}],'這個事件');}
+    const T=EV_TYPES[e.k];chain.show([{i:e.i,t:`${e.y} ${e.place}`},{i:T.i,t:T.n},{i:'🔍',t:e.enso?'聖嬰現象＋全球暖化':'全球暖化讓極端天氣更常見'},{i:'📍',t:'想想臺灣'}],'這個事件');}
   function step(k){const L=list();if(!L.length)return;let i=L.findIndex(e=>e.id===sel);i=i<0?(k>0?0:L.length-1):(i+k+L.length)%L.length;pick(L[i].id,!!tour);}
   function stopTour(){if(tour){clearInterval(tour);tour=null;$('#wgTour').textContent='▶ 依時間順序看一遍';}}
   function init(){chain=makeChain($('#wgChain'));
