@@ -91,10 +91,10 @@ const AirQ=(()=>{
   let cv,ctx,sc='ne';const parts=[];const W=800,H=520,LO0=113,LO1=127,LA0=21,LA1=30;
   const X=lon=>(lon-LO0)/(LO1-LO0)*W,Y=lat=>(LA1-lat)/(LA1-LA0)*H;
   const REG={北部:[121.45,25.05],中部:[120.65,24.15],南部:[120.35,22.75],東部:[121.45,23.5]};
-  const SC={ne:{n:'❄️ 冬天：東北季風',v:[-1,0.9],sp:1,aq:{北部:60,中部:85,南部:110,東部:30},src:['ind'],say:'東北季風把中國東部工業區的<b>境外污染</b>沿著海峽吹過來，北部先受到影響；中南部在中央山脈的<b>背風面</b>，風變弱，本地的污染也容易累積。'},
+  const SC={ne:{n:'❄️ 冬天：東北季風',v:[-0.25,1],sp:1,aq:{北部:60,中部:85,南部:110,東部:30},src:['ind'],say:'東北季風把中國東部工業區的<b>境外污染</b>沿著海峽吹過來，北部先受到影響；中南部在中央山脈的<b>背風面</b>，風變弱，本地的污染也容易累積。'},
     weak:{n:'😶 東北季風減弱：風很小',v:[-0.25,0.3],sp:0.3,aq:{北部:70,中部:135,南部:155,東部:40},src:['local'],say:'風很小、空氣不流動，工廠、汽機車排出的污染散不出去，像蓋了一層蓋子，<b>中南部最嚴重</b>，遠方的山看起來霧霧的（霾）。'},
     sw:{n:'☀️ 夏天：西南風',v:[0.8,-0.8],sp:0.9,aq:{北部:40,中部:35,南部:30,東部:25},src:[],say:'夏天吹來海上乾淨的空氣，午後雷陣雨又把空氣中的懸浮微粒<b>洗掉</b>，所以夏天的空氣品質通常最好。'},
-    dust:{n:'🏜️ 春天：沙塵暴',v:[0.4,1],sp:1.2,aq:{北部:140,中部:125,南部:110,東部:85},src:['dust'],say:'中國北方、蒙古的沙漠颳起沙塵暴，強風把沙塵帶到幾千公里外，連東部都受到影響。韓國的課本也特別教春天的「黃沙」。'}};
+    dust:{n:'🏜️ 春天：沙塵暴',v:[0.7,1],sp:1.2,aq:{北部:140,中部:125,南部:110,東部:85},src:['dust'],say:'中國北方、蒙古的沙漠颳起沙塵暴，強風把沙塵帶到幾千公里外，連東部都受到影響。韓國的課本也特別教春天的「黃沙」。'}};
   function init(c){cv=c;ctx=c.getContext('2d');const box=$('#aqScen');Object.entries(SC).forEach(([k,s])=>{const b=el('button',{class:'chip','data-k':k},s.n);b.onclick=()=>set(k);box.appendChild(b);});
     $('#aqLegend').innerHTML=AQ_LV.map(([m,n,col],i)=>`<span class="lg"><i style="background:${col};width:18px;height:18px;border-radius:4px"></i>${i?AQ_LV[i-1][0]+1:0}～${m} ${n}</span>`).join('');set('ne');}
   function set(k){sc=k;parts.length=0;$$('#aqScen .chip').forEach(b=>b.classList.toggle('on',b.dataset.k===k));const S=SC[k];
@@ -103,10 +103,10 @@ const AirQ=(()=>{
     c.fillStyle='#9cc8ea';c.fillRect(0,0,W,H);c.beginPath();for(const r of EA_RINGS){r.forEach(([x,y],i)=>i?c.lineTo(X(x),Y(y)):c.moveTo(X(x),Y(y)));c.closePath();}c.fillStyle='#d9d2b8';c.fill('evenodd');
     // 粒子
     const spawn=()=>{const k=S.src.length?S.src[Math.floor(Math.random()*S.src.length)]:'clean';
-      if(k==='ind')return {x:X(118+Math.random()*3),y:Y(29.5+Math.random()*0.5),k};if(k==='dust')return {x:X(113+Math.random()*3),y:Y(30),k};
+      if(k==='ind')return {x:X(121.3+Math.random()*1.7),y:Y(29.5+Math.random()*0.5),k};if(k==='dust')return {x:X(114+Math.random()*4),y:Y(30),k};
       if(k==='local'){const [lo,la]=[[120.3,22.7],[120.6,24.1],[121.2,25]][Math.floor(Math.random()*3)];return {x:X(lo-0.3+Math.random()*0.5),y:Y(la-0.3+Math.random()*0.6),k};}
       return {x:X(113+Math.random()*2),y:Y(21.5+Math.random()*2),k};};
-    while(parts.length<(S.src.includes('local')?160:120))parts.push({...spawn(),a:Math.random()*20});
+    while(parts.length<(S.src.includes('local')?160:120)){const q={...spawn(),a:Math.random()*20};if(q.k!=='local'){const d=Math.random()*H;q.x+=S.v[0]*d;q.y+=S.v[1]*d;}parts.push(q);}
     for(const p of parts){p.a+=dt;if(p.k==='local'){p.x+=Math.sin(t+p.a)*6*dt+S.v[0]*8*dt;p.y+=Math.cos(t*0.7+p.a)*6*dt+S.v[1]*8*dt;if(p.a>14)Object.assign(p,spawn(),{a:0});}
       else{p.x+=S.v[0]*70*S.sp*dt;p.y+=S.v[1]*70*S.sp*dt;if(p.x<-20||p.x>W+20||p.y<-20||p.y>H+20)Object.assign(p,spawn(),{a:0});}
       const col=p.k==='dust'?'rgba(200,150,60,.75)':p.k==='clean'?'rgba(255,255,255,.7)':p.k==='local'?'rgba(110,100,110,.35)':'rgba(90,80,90,.6)';c.fillStyle=col;c.beginPath();c.arc(p.x,p.y,p.k==='local'?9:4,0,7);c.fill();}
@@ -114,7 +114,7 @@ const AirQ=(()=>{
     const [vx,vy]=S.v,m=Math.hypot(vx,vy)||1;crArrow(c,690-vx/m*40,90-vy/m*40,690+vx/m*40,90+vy/m*40,'#14304f',5);if(!nar){c.fillStyle='#14304f';c.font='bold 13px sans-serif';c.textAlign='center';c.fillText('風往這裡吹',690,150);}
     for(const [r,[lo,la]] of Object.entries(REG)){const v=S.aq[r],L=aqLv(v);c.fillStyle=L[2];c.strokeStyle='#fff';c.lineWidth=3;c.beginPath();c.arc(X(lo),Y(la),14,0,7);c.fill();c.stroke();
       c.font=`bold ${nar?18:13}px sans-serif`;c.textAlign='left';c.fillStyle='#14304f';c.fillText(r,X(lo)+18,Y(la)+5);}
-    if(!nar){c.fillStyle='#5b4a2a';c.font='bold 13px sans-serif';c.textAlign='left';if(S.src.includes('ind'))c.fillText('中國東部工業區',X(117),Y(29.4));if(S.src.includes('dust'))c.fillText('⬅ 從北方沙漠吹來的沙塵',X(113.2),Y(29.6));}
+    if(!nar){c.fillStyle='#5b4a2a';c.font='bold 13px sans-serif';c.textAlign='left';if(S.src.includes('ind'))c.fillText('中國東部工業區',X(119.5),Y(29.4));if(S.src.includes('dust'))c.fillText('⬅ 從北方沙漠吹來的沙塵',X(113.2),Y(29.6));}
     crPill(c,S.n,nar?200:150,H-24,'#fff','rgba(10,30,60,.8)',nar?22:16);c.restore();}
   return {init,frame,set};
 })();
