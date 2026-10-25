@@ -159,6 +159,28 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
  .wl{font-size:12px}.wl.hl{font-size:13px}
  .hint{font-size:12px;left:8px;bottom:6px}
 }
+/* 全球氣候事件 */
+.wpins{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.wpin{position:absolute;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:2px solid #fff;background:var(--c);color:#fff;font-size:17px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;pointer-events:auto;box-shadow:0 2px 8px rgba(0,0,0,.55);padding:0;transition:opacity .25s;font-family:inherit}
+.wpin.off{display:none}.wpin:hover{z-index:4}
+.wpin .wpl{position:absolute;left:38px;top:50%;transform:translateY(-50%);white-space:nowrap;background:rgba(0,0,0,.75);color:#fff;font-size:13px;padding:1px 8px;border-radius:8px;display:none;pointer-events:none}
+.wpin:hover .wpl,.wpin.pick .wpl{display:block}
+.wpin.pick{z-index:3;box-shadow:0 0 0 3px #ffd54f,0 2px 8px rgba(0,0,0,.55)}
+.wpin.pick::after{content:'';position:absolute;inset:-8px;border-radius:50%;border:3px solid #ffd54f;animation:wping 1.6s infinite;pointer-events:none}
+@keyframes wping{from{transform:scale(.7);opacity:1}to{transform:scale(1.7);opacity:0}}
+.wtw{background:rgba(255,59,48,.9);font-size:12px;padding:0 6px}
+.evhead{display:flex;gap:10px;align-items:center}.evhead h3{margin:0}.evico{font-size:30px;min-width:52px;height:52px;border-radius:50%;background:var(--c);display:flex;align-items:center;justify-content:center;flex:none}
+.bignum{font-size:26px;font-weight:bold;color:var(--accent2);margin:8px 0 2px;line-height:1.25}
+.cmpb{background:var(--chip);border-radius:10px;padding:4px 10px;font-size:15px}
+.twb{background:rgba(211,47,47,.08);border-left:4px solid #d32f2f;border-radius:8px;padding:4px 10px}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.lg{display:inline-flex;align-items:center;gap:4px;font-size:14px}.lg i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--c);display:inline-flex;align-items:center;justify-content:center;font-size:14px}
+.tchip{border-color:var(--c)}.tchip.on{background:var(--c);border-color:var(--c);color:#fff}
+#gsCv{width:100%;aspect-ratio:1000/120;display:block;border-radius:8px;cursor:crosshair;touch-action:pan-y}
+.bagrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.bacv{width:100%;aspect-ratio:400/240;display:block;border-radius:10px;touch-action:pan-y;cursor:ew-resize}
+#enCv{aspect-ratio:800/440}
+#enMap{width:100%;min-width:680px;aspect-ratio:1000/430;display:block;border-radius:10px}.mapscroll{overflow-x:auto;border-radius:10px;max-width:100%}#sg .two>*,#sg .grid>*{min-width:0}
+@media (max-width:1000px){#enCv{height:auto;width:100%;max-height:none}}
 /* 提示文字：有滑鼠的電腦顯示滑鼠操作，平板／手機顯示觸控操作 */
 .t-only{display:none}
 @media (hover:none),(pointer:coarse){.m-only{display:none}.t-only{display:inline}}
@@ -175,7 +197,7 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
  <div class="hrow"><h1>🌏 探索天氣的變化 <small>互動地球實驗室｜六年級上學期 自然 第一單元</small></h1>
  <div class="gstat"><span id="gCo2" title="到氣候變遷頁調整">🏭 二氧化碳 420 ppm</span><span id="gTmp">🌡️ 全球平均 15.0℃</span><span id="scoreBadge"></span></div></div>
  <nav id="nav">
-  <button data-p="s0" class="on">🌍 地球</button><button data-p="s1">💧 水循環</button><button data-p="s2">🛰️ 雲圖與天氣圖</button><button data-p="sr">📡 真實天氣</button><button data-p="s3">🌬️ 氣團與鋒面</button><button data-p="s4">🌀 颱風</button><button data-p="sw">🏔️ 臺灣的風</button><button data-p="s5">🔥 氣候變遷</button><button data-p="st">👩‍🏫 老師看這裡</button>
+  <button data-p="s0" class="on">🌍 地球</button><button data-p="s1">💧 水循環</button><button data-p="s2">🛰️ 雲圖與天氣圖</button><button data-p="sr">📡 真實天氣</button><button data-p="s3">🌬️ 氣團與鋒面</button><button data-p="s4">🌀 颱風</button><button data-p="sw">🏔️ 臺灣的風</button><button data-p="s5">🔥 氣候變遷</button><button data-p="sg">🗺️ 全球氣候事件</button><button data-p="st">👩‍🏫 老師看這裡</button>
  </nav>
 </header>
 <button id="menuBtn">☰ 選單元</button>
@@ -443,6 +465,67 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
 </section>
 
 <!-- ===== 老師 ===== -->
+<!-- ===== 全球氣候事件 ===== -->
+<section class="page" id="sg">
+ <div class="goal"><span><b>延伸</b> 世界各地近三年有名的氣候事件</span><span><b>延伸</b> 找原因：全球暖化與聖嬰現象</span><span><b>延伸</b> 和臺灣比一比</span></div>
+ <div class="card" style="margin-bottom:12px"><h3>🌡️ 地球的「暖化條紋」：一條代表一年</h3><canvas id="gsCv"></canvas>
+  <p id="gsRead"></p>
+  <p>藍色是比較涼的年，紅色是比較熱的年。越右邊越紅：<b>2024 年</b>是有紀錄以來全球最熱的一年，也是第一次整年比工業革命前高出超過 <b>1.5℃</b>；2023、2025 年也都是前三熱。<span class="m-only">把滑鼠移到條紋上</span><span class="t-only">用手指點條紋</span>看看每一年。</p>
+  <p class="src">資料：美國航太總署（全球年平均氣溫）；2024 年 1.55℃ 為世界氣象組織公布值。</p></div>
+ <div class="grid">
+  <div class="stage"><div class="globe-host" id="wgHost"><div class="wpins"></div><div class="hint"><span class="m-only">🖱️ 拖曳旋轉｜滾輪縮放｜點圖示看事件</span><span class="t-only">👆 拖曳旋轉｜兩指縮放｜點圖示看事件</span></div></div></div>
+  <div class="panel">
+   <div class="card"><h3>🗺️ 世界氣候地圖（2023～2026）</h3>
+    <div class="chips" id="wgYears"><button class="chip on" data-y="all">全部</button><button class="chip" data-y="2023">2023</button><button class="chip" data-y="2024">2024</button><button class="chip" data-y="2025">2025</button><button class="chip" data-y="2026">2026</button></div>
+    <div class="chips" id="wgTypes" style="margin-top:6px"></div>
+    <div class="chips" style="margin-top:8px"><button class="btn" id="wgTour">▶ 依時間順序看一遍</button><button class="btn ghost" id="wgReset">看整個地球</button></div>
+    <p class="src" id="wgCount" style="margin-top:4px"></p></div>
+   <div class="card" id="wgCard" data-nolean="1"></div>
+   <div id="wgChain"></div>
+  </div>
+ </div>
+
+ <h3 style="margin-top:18px">📸 前後對比：拖動中間的線，看看發生了什麼改變</h3>
+ <div class="bagrid">
+  <div class="card"><h4>🔥 2023 加拿大野火：紐約的天空變橘色</h4><canvas class="bacv" data-k="smoke"></canvas><input type="range" min="2" max="98" value="50" aria-label="前後對比">
+   <p class="impt">野火的煙飄了上千公里，遮住陽光，連太陽都變成暗紅色。</p></div>
+  <div class="card"><h4>🏞️ 2023 亞馬遜河：船擱淺在河床上</h4><canvas class="bacv" data-k="amazon"></canvas><input type="range" min="2" max="98" value="50" aria-label="前後對比">
+   <p class="impt">河水退了十幾公尺，高腳屋的柱子整根露出來，船只能停在泥地上。</p></div>
+  <div class="card"><h4>🏜️ 2024 撒哈拉沙漠：沙丘之間出現湖</h4><canvas class="bacv" data-k="sahara"></canvas><input type="range" min="2" max="98" value="50" aria-label="前後對比">
+   <p class="impt">兩天的大雨比平常一整年還多，乾了約 50 年的伊里基湖重新裝滿水。</p></div>
+  <div class="card"><h4>🏔️ 2025 瑞士冰河崩塌：村莊被埋</h4><canvas class="bacv" data-k="glacier"></canvas><input type="range" min="2" max="98" value="50" aria-label="前後對比">
+   <p class="impt">冰河和岩石衝進山谷，把村莊和河流埋住，河水被堵成一座湖。村民事先撤離了。</p></div>
+  <div class="card"><h4>🪸 2023～2025 全球珊瑚白化</h4><canvas class="bacv" data-k="coral"></canvas><input type="range" min="2" max="98" value="50" aria-label="前後對比">
+   <p class="impt">海水太熱，住在珊瑚裡的藻類離開，珊瑚就失去顏色；魚也跟著變少。</p></div>
+ </div>
+ <p class="src">前後對比圖是依新聞照片和衛星影像重新繪製的示意圖，不是真實照片。</p>
+
+ <h3 style="margin-top:18px" id="enCard">🌊 聖嬰實驗室：太平洋的海水一搬家，全世界的天氣都跟著變</h3>
+ <div class="grid">
+  <div class="stage"><canvas id="enCv"></canvas></div>
+  <div class="panel">
+   <div class="card"><h3>🎛️ 改變信風的強弱</h3>
+    <div class="ctl"><label>信風</label><input type="range" id="enWind" min="-20" max="180" step="5" value="100"><output id="enWindv"></output></div>
+    <div class="chips" id="enPre"><button class="chip" data-v="1">😊 正常年</button><button class="chip" data-v="0.45">🔥 聖嬰</button><button class="chip" data-v="-0.2">🚨 2026 超強聖嬰</button><button class="chip" data-v="1.6">🧊 反聖嬰</button></div>
+    <div class="data" style="margin-top:8px"><div><span>現在的狀態</span><b id="enState"></b></div><div><span>赤道東太平洋海水（和平常比）</span><b id="enSST"></b></div></div>
+    <p id="enWho" style="margin-top:6px"></p></div>
+   <div id="enChain"></div>
+   <div class="card"><h3>🤔 聖嬰是什麼？</h3><p>赤道附近一直吹著從東往西的<b>信風</b>，把太陽曬暖的海水推到西邊的印尼附近，那裡的海水最熱、雲最多、雨也最多；東邊的秘魯外海則有冰冷的深層海水湧上來，帶來很多魚。</p>
+    <p>當信風<b>變弱</b>，溫暖的海水就往東流回來，下雨的地方也跟著往東搬家，這就是<b>聖嬰現象</b>。信風<b>特別強</b>的時候則相反，叫做<b>反聖嬰</b>（拉尼娜）。</p></div>
+  </div>
+ </div>
+ <div class="two" style="margin-top:12px">
+  <div class="card"><h3>🌍 聖嬰、反聖嬰時，世界哪裡變乾、哪裡變溼？</h3><div class="mapscroll"><canvas id="enMap"></canvas></div><p class="src"><span class="t-only">👉 地圖可以左右滑動。</span>依美國海洋暨大氣總署整理的「聖嬰年常見影響」簡化，實際每一次都不太一樣。地圖會跟著上面的信風滑桿改變。</p></div>
+  <div class="card"><h3>🇹🇼 聖嬰和臺灣</h3>
+   <table class="mini"><tr><th></th><th>聖嬰年常見</th><th>反聖嬰年常見</th></tr>
+    <tr><td><b>冬天</b></td><td>比較暖</td><td>比較冷</td></tr>
+    <tr><td><b>春天的雨</b></td><td>比較多</td><td>比較少</td></tr>
+    <tr><td><b>颱風</b></td><td>生成位置偏東南、比較容易變強</td><td>生成位置偏西北、離臺灣比較近</td></tr></table>
+   <p>2020～2021 年臺灣的百年大旱，當時太平洋正處在<b>反聖嬰</b>狀態，是秋冬少雨的原因之一。2026 年秋天正在發生<b>有紀錄以來最強的聖嬰</b>，科學家正密切注意今年冬天和明年春天臺灣的天氣。</p>
+   <p class="src">「常見」表示比較容易發生，不是每一次都一樣。資料：中央氣象署聖嬰與反聖嬰說明。</p></div>
+ </div>
+ <div id="qg"></div>
+</section>
 <section class="page teacher" id="st">
  <div class="card"><h3>👩‍🏫 教學對應表（康軒 115 學年度 六上 自然 第一單元「探索天氣的變化」）</h3>
  <table><tr><th>學習目標</th><th>對應頁面</th><th>建議操作</th></tr>
@@ -461,6 +544,7 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
  <tr><td>K 氣候變遷趨勢</td><td>🔥 氣候變遷</td><td>讀臺灣年均溫與全球氣溫圖。</td></tr>
  <tr><td>L 臺灣極端天氣</td><td>🔥 事件卡、雨量等級計</td><td>討論百年大旱、2025 豪雨。</td></tr>
  <tr><td>M 影響與危機</td><td>🔥 影響示意、地球頁</td><td>調高二氧化碳，看影響等級、冰河，回地球頁看北極海冰。</td></tr>
+ <tr><td>延伸：全球近年氣候事件</td><td>🗺️ 全球氣候事件</td><td>暖化條紋看 2023～2025 最熱的年；3D 地球上 15 個 2023～2026 年的事件，可依年份、類型篩選或「依時間順序看一遍」，每張卡片都有「和臺灣有什麼關係」；5 組前後對比圖（拖動中間的線）；聖嬰實驗室拖動信風滑桿，看暖水、雲雨移動與全球乾溼變化。</td></tr>
  <tr><td>N 二氧化碳與氣溫</td><td>🔥 雙軸圖、溫室效應動畫</td><td>滑鼠移到圖上（平板：點一下圖）比較兩條線；調整二氧化碳看溫度計。</td></tr></table></div>
  <div class="card" style="margin-top:12px"><h3>📱 平板／iPad 操作提示</h3><ul>
   <li>螢幕寬度小於 1100 像素（平板、iPad、手機）時，上方的單元列會收成右下角的 <b>☰ 選單元</b> 按鈕，點一下會跳出大圖示的單元選單。</li>
@@ -485,6 +569,7 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
   <li>中央氣象署：颱風資料庫、雨量分級定義、2024 年氣候新聞稿</li>
   <li>臺灣氣候變遷推估資訊與調適知識平台（TCCIP）</li>
   <li>美國航太總署戈達德太空研究所全球地表溫度資料（GISTEMP v4）；美國海洋暨大氣總署全球監測實驗室 夏威夷茂納羅亞觀測站二氧化碳年平均</li>
+  <li>全球氣候事件：世界氣象組織（WMO）全球氣候狀況報告；歐盟哥白尼氣候變遷服務（2026 年 8 月最熱月份、2026 西歐夏季）；美國海洋暨大氣總署（聖嬰監測、第 4 次全球珊瑚白化、聖嬰全球影響）；美國國家冰雪資料中心（2025 北極海冰最大面積）；Carbon Brief（2026 年 9 月尼諾 3.4 區 3.11℃ 紀錄）；英國氣象局（2026 年 5 月 35.1℃）；日本氣象廳（2025 年 41.8℃）；美國國家颶風中心（梅莉莎颶風）；巴西地質調查局（內格羅河水位）；美國航太總署地球觀測站（撒哈拉湖泊衛星影像）；西班牙氣象局（瓦倫西亞雨量）；加拿大林火中心；各國新聞報導。前後對比圖為重新繪製的示意圖。</li>
   <li>海岸線：自然地球（Natural Earth）公開地圖資料；3D 繪圖：three.js（MIT 授權）</li></ul></div>
 </section>
 <div class="foot">本網頁為教學用互動模擬，簡化模型僅供理解概念。</div>

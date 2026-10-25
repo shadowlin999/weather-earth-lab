@@ -33,9 +33,9 @@ const Globe=(()=>{
     c.drawImage(l,0,0);
     baseCv._mask=m;
   }
-  function paintEarth(){ // 依二氧化碳濃度畫海冰
-    const W=2048,H=1024,c=texCtx;c.drawImage(baseCv,0,0);
-    const dT=G.dT; // 相對今日
+  function paintEarth(){paintInto(texCtx,G.dT);if(earthTex)earthTex.needsUpdate=true;}
+  function paintInto(c,dT){ // 依暖化幅度畫海冰（dT：相對今日）
+    const W=2048,H=1024;c.drawImage(baseCv,0,0);
     const iceLat=clamp(72+dT*2.5,68,88); // 北極海冰邊界（示意）
     const Y=lat=>(90-lat)/180*H;
     const gi=c.createLinearGradient(0,0,0,Y(iceLat-3));gi.addColorStop(0,'rgba(240,248,255,.97)');gi.addColorStop(.85,'rgba(230,242,250,.9)');gi.addColorStop(1,'rgba(230,242,250,0)');
@@ -49,7 +49,6 @@ const Globe=(()=>{
     const sLat=clamp(-62-dT*1.5,-70,-58);const gs=c.createLinearGradient(0,Y(sLat+2),0,H);gs.addColorStop(0,'rgba(235,245,252,0)');gs.addColorStop(.25,'rgba(235,245,252,.85)');gs.addColorStop(1,'rgba(240,248,255,1)');c.fillStyle=gs;c.fillRect(0,Y(sLat+2),W,H);
     // 格陵蘭冰層隨暖化縮小（示意）
     c.restore();
-    if(earthTex)earthTex.needsUpdate=true;
   }
   function buildClouds(){const W=1024,H=512;const cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');const id=c.createImageData(W,H),D=id.data;
     for(let y=0;y<H;y++){const lat=90-y/H*180;const band=0.25+0.55*Math.exp(-(((lat-6)/8)**2))+0.45*Math.exp(-(((Math.abs(lat)-52)/12)**2))-0.25*Math.exp(-(((Math.abs(lat)-25)/7)**2));
@@ -106,5 +105,6 @@ const Globe=(()=>{
     const wp=marker.getWorldPosition(new THREE.Vector3());const facing=wp.clone().normalize().dot(camera.position.clone().sub(wp).normalize())>0.1;
     const sp=wp.project(camera);const hEl=renderer.domElement;labelEl.style.left=((sp.x+1)/2*hEl.clientWidth)+'px';labelEl.style.top=((1-sp.y)/2*hEl.clientHeight)+'px';labelEl.style.display=facing?'block':'none';
   }
-  return {init,frame,resize,flyTo,set spin(v){spin=v},set clouds(v){showClouds=v},set season(v){season=v},reset(){tRotY=0;tRotX=0.35;tDist=3.2;}};
+  return {init,frame,resize,flyTo,set spin(v){spin=v},set clouds(v){showClouds=v},set season(v){season=v},reset(){tRotY=0;tRotX=0.35;tDist=3.2;},
+    paintTexture(c){if(!baseCv)buildBase();paintInto(c,0);}}; // 給「全球氣候事件」頁的地球共用貼圖
 })();
