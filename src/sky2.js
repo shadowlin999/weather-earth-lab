@@ -140,26 +140,34 @@ const CLIM_CITY={ // 月均溫(℃)、月雨量(毫米)，各國氣象機構 30 
  烏特恰維克:{z:'E',lon:-156.8,lat:71.3,t:[-25,-26,-25,-17,-6,2,5,4,-1,-9,-18,-23],r:[4,4,3,4,4,8,25,26,17,11,6,4],d:'寒帶（苔原）氣候：在美國阿拉斯加北極圈內，只有夏天兩三個月高於 0℃，地底下是永凍土，冬天有一段時間太陽不會升起。'}};
 const ClimZones=(()=>{
   const Z={A:['熱帶','#2e9b55'],B:['乾燥帶','#e0a33a'],C:['溫帶','#7cc36b'],D:['冷帶','#5b8fd6'],E:['寒帶','#a58fcf']};
-  let map,mctx,gcv,gctx,city='臺北';const RINGS=decodeRings(GEO_WORLD,10);const L0=-25;
+  let map,mctx,gcv,gctx,zimg,base,seen=false,city='臺北';const RINGS=unwrapRings(decodeRings(GEO_WORLD,10));const L0=-25;
   const DES=[[10,24,30,9],[47,22,13,7],[70,28,8,6],[85,42,25,6],[105,42,10,5],[128,-25,14,7],[-111,31,8,7],[-70,-22,3,9],[19,-23,7,5]]; // 沙漠區：[中心經度, 中心緯度, 經度半徑, 緯度半徑]
   function zone(lon,lat){const a=Math.abs(lat);if(lat<-60||(lon>-60&&lon<-20&&lat>60)||a>67)return 'E';
     for(const [x0,y0,rx,ry] of DES)if(((lon-x0)/rx)**2+((lat-y0)/ry)**2<=1)return 'B';
     if(a<20)return 'A';if(a<23.5)return lat>0&&lon>-20&&lon<60?'B':'A';
     if(lat>0){const w=Math.sin(lon*0.15)*2;if(lat>50+w&&!(lon>-12&&lon<25&&lat<62))return 'D';if(lat>45+w&&(lon>40&&lon<140||lon<-60&&lon>-130))return 'D';}
     return 'C';}
+  // 氣候帶底圖：每 1° 一格，第一次畫時算一次存成小圖，之後直接貼上
+  function zoneImage(){if(zimg)return zimg;const st=1,ZW=360/st,ZH=140/st;zimg=document.createElement('canvas');zimg.width=ZW;zimg.height=ZH;const zc=zimg.getContext('2d'),id=zc.createImageData(ZW,ZH),D=id.data;
+    const rgb={};for(const k in Z){const h=Z[k][1];rgb[k]=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));}
+    for(let j=0;j<ZH;j++)for(let i=0;i<ZW;i++){let lon=L0+(i+0.5)*st;if(lon>180)lon-=360;const c=rgb[zone(lon,80-(j+0.5)*st)],k=(j*ZW+i)*4;D[k]=c[0];D[k+1]=c[1];D[k+2]=c[2];D[k+3]=255;}
+    zc.putImageData(id,0,0);return zimg;}
   function init(m,g){map=m;mctx=m.getContext('2d');gcv=g;gctx=g.getContext('2d');
     const box=$('#czCities');Object.keys(CLIM_CITY).forEach(k=>{const b=el('button',{class:'chip','data-c':k},`${k}`);b.onclick=()=>pick(k);box.appendChild(b);});
     $('#czLegend').innerHTML=Object.values(Z).map(([n,col])=>`<span class="lg"><i style="background:${col};width:18px;height:18px;border-radius:4px"></i>${n}</span>`).join('');
     map.addEventListener('click',e=>{const r=map.getBoundingClientRect(),lon=(e.clientX-r.left)/r.width*360+L0,lat=80-(e.clientY-r.top)/r.height*140;let best=null,bd=1e9;
       for(const [k,v] of Object.entries(CLIM_CITY)){let dx=Math.abs(((v.lon-lon)+540)%360-180),dy=v.lat-lat,dd=dx*dx+dy*dy;if(dd<bd){bd=dd;best=k;}}if(bd<200)pick(best);});
-    pick('新加坡');}
+    pick('新加坡');
+    // 這張卡片在頁面最下面：捲到附近才第一次畫，點分頁時才不會卡住
+    if(typeof IntersectionObserver==='undefined'){seen=true;draw();}else new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){o.disconnect();seen=true;draw();}},{rootMargin:'400px'}).observe(map);}
   function pick(k){city=k;$$('#czCities .chip').forEach(b=>b.classList.toggle('on',b.dataset.c===k));const C=CLIM_CITY[k];
     const ty=C.t.reduce((a,b)=>a+b)/12,ry=C.r.reduce((a,b)=>a+b);$('#czSay').innerHTML=`<b style="color:${Z[C.z][1]}">${Z[C.z][0]}</b>｜年均溫約 <b>${ty.toFixed(1)}℃</b>，一年雨量約 <b>${ry.toLocaleString()} 毫米</b>（臺北約 2,440 毫米）。<br>${C.d}`;draw();}
-  function draw(){if(!map)return;fitCanvas(map);const c=mctx,MW=map.width,MH=map.height,d=Math.min(window.devicePixelRatio||1,2);
-    const X=lon=>((lon-L0+720)%360)/360*MW,Y=lat=>(80-lat)/140*MH;c.fillStyle='#bcd9ef';c.fillRect(0,0,MW,MH);
-    c.save();c.beginPath();for(const off of [0,360])for(const r of RINGS){r.forEach(([x,y],i)=>{const px=(x+off-L0)/360*MW,py=Y(y);i?c.lineTo(px,py):c.moveTo(px,py);});c.closePath();}c.clip('evenodd');
-    const st=2;for(let lon=-180;lon<180;lon+=st)for(let lat=-60;lat<84;lat+=st){c.fillStyle=Z[zone(lon+st/2,lat+st/2)][1];const x=X(lon),w=MW*st/360+1;c.fillRect(x,Y(lat+st),w,MH*st/140+1);if(x+w>MW)c.fillRect(x-MW,Y(lat+st),w,MH*st/140+1);}
-    c.restore();c.strokeStyle='rgba(255,255,255,.7)';c.setLineDash([4*d,4*d]);c.lineWidth=d;c.font=`${11*d}px sans-serif`;c.fillStyle='#24476b';c.textAlign='left';
+  function draw(){if(!map||!seen)return;fitCanvas(map);const c=mctx,MW=map.width,MH=map.height,d=Math.min(window.devicePixelRatio||1,2);
+    const X=lon=>((lon-L0+720)%360)/360*MW,Y=lat=>(80-lat)/140*MH;
+    if(!base||base.width!==MW||base.height!==MH){base=document.createElement('canvas');base.width=MW;base.height=MH;const b=base.getContext('2d'); // 海＋陸地上色只在大小改變時畫一次
+      b.fillStyle='#bcd9ef';b.fillRect(0,0,MW,MH);b.beginPath();for(const off of [-360,0,360])for(const r of RINGS){r.forEach(([x,y],i)=>{const px=(x+off-L0)/360*MW,py=Y(y);i?b.lineTo(px,py):b.moveTo(px,py);});b.closePath();}b.clip('evenodd');
+      b.imageSmoothingEnabled=false;b.drawImage(zoneImage(),0,0,MW,MH);}
+    c.drawImage(base,0,0);c.strokeStyle='rgba(255,255,255,.7)';c.setLineDash([4*d,4*d]);c.lineWidth=d;c.font=`${11*d}px sans-serif`;c.fillStyle='#24476b';c.textAlign='left';
     for(const [la,n] of [[23.5,'北迴歸線'],[0,'赤道'],[-23.5,'南迴歸線'],[66.5,'北極圈']]){c.beginPath();c.moveTo(0,Y(la));c.lineTo(MW,Y(la));c.stroke();c.fillText(n,4*d,Y(la)-3*d);}c.setLineDash([]);
     for(const [k,v] of Object.entries(CLIM_CITY)){const on=k===city;c.fillStyle=on?'#d32f2f':'#fff';c.strokeStyle='#222';c.lineWidth=d;c.beginPath();c.arc(X(v.lon),Y(v.lat),(on?6:4)*d,0,7);c.fill();c.stroke();
       c.font=`bold ${(on?13:11)*d}px sans-serif`;c.fillStyle='#111';c.textAlign=v.lon>150?'right':'left';c.fillText(k,X(v.lon)+(v.lon>150?-8:8)*d,Y(v.lat)+4*d);}

@@ -119,7 +119,7 @@ const WorldGlobe=(()=>{
   function mark(id){pins.forEach(p=>p.b.classList.toggle('pick',p.e.id===id));}
   function place(o,wp,cam){const n=wp.clone().normalize();const face=n.dot(cam.clone().sub(wp).normalize());const s=wp.clone().project(camera);
     o.style.left=((s.x+1)/2*host.clientWidth)+'px';o.style.top=((1-s.y)/2*host.clientHeight)+'px';return face;}
-  function frame(){if(!ok)return;const now=performance.now();const dt=Math.min(0.05,(now-last)/1000||0);last=now;
+  function frame(){if(!ok||!OnScreen(host))return;const now=performance.now();const dt=Math.min(0.05,(now-last)/1000||0);last=now;
     const kk=1-Math.exp(-dt*3.5);if(tRotY!=null){rotY+=(tRotY-rotY)*kk;rotX+=(tRotX-rotX)*kk;if(Math.abs(tRotY-rotY)<1e-3&&Math.abs(tRotX-rotX)<1e-3)tRotY=tRotX=null;}
     else if(spin)rotY+=dt*0.1;
     dist+=(tDist-dist)*kk;camera.position.z=dist;group.rotation.set(rotX,rotY,0,'XYZ');
@@ -235,8 +235,16 @@ const Enso=(()=>{
   const ys=(u,v)=>172-7*v*(1-2*u);                 // 海面高度：信風強時西邊海面堆高
   const yt=(u,v)=>clamp(270+v*72*(1-2*u),ys(u,v)+3,432); // 溫暖海水層的底
   const sst=(u,v)=>29.5-4.6*u*u+anom(v)*Math.exp(-(((u-0.62)/0.3)**2));
-  const tcol=t=>{const k=clamp((t-22)/9,0,1);const st=[[30,80,170],[60,150,210],[120,200,200],[250,220,120],[245,140,60],[215,40,40]];const f=k*(st.length-1),i=Math.min(st.length-2,Math.floor(f)),r=f-i;
-    return `rgb(${st[i].map((a,j)=>Math.round(lerp(a,st[i+1][j],r))).join(',')})`;};
+  const TST=[[30,80,170],[60,150,210],[120,200,200],[250,220,120],[245,140,60],[215,40,40]];
+  const tcolA=t=>{const k=clamp((t-22)/9,0,1);const f=k*(TST.length-1),i=Math.min(TST.length-2,Math.floor(f)),r=f-i;return TST[i].map((a,j)=>lerp(a,TST[i+1][j],r));};
+  // 溫暖海水層：先在小圖上逐點上色，信風改變時才重算，再整張貼上（不再一條一條畫，比較快也不會有直條紋）
+  const WX=200,WY=145,WY0=150;let wcv,wctx,wimg,wv=null;
+  function warm(v){if(!wcv){wcv=document.createElement('canvas');wcv.width=WX;wcv.height=WY;wctx=wcv.getContext('2d');wimg=wctx.createImageData(WX,WY);}
+    if(wv!==null&&Math.abs(wv-v)<0.002)return wcv;wv=v;const D=wimg.data;
+    for(let i=0;i<WX;i++){const u=(i+0.5)/WX,a=ys(u,v),b=yt(u,v),s0=sst(u,v),c0=tcolA(s0),c1=tcolA(s0-3.5);
+      for(let j=0;j<WY;j++){const y=WY0+(j+0.5)*2,f=clamp((y-a)/(b-a),0,1),k=(j*WX+i)*4;
+        D[k]=lerp(c0[0],c1[0],f);D[k+1]=lerp(c0[1],c1[1],f);D[k+2]=lerp(c0[2],c1[2],f);D[k+3]=255*clamp(Math.min(y-a,b-y)/2+0.5,0,1);}}
+    wctx.putImageData(wimg,0,0);return wcv;}
   function state(v){const a=anom(v);return a>=2.3?['超強聖嬰','#b71c1c']:a>=0.5?['聖嬰現象','#e65100']:a<=-0.5?['反聖嬰（拉尼娜）','#1565c0']:['正常年','#2e7d32'];}
   function init(c,ch,mapCv){cv=c;ctx=c.getContext('2d');chain=ch;map=mapCv;for(let i=0;i<70;i++)parts.push({u:Math.random(),d:Math.random()});set(1);}
   function set(v){s=v;const rg=$('#enWind');if(rg)rg.value=Math.round(v*100);
@@ -250,11 +258,11 @@ const Enso=(()=>{
     drawMap();}
   function cloud(x,y,r,a){ctx.fillStyle=`rgba(245,248,252,${a})`;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.arc(x-r*.9,y+r*.35,r*.7,0,7);ctx.arc(x+r*.9,y+r*.35,r*.75,0,7);ctx.arc(x,y-r*.6,r*.75,0,7);ctx.fill();}
   function arrow(x1,y1,x2,y2,col,w){const c=ctx;c.strokeStyle=c.fillStyle=col;c.lineWidth=w;c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();const a=Math.atan2(y2-y1,x2-x1);c.beginPath();c.moveTo(x2,y2);c.lineTo(x2-12*Math.cos(a-0.45),y2-12*Math.sin(a-0.45));c.lineTo(x2-12*Math.cos(a+0.45),y2-12*Math.sin(a+0.45));c.fill();}
-  function frame(t,dt){if(!cv)return;fitCanvas(cv);const nar=cv.clientWidth<560;shown+=(s-shown)*Math.min(1,dt*3);const v=shown,c=ctx;c.save();c.scale(cv.width/W,cv.height/H);
+  function frame(t,dt){if(!cv||!OnScreen(cv))return;fitCanvas(cv);const nar=cv.clientWidth<560;shown+=(s-shown)*Math.min(1,dt*3);const v=shown,c=ctx;c.save();c.scale(cv.width/W,cv.height/H);
     const sky=c.createLinearGradient(0,0,0,175);sky.addColorStop(0,'#5b9bd8');sky.addColorStop(1,'#cfe6fa');c.fillStyle=sky;c.fillRect(0,0,W,H);
     // 海洋：溫暖海水層（依海溫上色）＋冰冷深層
     const deep=c.createLinearGradient(0,200,0,H);deep.addColorStop(0,'#1f4f8a');deep.addColorStop(1,'#0b2340');c.fillStyle=deep;c.fillRect(0,150,W,H-150);
-    for(let x=0;x<W;x+=4){const u=x/W,a=ys(u,v),b=yt(u,v);const g=c.createLinearGradient(0,a,0,b);g.addColorStop(0,tcol(sst(u,v)));g.addColorStop(1,tcol(sst(u,v)-3.5));c.fillStyle=g;c.fillRect(x,a,4.6,b-a);}
+    c.imageSmoothingEnabled=true;c.drawImage(warm(v),0,WY0,W,WY*2);
     c.strokeStyle='rgba(255,255,255,.55)';c.setLineDash([6,5]);c.lineWidth=1.5;c.beginPath();for(let x=0;x<=W;x+=10){const y=yt(x/W,v);x?c.lineTo(x,y):c.moveTo(x,y);}c.stroke();c.setLineDash([]);
     c.strokeStyle='rgba(255,255,255,.9)';c.lineWidth=2;c.beginPath();for(let x=0;x<=W;x+=10){const y=ys(x/W,v)+Math.sin(x*0.08+t*2)*1.2;x?c.lineTo(x,y):c.moveTo(x,y);}c.stroke();
     // 表層海流的小粒子：信風推著往西走
@@ -281,24 +289,26 @@ const Enso=(()=>{
       if(!nar){c.font='bold 13px sans-serif';c.textAlign='center';c.fillStyle='#fff';c.fillText('空氣在高空往東回去',(xc+70+ux)/2,60);c.textAlign='right';c.fillText('空氣往下沉：',W*0.9-8,92);c.fillText('晴朗少雨',W*0.9-8,108);c.textAlign='left';c.fillText('⬆ 空氣上升：',xc+62,96);c.fillText('多雲多雨',xc+62,112);}}
     else{for(let i=0;i<3;i++){const x=W*0.2+i*90;arrow(x,150,x+40,150,'rgba(255,220,120,.95)',3);}}
     // 文字標籤
-    c.font='bold 15px sans-serif';c.textAlign='left';c.fillStyle='#173a5e';c.fillText('印尼・澳洲',6,112);c.textAlign='right';c.fillText('南美洲（秘魯）',W-4,52);
+    c.font='bold 15px sans-serif';c.textAlign='left';c.fillStyle='#173a5e';c.fillText('印尼・澳洲',6,112);c.textAlign='right';c.fillText('南美洲（秘魯）',W-4,34);
     c.textAlign='center';c.fillStyle='rgba(255,255,255,.95)';c.font='bold 14px sans-serif';c.fillText(wv>0.05?'⬅ 信風（從東往西吹）':'風反過來往東吹 ➡',W*0.5,140);
     c.fillText('溫暖的海水',W*0.3,Math.min(yt(0.3,v)-10,ys(0.3,v)+40));c.fillStyle='rgba(200,225,255,.85)';c.fillText('冰冷的深層海水',W*0.5,415);
-    if(!nar){c.fillStyle='rgba(255,255,255,.9)';c.font='13px sans-serif';c.fillText('赤道太平洋：從側面切開來看（示意）',W*0.5,20);}
+    if(!nar){c.font='13px sans-serif';const tw=c.measureText('赤道太平洋：從側面切開來看（示意）').width+16;c.fillStyle='rgba(20,55,95,.5)';roundRect(c,W*0.5-tw/2,6,tw,20,9);c.fill(); // 聖嬰時雲會飄到中間，墊底色字才看得清楚
+      c.fillStyle='rgba(255,255,255,.95)';c.fillText('赤道太平洋：從側面切開來看（示意）',W*0.5,20);}
     // 尼諾 3.4 區
     const xa=0.5*W,xb=0.74*W;c.strokeStyle='#ffd54f';c.lineWidth=2;c.setLineDash([4,4]);c.strokeRect(xa,ys(0.62,v)-4,xb-xa,30);c.setLineDash([]);c.fillStyle='#ffd54f';c.font='bold 13px sans-serif';c.fillText('科學家量海溫的地方',(xa+xb)/2,ys(0.62,v)+42);
     c.restore();}
   // 全球影響地圖（聖嬰年典型的影響，依 NOAA 整理簡化）
-  const RINGS=decodeRings(GEO_WORLD,10);const L0=-25;
+  const RINGS=unwrapRings(decodeRings(GEO_WORLD,10));const L0=-25;
   const IMP=[[120,-3,26,11,'dry','乾旱、野火'],[145,-27,12,9,'dry',''],[28,-18,12,9,'dry','乾旱'],[-60,-4,13,8,'dry','乾旱',8],[78,21,9,8,'dry','季風雨變少'],
     [-80,-4,6,7,'wet','豪雨',-15],[-105,32,17,6,'wet','冬天多雨'],[-56,-30,8,6,'wet','多雨'],[40,-1,7,8,'wet','多雨']];
   function drawMap(){if(!map)return;fitCanvas(map);const c=map.getContext('2d'),MW=map.width,MH=map.height,d=Math.min(window.devicePixelRatio||1,2);
     const X=lon=>((lon-L0+720)%360)/360*MW,Y=lat=>(80-lat)/140*MH;
     c.fillStyle='#bcd9ef';c.fillRect(0,0,MW,MH);
-    c.fillStyle='#e9e3d4';for(const off of [0,360]){c.beginPath();for(const r of RINGS){r.forEach(([x,y],i)=>{const px=(x+off-L0)/360*MW,py=Y(y);i?c.lineTo(px,py):c.moveTo(px,py);});c.closePath();}c.fill('evenodd');}
+    c.fillStyle='#e9e3d4';for(const off of [-360,0,360]){c.beginPath();for(const r of RINGS){r.forEach(([x,y],i)=>{const px=(x+off-L0)/360*MW,py=Y(y);i?c.lineTo(px,py):c.moveTo(px,py);});c.closePath();}c.fill('evenodd');}
     const a=anom(s),k=clamp(Math.abs(a)/2.4,0,1),nino=a>0;
     // 尼諾 3.4 區
     c.fillStyle=a>0.4?`rgba(220,40,40,${0.25+0.6*k})`:a<-0.4?`rgba(30,90,200,${0.25+0.6*k})`:'rgba(255,255,255,.4)';c.fillRect(X(-170),Y(5),X(-120)-X(-170),Y(-5)-Y(5));
+    c.font=`bold ${12*d}px sans-serif`;c.textAlign='center';c.fillStyle='#24476b';c.fillText('科學家量海溫的地方',X(-145),Y(-5)+16*d);
     c.font=`bold ${12*d}px sans-serif`;c.textAlign='center';
     if(Math.abs(a)>=0.5){for(const [lon,lat,rx,ry,t,lab,dx] of IMP){const dry=(t==='dry')===nino;c.fillStyle=dry?`rgba(230,110,0,${0.25+0.5*k})`:`rgba(30,110,220,${0.25+0.5*k})`;
         c.beginPath();c.ellipse(X(lon),Y(lat),rx/360*MW,ry/140*MH,0,0,7);c.fill();
@@ -328,7 +338,7 @@ const TradeWind=(()=>{
   function cloud(x,y,r){const c=ctx;c.fillStyle='rgba(255,255,255,.92)';c.beginPath();c.arc(x,y,r,0,7);c.arc(x-r*.9,y+r*.3,r*.7,0,7);c.arc(x+r*.9,y+r*.3,r*.7,0,7);c.fill();}
   function arrow(x1,y1,x2,y2,col,w,cx,cy){const c=ctx;c.strokeStyle=c.fillStyle=col;c.lineWidth=w;c.beginPath();c.moveTo(x1,y1);if(cx!=null)c.quadraticCurveTo(cx,cy,x2,y2);else c.lineTo(x2,y2);c.stroke();
     const a=cx!=null?Math.atan2(y2-cy,x2-cx):Math.atan2(y2-y1,x2-x1);c.beginPath();c.moveTo(x2,y2);c.lineTo(x2-16*Math.cos(a-0.45),y2-16*Math.sin(a-0.45));c.lineTo(x2-16*Math.cos(a+0.45),y2-16*Math.sin(a+0.45));c.fill();}
-  function frame(t,dt){if(!cv)return;fitCanvas(cv);const nar=cv.clientWidth<560;if(auto){tAcc+=dt;if(tAcc>7)set(stepN%3+1,true);}
+  function frame(t,dt){if(!cv||!OnScreen(cv))return;fitCanvas(cv);const nar=cv.clientWidth<560;if(auto){tAcc+=dt;if(tAcc>7)set(stepN%3+1,true);}
     const c=ctx;c.save();c.scale(cv.width/W,cv.height/H);
     const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#2d6fae');g.addColorStop(.5,'#3f8fd0');g.addColorStop(1,'#2d6fae');c.fillStyle=g;c.fillRect(0,0,W,H);
     const hot=c.createLinearGradient(0,Y(12),0,Y(-12));hot.addColorStop(0,'rgba(255,120,60,0)');hot.addColorStop(.5,'rgba(255,120,60,.45)');hot.addColorStop(1,'rgba(255,120,60,0)');c.fillStyle=hot;c.fillRect(0,Y(12),W,Y(-12)-Y(12));
