@@ -44,7 +44,7 @@ const Station=(()=>{
         $('#psSay').innerHTML=dry===wet?'兩支一樣：空氣已經裝滿水蒸氣（100%），水蒸發不了，常常是下雨或起霧的時候。':rh<50?'差很多：空氣很乾，溼紗布的水蒸發得很快。':'差一點點：空氣比較潮溼。';};$('#psD').oninput=$('#psW').oninput=u;u();}
       if(I.rain){const u=()=>{rainMM=+$('#smRain').value;$('#smRainv').textContent=rainMM+' 毫米';$('#smRainSay').innerHTML=`雨量筒的水深 ${rainMM} 毫米：<b>${rainLv(rainMM)}</b>。一個籃球場（約 420 平方公尺）會接到大約 <b>${(rainMM*420/1000).toFixed(0)} 公噸</b>的水。`;};$('#smRain').oninput=u;u();}
       if(I.dir)$$('#smDir .chip').forEach(b=>b.onclick=()=>Wx.set('dir',b.dataset.d));
-      if(I.cup)$('#smGoBf').onclick=()=>$('#bfCard').scrollIntoView({behavior:'smooth',block:'start'});
+      if(I.cup)$('#smGoBf').onclick=()=>Subs.reveal($('#bfCard'));
       $('#smAll').onclick=()=>{sel=null;info();};}
     $$('[data-in]',box).forEach(b=>b.onclick=()=>pick(b.dataset.in));}
   function therm(c,x,y,h,v,lab,wetBulb){c.fillStyle='#fff';roundRect(c,x-5,y,10,h,5);c.fill();c.beginPath();c.arc(x,y+h,8,0,7);c.fill();const lv=clamp(v/40,0,1)*(h-10);
