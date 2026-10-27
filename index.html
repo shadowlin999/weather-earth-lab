@@ -102,6 +102,10 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
 .subpager{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px;flex-wrap:wrap}
 .subpager .btn{max-width:100%}
 .subh{margin:0 0 10px;font-size:19px}
+.cupgrid{grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);align-items:start}@media (max-width:980px){.cupgrid{grid-template-columns:1fr}}
+.pintro{margin:0 0 10px;font-size:16px;color:var(--ink2)}
+.bridge{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:14px;padding:10px 14px;border-radius:14px;background:rgba(232,89,12,.08);border:1px dashed var(--accent2)}
+@media (max-width:600px){.bridge .btn{width:100%}}
 .sub>.quiz{margin-top:0}.sub>.quiz>.qtoggle{display:none}.sub>.quiz .qbody{display:block}
 @media (max-width:1100px){
  .subnav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;border:0;box-shadow:0 1px 4px rgba(0,0,0,.1);margin-bottom:8px}
@@ -227,14 +231,14 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
  <div class="hrow"><h1>🌏 探索天氣的變化 <small>互動地球實驗室｜六年級上學期 自然 第一單元</small></h1>
  <div class="gstat"><span id="gCo2" title="到氣候變遷頁調整">🏭 二氧化碳 420 ppm</span><span id="gTmp">🌡️ 全球平均 15.0℃</span><span id="scoreBadge"></span></div></div>
  <nav id="nav">
-  <button data-p="s0" class="on">🌍 地球</button><button data-p="s1">💧 水循環</button><button data-p="sc">☁️ 雲和雨</button><button data-p="s2">🛰️ 雲圖與天氣圖</button><button data-p="sr">📡 真實天氣</button><button data-p="sm">🌡️ 小小氣象站</button><button data-p="s3">🌬️ 氣團與鋒面</button><button data-p="s4">🌀 颱風</button><button data-p="sw">🏔️ 臺灣的風</button><button data-p="sd">⛑️ 預報與防災</button><button data-p="s5">🔥 氣候變遷</button><button data-p="sg">🗺️ 全球氣候事件</button><button data-p="st">👩‍🏫 老師看這裡</button>
+  <button data-p="s0" class="on">🌍 地球</button><button data-p="sm">🌡️ 小小氣象站</button><button data-p="s1">💧 水循環</button><button data-p="sc">☁️ 雲和雨</button><button data-p="s2">🛰️ 雲圖與天氣圖</button><button data-p="s3">🌬️ 氣團與鋒面</button><button data-p="s4">🌀 颱風</button><button data-p="sw">🏔️ 臺灣的風</button><button data-p="sr">📡 真實天氣</button><button data-p="sd">⛑️ 預報與防災</button><button data-p="s5">🔥 氣候變遷</button><button data-p="sg">🗺️ 全球氣候事件</button><button data-p="st">👩‍🏫 老師看這裡</button>
  </nav>
 </header>
 <button id="menuBtn">☰ 選單元</button>
 <div id="menuMask"><div id="menuCard"><h3>選擇單元</h3><div id="menuList"></div><button class="btn ghost" id="menuClose" style="width:100%">關閉</button></div></div>
 <main>
 <!-- ===== 0 地球 ===== -->
-<section class="page on" id="s0">
+<section class="page on" id="s0" data-intro="天氣發生在包住地球的大氣層裡。先轉轉地球，找到臺灣在哪裡。" data-bridge="下一頁：用氣象儀器量量看，今天的天氣是什麼樣子。">
  <div class="goal"><span>先認識舞台：<b>天氣發生在地球的大氣層裡</b>，而天氣變化的主角是 <b>水</b></span></div>
  <div class="grid">
   <div class="stage"><div class="globe-host" id="globeHost"><div class="hint"><span class="m-only">🖱️ 拖曳旋轉地球｜滾輪放大縮小</span><span class="t-only">👆 單指拖曳旋轉地球｜兩指開合放大縮小</span></div></div></div>
@@ -256,7 +260,7 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
 </section>
 
 <!-- ===== 1 水循環 ===== -->
-<section class="page" id="s1">
+<section class="page" id="s1" data-intro="水在海洋、天空、陸地之間不停旅行。看看水蒸氣怎麼變成雲、露和霜。" data-bridge="知道水蒸氣遇冷會凝結以後，下一頁看看雲是怎麼做出來的，又怎麼變成雨。">
  <div class="goal"><span>學習目標 <b>A</b>：了解水循環</span><span>雲、霧、露、霜、雨、雪、雹是怎麼形成的</span></div>
  <div class="sub" data-sub="💧 水的旅行"><div class="grid">
   <div><div class="stage"><canvas id="wCv"></canvas></div>
@@ -274,14 +278,6 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
    <div class="card"><h4>🌊 海洋是地球的冷暖氣機</h4><p>海洋面積很大，吸收了大部分的太陽熱能。海水溫度變化比陸地小，所以海洋能<b>調節氣溫</b>。</p></div>
   </div>
  </div></div><!--/sub-->
- <div class="sub" data-sub="🧪 鋼杯實驗"><div class="card"><h3>🧪 鋼杯實驗：露和霜</h3><p>三個鋼杯都裝常溫水。乙杯加冰塊，丙杯加冰塊和食鹽。杯子外面會出現什麼？</p><canvas id="cupCv" style="width:100%;max-width:900px;display:block;margin:0 auto;aspect-ratio:600/250"></canvas><button class="btn" id="cupGo">▶ 開始實驗</button></div></div><!--/sub-->
- <div class="sub" data-sub="✏️ 小測驗"><div id="q1"></div></div><!--/sub-->
-
-</section>
-
-<!-- ===== 雲和雨 ===== -->
-<section class="page" id="sc">
- <div class="goal"><span><b>延伸</b> 雲、霧、露是怎麼來的：空氣裝不下水蒸氣</span><span><b>延伸</b> 寶特瓶做雲</span><span><b>延伸</b> 臺灣的三種雨</span></div>
  <div class="sub" data-sub="🥛 空氣的水杯"><div class="grid">
   <div class="stage"><canvas id="cdCv"></canvas></div>
   <div class="panel">
@@ -293,10 +289,34 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
     <div class="chips" id="cdScen"><button class="chip" data-k="cup">🥤 冰飲料杯</button><button class="chip" data-k="dew">🌿 清晨的露水</button><button class="chip" data-k="fog">🌫️ 冬天清晨的霧</button><button class="chip" data-k="mirror">🪞 浴室鏡子起霧</button><button class="chip" data-k="mountain">⛰️ 空氣爬上山</button><button class="chip on" data-k="free">🧪 自由實驗</button></div>
     <div class="data" style="margin-top:8px"><div><span>這個溫度最多能裝</span><b id="cdCap"></b></div><div><span>相對溼度（裝了幾成滿）</span><b id="cdRH"></b></div><div><span>露點（冷到幾度會開始凝結）</span><b id="cdDP"></b></div><div><span>凝結成小水滴</span><b id="cdLiq"></b></div></div>
     <p id="cdSee" style="margin-top:8px"></p>
-    <p class="src">「公克」指每 1 立方公尺（大約一個大紙箱裝得下的 1000 公升）空氣裡的水蒸氣。</p></div>
+    <p class="src">小小氣象站的乾溼球溼度計量的，就是這個「裝了幾成滿」（相對溼度）。「公克」指每 1 立方公尺（大約一個大紙箱裝得下的 1000 公升）空氣裡的水蒸氣。</p></div>
   </div>
  </div>
  </div><!--/sub-->
+ <div class="sub" data-sub="🧪 鋼杯實驗"><div class="two cupgrid">
+  <div class="card"><h3>🧪 鋼杯實驗：露和霜</h3><p>三個鋼杯都裝常溫水（約 25℃）。乙杯加冰塊，丙杯加冰塊和食鹽。杯子外面會出現什麼？</p>
+   <canvas id="cupCv" style="width:100%;display:block;aspect-ratio:600/260"></canvas>
+   <p class="src">綠色虛線＝露點（杯壁冷到這裡以下，開始出現水珠）；藍色虛線＝0℃（再冷就結成霜）。</p></div>
+  <div class="panel">
+   <div class="card" data-nolean="1"><h3>① 先猜猜看</h3><div id="cupPred">
+    <div class="ctl" data-c="0" style="grid-template-columns:5.5em 1fr"><label>甲 常溫水</label><span class="chips"><button class="chip" data-v="none">沒變化</button><button class="chip" data-v="dew">小水珠</button><button class="chip" data-v="frost">白色的霜</button></span></div>
+    <div class="ctl" data-c="1" style="grid-template-columns:5.5em 1fr"><label>乙 加冰塊</label><span class="chips"><button class="chip" data-v="none">沒變化</button><button class="chip" data-v="dew">小水珠</button><button class="chip" data-v="frost">白色的霜</button></span></div>
+    <div class="ctl" data-c="2" style="grid-template-columns:5.5em 1fr"><label>丙 冰＋鹽</label><span class="chips"><button class="chip" data-v="none">沒變化</button><button class="chip" data-v="dew">小水珠</button><button class="chip" data-v="frost">白色的霜</button></span></div></div></div>
+   <div class="card" data-nolean="1"><h3>② 選今天的天氣，開始實驗</h3><div class="chips" id="cupHum"><button class="chip" data-h="dry">🏜️ 乾燥</button><button class="chip on" data-h="mid">⛅ 普通</button><button class="chip" data-h="wet">💦 潮溼</button></div>
+    <p id="cupDp" style="margin-top:6px"></p><button class="btn" id="cupGo">▶ 開始實驗</button><div id="cupRes" style="margin-top:6px"></div></div>
+   <div class="card"><h4>🧂 為什麼加鹽會更冷？</h4><p>冰融化時會從旁邊<b>吸走熱</b>。加了鹽，冰在 0℃ 以下也會一直融化、一直吸熱，所以杯子可以冷到<b>零下好幾度</b>。杯壁低於 0℃，空氣裡的水蒸氣就直接在杯外結成白白的<b>霜</b>。</p>
+    <p>🌿 生活中：晴朗夜晚草葉變冷，早上有<b>露</b>；寒流來時高山上的草葉低於 0℃，就結<b>霜</b>。</p>
+    <button class="btn small ghost" data-subgo="prev">◀ 回去看「空氣的水杯」</button></div>
+  </div>
+ </div></div><!--/sub-->
+ <div class="sub" data-sub="✏️ 小測驗"><div id="q1"></div></div><!--/sub-->
+
+</section>
+
+<!-- ===== 雲和雨 ===== -->
+<section class="page" id="sc" data-intro="空氣被抬上去、變冷，水蒸氣就凝結成雲。做一朵雲，認識各種雲和三種雨。" data-bridge="最後學到的 H 和 L，就是下一頁天氣圖上最重要的符號。">
+ <div class="goal"><span><b>延伸</b> 雲、霧、露是怎麼來的：空氣裝不下水蒸氣</span><span><b>延伸</b> 寶特瓶做雲</span><span><b>延伸</b> 臺灣的三種雨</span></div>
+ 
  <div class="sub" data-sub="🧴 寶特瓶做雲"><div class="card"><h3>🧴 寶特瓶做雲：把空氣壓緊再放開</h3>
   <div class="two"><canvas id="btCv"></canvas>
    <div><div class="chips"><button class="btn" id="btPump">🖐️ 打氣</button><button class="btn alt" id="btOpen">🔓 打開瓶蓋</button><button class="chip on" id="btSmoke">🌫️ 加一點線香的煙</button><button class="btn small ghost" id="btReset">↺ 重來</button></div>
@@ -304,23 +324,7 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
     <p class="src">真的做做看：寶特瓶裡倒一點點水搖一搖，請老師點線香讓一點煙進去，鎖上「汽水打氣蓋」打氣 20～30 下，再一口氣打開瓶蓋。韓國小學五年級的課本也有這個實驗。</p></div></div></div>
 
  </div><!--/sub-->
- <div class="sub" data-sub="🌧️ 三種雨"><h3 class="subh">🌧️ 臺灣的三種雨：都是「空氣被抬上去 → 變冷 → 凝結成雲」</h3>
- <div class="grid">
-  <div class="stage"><canvas id="rnCv"></canvas></div>
-  <div class="panel">
-   <div class="card"><h3>☁️ 誰把空氣抬上去？</h3><div class="chips" id="rnModes"><button class="chip" data-m="conv">☀️ 對流雨</button><button class="chip" data-m="oro">⛰️ 地形雨</button><button class="chip" data-m="front">🌬️ 鋒面雨</button></div></div>
-   <div id="rnChain"></div>
-   <div class="card" id="rnInfo" data-nolean="1"></div>
-  </div>
- </div>
- <div class="card" style="margin-top:12px" data-nolean="1"><h3>📋 三種雨比一比</h3><div class="dyscroll"><table class="mini" style="min-width:520px">
-  <tr><th></th><th>☀️ 對流雨</th><th>⛰️ 地形雨</th><th>🌬️ 鋒面雨</th></tr>
-  <tr><td><b>誰把空氣抬上去</b></td><td>太陽曬熱地面，熱空氣上升</td><td>風被山擋住，沿著山坡往上爬</td><td>冷空氣鑽到暖空氣下面</td></tr>
-  <tr><td><b>臺灣常見</b></td><td>夏天午後雷陣雨</td><td>冬天東北季風時的北部、東北部</td><td>5、6 月梅雨；冷鋒通過</td></tr>
-  <tr><td><b>雨的樣子</b></td><td>又急又大、常打雷，時間短、範圍小</td><td>迎風面下得久，背風面晴朗</td><td>範圍大，可能連續好幾天</td></tr></table></div>
-  <p class="src">英國的國中地理課也用這三種方式介紹降雨；颱風的雨則是很強的低氣壓把空氣一直往上抬，再加上地形雨。</p></div>
-
- </div><!--/sub-->
+ 
  <div class="sub" data-sub="☁️ 看雲猜天氣"><h3 class="subh">☁️ 看雲猜天氣：雲的「高度大樓」</h3>
  <div class="grid">
   <div class="stage"><canvas id="caCv"></canvas></div>
@@ -334,16 +338,45 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
  </div>
 
  </div><!--/sub-->
- <div class="sub" data-sub="⬇️⬆️ 高低氣壓"><h3 class="subh">⬇️ 高氣壓晴、⬆️ 低氣壓雨</h3>
+<div class="sub" data-sub="🌧️ 三種雨"><h3 class="subh">🌧️ 臺灣的三種雨：都是「空氣被抬上去 → 變冷 → 凝結成雲」</h3>
+ <div class="grid">
+  <div class="stage"><canvas id="rnCv"></canvas></div>
+  <div class="panel">
+   <div class="card"><h3>☁️ 誰把空氣抬上去？</h3><div class="chips" id="rnModes"><button class="chip" data-m="conv">☀️ 對流雨</button><button class="chip" data-m="oro">⛰️ 地形雨</button><button class="chip" data-m="front">🌬️ 鋒面雨</button></div></div>
+   <div id="rnChain"></div>
+   <div class="card" id="rnInfo" data-nolean="1"></div>
+  </div>
+ </div>
+ <div class="card" style="margin-top:12px" data-nolean="1"><h3>📋 三種雨比一比</h3><div class="dyscroll"><table class="mini" style="min-width:520px">
+  <tr><th></th><th>☀️ 對流雨</th><th>⛰️ 地形雨</th><th>🌬️ 鋒面雨</th></tr>
+  <tr><td><b>誰把空氣抬上去</b></td><td>太陽曬熱地面，熱空氣上升</td><td>風被山擋住，沿著山坡往上爬</td><td>冷空氣鑽到暖空氣下面</td></tr>
+  <tr><td><b>臺灣常見</b></td><td>夏天午後雷陣雨</td><td>冬天東北季風時的北部、東北部</td><td>5、6 月梅雨；冷鋒通過</td></tr>
+  <tr><td><b>雨的樣子</b></td><td>又急又大、常打雷，時間短、範圍小</td><td>迎風面下得久，背風面晴朗</td><td>範圍大，可能連續好幾天</td></tr></table></div>
+  <p class="src">鋒面雨的「鋒面」，之後在「🌬️ 氣團與鋒面」頁會仔細學。英國的國中地理課也用這三種方式介紹降雨；颱風的雨則是很強的低氣壓把空氣一直往上抬，再加上地形雨。</p></div>
+
+ </div><!--/sub-->
+ <div class="sub" data-sub="⬇️⬆️ 高低氣壓"><div class="card" style="margin-bottom:12px" data-nolean="1"><h3>🤔 先搞懂：氣壓是什麼？</h3>
+  <div class="two"><svg viewBox="0 0 400 200" role="img" aria-label="海邊頭上的空氣比山頂多，所以氣壓比較高" style="width:100%;max-width:440px;display:block;margin:0 auto">
+   <rect x="0" y="0" width="400" height="200" rx="10" fill="#dff0fb"/>
+   <g fill="#7fb7e6" opacity=".55"><rect x="50" y="30" width="70" height="142"/><rect x="270" y="30" width="70" height="62"/></g>
+   <path d="M180 172 L305 92 L340 120 L400 172 Z" fill="#8d9b5e"/><rect x="0" y="172" width="400" height="28" fill="#2f6fa8"/>
+   <circle cx="85" cy="166" r="6" fill="#d84315"/><circle cx="305" cy="86" r="6" fill="#d84315"/>
+   <text x="85" y="22" text-anchor="middle" font-size="13" fill="#10324f">頭上的空氣多</text><text x="305" y="22" text-anchor="middle" font-size="13" fill="#10324f">頭上的空氣少</text>
+   <text x="85" y="192" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">海邊 約 1013 百帕</text><text x="320" y="192" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">玉山頂 約 650 百帕</text></svg>
+   <div><p>空氣看不見，但它<b>有重量</b>。我們頭上有一大疊空氣一直壓下來，這個壓力就是<b>氣壓</b>，單位是<b>百帕</b>。</p>
+    <p>爬到高山上，頭上的空氣變少，氣壓就變低。</p>
+    <p>同樣在地面上，空氣<b>擠得比較多</b>的地方叫<b>高氣壓</b>（H），比較少的地方叫<b>低氣壓</b>（L）。空氣會從高氣壓往低氣壓跑，這就是<b>風</b>。</p>
+    <button class="btn small ghost" data-goto="sm:stCv">⏲️ 回小小氣象站看氣壓計</button></div></div></div>
+ <h3 class="subh">⬇️ 高氣壓晴、⬆️ 低氣壓雨</h3>
  <div class="grid">
   <div class="stage"><canvas id="hlCv"></canvas></div>
   <div class="panel">
    <div class="card"><div class="chips" id="hlView"><button class="chip on" data-v="side">從旁邊看</button><button class="chip" data-v="top">從上面看</button></div></div>
    <div id="hlChain"></div>
    <div class="card" data-nolean="1"><p>天氣圖上的 <b style="color:#1e5bd6">H</b> 和 <b style="color:#d32f2f">L</b> 為什麼一個晴、一個雨？</p>
-    <p><b>高氣壓</b>：空氣從高空<b>往下沉</b>，下沉時被壓縮、變暖，水蒸氣裝得下，雲就消失了，所以多半晴朗。</p>
+    <p><b>高氣壓</b>：空氣從高空<b>往下沉</b>，下沉時被壓縮、變暖（就像寶特瓶打氣時會變熱），水蒸氣裝得下，雲就消失了，所以多半晴朗。</p>
     <p><b>低氣壓</b>：四周的空氣往中間擠，只好<b>往上升</b>，升高變冷就凝結成雲、下雨。這也是「把空氣抬上去」的第四種方法；<b>颱風</b>就是非常強的低氣壓。</p>
-    <p class="src">從上面看（北半球）：高氣壓的風順時鐘往外吹，低氣壓的風逆時鐘往中心吹，和颱風頁學的「往右偏」是同一個原因。</p></div>
+    <p class="src">從上面看（北半球）：高氣壓的風順時鐘往外吹，低氣壓的風逆時鐘往中心吹，這是地球自轉造成的「往右偏」，之後在「🌀 颱風」頁會學到。</p></div>
   </div>
  </div>
  </div><!--/sub-->
@@ -352,7 +385,7 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
 </section>
 
 <!-- ===== 2 雲圖與天氣圖 ===== -->
-<section class="page" id="s2">
+<section class="page" id="s2" data-intro="從太空拍的衛星雲圖和氣象署畫的天氣圖，是預測天氣的兩大工具。" data-bridge="天氣圖上的冷鋒、暖鋒是怎麼來的？下一頁讓冷空氣和暖空氣比一比。">
  <div class="goal"><span><b>B</b> 衛星雲圖與地面天氣圖</span><span><b>C</b> 用雲層分布預測天氣</span><span><b>D</b> 用兩種圖認識鋒面</span><span><b>E</b> 天氣符號的意義</span></div>
  <div class="sub" data-sub="🛰️ 雲圖與天氣圖"><div class="grid">
   <div class="stage"><canvas id="cCv"></canvas></div>
@@ -376,7 +409,7 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
 </section>
 
 <!-- ===== 真實天氣 ===== -->
-<section class="page" id="sr">
+<section class="page" id="sr" data-intro="用中央氣象署真的衛星雲圖和天氣圖，找找看學過的符號、鋒面和颱風。" data-bridge="看得懂預報以後，下一頁學會用預報保護自己。">
  <div class="goal"><span><b>B</b> 真的衛星雲圖與地面天氣圖</span><span><b>C</b> 用雲層變化預測天氣</span><span><b>D、E</b> 在真實天氣圖上找符號和鋒面</span><span><b>I、J</b> 目前的颱風</span></div>
  <div class="chips" id="rMode" style="margin-bottom:8px"><button class="chip on" data-v="live">🌐 即時（需要網路）</button><button class="chip" data-v="arch">💾 本機存檔（不需網路）</button></div>
  <div id="rStatus" class="rstatus"></div>
@@ -419,7 +452,7 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
 </section>
 
 <!-- ===== 小小氣象站 ===== -->
-<section class="page" id="sm">
+<section class="page" id="sm" data-intro="氣象員怎麼知道今天幾度、多潮溼、風多大？認識氣象儀器，自己也能當小小氣象員。" data-bridge="量到的溼度、雨量都和「水」有關。下一頁看看水怎麼在地球上旅行。">
  <div class="goal"><span><b>延伸</b> 認識氣象儀器：怎麼量氣溫、溼度、雨量、風</span><span><b>延伸</b> 用蒲福風級估計風的大小</span><span><b>延伸</b> 記錄一週天氣，畫成圖表</span></div>
  <div class="sub" data-sub="🌡️ 氣象儀器"><div class="grid">
   <div class="stage"><canvas id="stCv"></canvas></div>
@@ -445,7 +478,7 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
 </section>
 
 <!-- ===== 3 氣團與鋒面 ===== -->
-<section class="page" id="s3">
+<section class="page" id="s3" data-intro="冷空氣和暖空氣碰在一起，交界的地方就是鋒面，常常帶來雲和雨。" data-bridge="夏天和秋天，臺灣最怕的天氣是颱風。下一頁來認識它。">
  <div class="goal"><span><b>F</b> 冷、暖氣團與鋒面種類</span><span><b>G</b> 冷鋒過境的天氣</span><span><b>H</b> 滯留鋒徘徊的天氣</span></div>
  <div class="sub" data-sub="🌬️ 氣團與鋒面"><div class="grid">
   <div><div class="stage"><canvas id="fCv"></canvas></div>
@@ -469,7 +502,7 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
 </section>
 
 <!-- ===== 4 颱風 ===== -->
-<section class="page" id="s4">
+<section class="page" id="s4" data-intro="颱風是非常強的低氣壓。看懂它在雲圖、天氣圖上的樣子和它走的路線。" data-bridge="颱風的風碰到臺灣的高山會改變。下一頁看看海、陸地和高山怎麼改變臺灣的風。">
  <div class="goal"><span><b>I</b> 從雲圖與天氣圖認識颱風特徵</span><span><b>J</b> 從行進路線圖了解路線與強度變化</span></div>
  <div class="sub" data-sub="🌀 颱風路徑與實驗室"><div class="grid">
   <div class="stage"><canvas id="tCv"></canvas></div>
@@ -492,21 +525,7 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
   </div>
  </div>
  </div><!--/sub-->
- <div class="sub" data-sub="🔄 為什麼逆時鐘轉"><div class="card" id="tSpinCard" data-nolean="1"><h3>🌀 颱風的風為什麼是逆時鐘轉？（跟薔琵打轉有什麼關係？）</h3>
-  <div class="chips" id="tSpinTabs"><button class="chip" data-t="b1">① 往低壓擠</button><button class="chip" data-t="b2">② 地球自轉往右偏</button><button class="chip" data-t="b3">③ 逆時鐘漩渦</button><button class="chip" data-t="a">🎠 旋轉圓盤丟球</button><button class="chip" data-t="c">🧭 拖動颱風看臺灣的風</button></div>
-  <canvas id="tSpinCv" style="width:100%;display:block;border-radius:10px;margin-top:8px"></canvas>
-  <div class="chips"><button class="btn small ghost" id="tSpinHemi" data-for="b2 b3 a">🌏 切換：南半球</button><button class="btn small" id="tSpinFour" data-for="a">🎯 從四個方向一起丟</button><label class="chip" data-for="a"><input type="checkbox" id="tSpinRot" checked> 圓盤會轉</label><button class="btn small ghost" id="tSpinClear" data-for="a">🧽 擦掉</button><button class="btn small" id="tSpinChampi" data-for="c">📍 放到薔琵 10/23 晚上的位置</button></div>
-  <div id="tSpinStat"></div><div id="tSpinChain" style="margin-top:8px"></div><div id="tSpinTxt"></div>
-  <p class="src">「往右偏」就是科氏力（地球自轉造成的偏向），圖中的偏轉和風場都是簡化示意。</p></div>
- </div><!--/sub-->
- <div class="sub" data-sub="⛰️ 背風低壓與焚風"><div class="card" id="tLeeCard" data-nolean="1"><h3>⛰️ 背風低壓是怎麼來的？（薔琵為什麼會打轉、臺東為什麼半夜 39℃）</h3>
-  <div class="chips" id="tLeeSteps"><button class="chip" data-s="1">① 颱風帶來西風</button><button class="chip" data-s="2">② 爬山變冷下雨</button><button class="chip" data-s="3">③ 下山變熱：焚風</button><button class="chip" data-s="4">④ 背風低壓拉住颱風</button></div>
-  <canvas id="tLeeCv" style="width:100%;aspect-ratio:800/300;display:block;border-radius:10px;margin-top:8px"></canvas>
-  <div id="tLeeChain" style="margin-top:8px"></div><div id="tLeeTxt"></div>
-  <div class="chips"><button class="btn small" id="tLeeAuto">▶ 自動播放四個步驟</button><button class="btn small ghost" id="tLeeSpin">🌀 颱風的風為什麼逆時鐘轉？</button><button class="btn small ghost" id="tLeeGo3D">🏔️ 到「臺灣的風」看 3D 焚風</button></div>
-  <p class="src">資料來源：中央氣象署、氣象專家鄭明典與吳聖宇（聯合報、中時新聞網 2026/10/23～24 報導）。溫度變化為簡化示意。</p></div>
- </div><!--/sub-->
- <div class="sub" data-sub="📏 強度分級"><div class="card"><h4>颱風的強度分級與符號（看近中心最大風速）</h4>
+<div class="sub" data-sub="📏 強度分級"><div class="card"><h4>颱風的強度分級與符號（看近中心最大風速）</h4>
     <table class="mini tyt"><tr><th>符號</th><th>強度</th><th>近中心最大風速</th><th>像什麼感覺？</th></tr>
     <tr><td><img data-sym="td" alt="熱帶性低氣壓符號"></td><td style="color:#8e24aa"><b>熱帶性低氣壓</b></td><td>每秒 17.1 公尺以下<br><small>（每小時 61 公里以下，7 級風以下）</small></td><td>大樹整棵搖晃，逆風走路很吃力，傘撐不太住。</td></tr>
     <tr><td><img data-sym="ts" alt="輕度颱風符號"></td><td style="color:#1e5bd6"><b>輕度颱風</b></td><td>每秒 17.2～32.6 公尺<br><small>（每小時約 62～117 公里，8～11 級風）</small></td><td>風的速度和<b>高速公路上的汽車</b>差不多。樹枝會被折斷，人很難站穩往前走。</td></tr>
@@ -516,13 +535,35 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
     <p>颱風生成在<b>溫暖的熱帶海洋</b>上，由熱帶性低氣壓發展而來。中心叫<b>颱風眼</b>，颱風眼經過的地方通常無風無雨，但不是每個颱風都有明顯的颱風眼。</p>
     <p>颱風常在<b>夏、秋兩季</b>侵襲臺灣。路徑和強度可以預測，做好防颱準備就能減少災害；颱風帶來的雨也是臺灣重要的水源。</p></div>
  </div><!--/sub-->
+ <div class="sub" data-sub="⭐ 挑戰：為什麼逆時鐘轉"><div class="card" id="tSpinCard" data-nolean="1"><h3>🌀 颱風的風為什麼是逆時鐘轉？（跟薔琵打轉有什麼關係？）</h3>
+  <div class="chips" id="tSpinTabs"><button class="chip" data-t="b1">① 往低壓擠</button><button class="chip" data-t="b2">② 地球自轉往右偏</button><button class="chip" data-t="b3">③ 逆時鐘漩渦</button><button class="chip" data-t="a">🎠 旋轉圓盤丟球</button><button class="chip" data-t="c">🧭 拖動颱風看臺灣的風</button></div>
+  <canvas id="tSpinCv" style="width:100%;display:block;border-radius:10px;margin-top:8px"></canvas>
+  <div class="chips"><button class="btn small ghost" id="tSpinHemi" data-for="b2 b3 a">🌏 切換：南半球</button><button class="btn small" id="tSpinFour" data-for="a">🎯 從四個方向一起丟</button><label class="chip" data-for="a"><input type="checkbox" id="tSpinRot" checked> 圓盤會轉</label><button class="btn small ghost" id="tSpinClear" data-for="a">🧽 擦掉</button><button class="btn small" id="tSpinChampi" data-for="c">📍 放到薔琵 10/23 晚上的位置</button></div>
+  <div id="tSpinStat"></div><div id="tSpinChain" style="margin-top:8px"></div><div id="tSpinTxt"></div>
+  <p class="src">「往右偏」就是科氏力（地球自轉造成的偏向），圖中的偏轉和風場都是簡化示意。</p></div>
+ </div><!--/sub-->
+ <div class="sub" data-sub="⭐ 挑戰：背風低壓"><div class="card" id="tLeeCard" data-nolean="1"><h3>⛰️ 背風低壓是怎麼來的？（薔琵為什麼會打轉、臺東為什麼半夜 39℃）</h3>
+  <div class="chips" id="tLeeSteps"><button class="chip" data-s="1">① 颱風帶來西風</button><button class="chip" data-s="2">② 爬山變冷下雨</button><button class="chip" data-s="3">③ 下山變熱：焚風</button><button class="chip" data-s="4">④ 背風低壓拉住颱風</button></div>
+  <canvas id="tLeeCv" style="width:100%;aspect-ratio:800/300;display:block;border-radius:10px;margin-top:8px"></canvas>
+  <div id="tLeeChain" style="margin-top:8px"></div><div id="tLeeTxt"></div>
+  <div class="chips"><button class="btn small" id="tLeeAuto">▶ 自動播放四個步驟</button><button class="btn small ghost" id="tLeeSpin">🌀 颱風的風為什麼逆時鐘轉？</button><button class="btn small ghost" id="tLeeGo3D">🏔️ 到「臺灣的風」看 3D 焚風</button></div>
+  <p class="src">資料來源：中央氣象署、氣象專家鄭明典與吳聖宇（聯合報、中時新聞網 2026/10/23～24 報導）。溫度變化為簡化示意。</p></div>
+ </div><!--/sub-->
+ 
  <div class="sub" data-sub="✏️ 小測驗"><div id="q4"></div></div><!--/sub-->
 
 </section>
 
 <!-- ===== 臺灣的風 ===== -->
-<section class="page" id="sw">
+<section class="page" id="sw" data-intro="海和陸地熱得快慢不一樣，就會吹風；臺灣的高山又讓各地的風很不一樣。" data-bridge="學完雲、鋒面、颱風和風，下一頁打開真的衛星雲圖和天氣圖，自己當預報員。">
  <div class="goal"><span>季風的成因與影響</span><span>臺灣的地方風：九降風、落山風、焚風</span><span>熱對流、海陸風、山谷風</span><span>地形造成的天氣差異</span></div>
+ <div class="sub" data-sub="🏖️ 海風和陸風"><div class="card" data-nolean="1"><h3>🏖️ 海風和陸風：沙子和水，誰比較快變熱？</h3>
+  <div class="two"><canvas id="slCv"></canvas>
+   <div><div class="ctl"><label>時間</label><input type="range" id="slH" min="0" max="23" step="1" value="14"><output id="slHv"></output></div>
+    <button class="btn small" id="slPlay">⏸ 停止</button><p id="slSay" style="margin-top:8px"></p>
+    <p>這就是「💧 水循環」說的<b>海洋是地球的冷暖氣機</b>。把這個道理放大到一整年：冬天大陸冷得快、夏天大陸熱得快，就吹起<b>季風</b>，下一個小主題來看看。</p>
+    <p class="src">韓國小學五年級的實驗：把沙子和水放在太陽下（或燈下），每隔一段時間量溫度。沙子熱得快、也冷得快；水熱得慢、冷得也慢。在透明箱子裡放線香，就能看到煙從涼的那邊流向熱的那邊。</p></div></div></div>
+ </div><!--/sub-->
  <div class="sub" data-sub="🏔️ 季風與地方風"><div class="grid">
   <div>
    <div class="stage"><div id="wtHost" class="wt-host"><div class="hint"><span class="m-only">🖱️ 拖曳旋轉｜滾輪放大縮小｜按住 Shift 拖曳可平移</span><span class="t-only">👆 單指拖曳旋轉｜兩指開合放大縮小</span></div></div><canvas id="wtCause" style="display:none;aspect-ratio:800/560"></canvas></div>
@@ -539,18 +580,13 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
   </div>
  </div>
  </div><!--/sub-->
- <div class="sub" data-sub="🏖️ 海風和陸風"><div class="card" data-nolean="1"><h3>🏖️ 海風和陸風：沙子和水，誰比較快變熱？</h3>
-  <div class="two"><canvas id="slCv"></canvas>
-   <div><div class="ctl"><label>時間</label><input type="range" id="slH" min="0" max="23" step="1" value="14"><output id="slHv"></output></div>
-    <button class="btn small" id="slPlay">⏸ 停止</button><p id="slSay" style="margin-top:8px"></p>
-    <p class="src">韓國小學五年級的實驗：把沙子和水放在太陽下（或燈下），每隔一段時間量溫度。沙子熱得快、也冷得快；水熱得慢、冷得也慢。在透明箱子裡放線香，就能看到煙從涼的那邊流向熱的那邊。</p></div></div></div>
- </div><!--/sub-->
+ 
  <div class="sub" data-sub="✏️ 小測驗"><div id="qw"></div></div><!--/sub-->
 
 </section>
 
 <!-- ===== 預報與防災 ===== -->
-<section class="page" id="sd">
+<section class="page" id="sd" data-intro="降雨機率怎麼看？打雷時怎麼躲？颱風來了怎麼準備？把天氣知識用在生活裡。" data-bridge="如果地球越來越熱，天氣會變得更極端嗎？下一頁看看氣候變遷。">
  <div class="goal"><span><b>延伸</b> 看懂降雨機率</span><span><b>延伸</b> 雷雨安全：閃電離我多遠</span><span><b>延伸</b> 防災設計</span><span><b>延伸</b> 空氣品質與風</span></div>
  <div class="sub" data-sub="☔ 降雨機率"><div class="card" data-nolean="1"><h3>☔ 降雨機率 70% 是什麼意思？</h3>
   <div class="ctl"><label>降雨機率</label><input type="range" id="rpP" min="0" max="100" step="10" value="70"><output id="rpPv"></output></div>
@@ -593,9 +629,13 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
 </section>
 
 <!-- ===== 5 氣候變遷 ===== -->
-<section class="page" id="s5">
+<section class="page" id="s5" data-intro="天氣是每天的變化，氣候是很多年的平均。看看地球的氣候正在怎麼改變。" data-bridge="下一頁到世界各地，看看最近幾年發生了哪些極端天氣。">
  <div class="goal"><span><b>K</b> 察覺氣候變遷的趨勢</span><span><b>L</b> 臺灣的極端天氣</span><span><b>M</b> 氣候變遷的影響與危機</span><span><b>N</b> 二氧化碳與全球氣溫的關係</span></div>
- <div class="sub" data-sub="📈 氣溫越來越高"><div class="card" style="margin-bottom:12px"><p class="bigq">天氣和氣候有什麼不同？</p><p><b>天氣</b>是短時間內大氣的變化（今天下雨、明天放晴）；<b>氣候</b>是很長一段時間天氣的<b>平均狀態和趨勢</b>（例如臺灣夏天通常又熱又潮溼）。</p></div>
+ <div class="sub" data-sub="📈 氣溫越來越高"><div class="card" style="margin-bottom:12px"><h3>🌡️ 地球的「暖化條紋」：一條代表一年</h3><canvas id="gsCv"></canvas>
+  <p id="gsRead"></p>
+  <p>藍色是比較涼的年，紅色是比較熱的年。越右邊越紅：<b>2024 年</b>是有紀錄以來全球最熱的一年，也是第一次整年比<button class="gterm" data-g="工業革命前">工業革命前</button>高出超過 <button class="gterm" data-g="1.5℃">1.5℃</button>；2023、2025 年也都是前三熱。<span class="m-only">把滑鼠移到條紋上</span><span class="t-only">用手指點條紋</span>看看每一年。</p>
+  <p class="src">資料：美國航太總署（全球年平均氣溫）；2024 年 1.55℃ 為世界氣象組織公布值。</p></div>
+ <div class="card" style="margin-bottom:12px"><p class="bigq">天氣和氣候有什麼不同？</p><p><b>天氣</b>是短時間內大氣的變化（今天下雨、明天放晴）；<b>氣候</b>是很長一段時間天氣的<b>平均狀態和趨勢</b>（例如臺灣夏天通常又熱又潮溼）。</p></div>
  <div class="two">
   <div class="card"><h3>📈 臺灣的年平均氣溫越來越高</h3><canvas id="twCv" class="chartcv"></canvas>
    <p>紅色虛線是長期變化的<b>趨勢示意</b>；紅點是中央氣象署公布的紀錄：<b>2024 年全臺平均 24.97℃</b>，是 1897 年有紀錄以來最熱的一年，第二熱是 2020 年（24.91℃）。灰色虛線是百年平均 23.31℃。</p>
@@ -604,6 +644,11 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
    <div class="chips"><label><input type="checkbox" id="kT" checked> 全球平均氣溫</label><label><input type="checkbox" id="kC" checked> 二氧化碳濃度</label></div>
    <p id="kRead"></p><p class="src">資料：美國航太總署（全球氣溫，以 1951–1980 平均約 14℃ 換算）；美國海洋暨大氣總署夏威夷觀測站（二氧化碳，1959 年起），1959 年以前為南極冰芯約略值。</p></div>
  </div>
+ </div><!--/sub-->
+ <div class="sub" data-sub="🌍 世界氣候帶"><div class="card" data-nolean="1"><h3>🌍 世界氣候帶：地球上哪裡熱、哪裡乾？</h3>
+  <div class="mapscroll"><canvas id="czMap"></canvas></div><div class="legend" id="czLegend"></div>
+  <div class="two" style="margin-top:10px"><canvas id="czGraph"></canvas><div><p>點地圖上的城市，或按下面的按鈕，看看那裡一年的氣溫和雨量，和臺北比一比。</p><div class="chips" id="czCities"></div><p id="czSay" style="margin-top:8px"></p></div></div>
+  <p class="src"><span class="t-only">👉 地圖可以左右滑動。</span>氣候帶是依柯本氣候分類簡化的示意圖（高山等細節省略）；城市資料為各國氣象機構 30 年平均的約略值。美國三年級、英國國中地理都有「世界各地的氣候」單元。</p></div>
  </div><!--/sub-->
  <div class="sub" data-sub="🌫️ 溫室效應"><div class="grid">
   <div><div class="stage"><canvas id="ghCv" style="aspect-ratio:2/1"></canvas></div>
@@ -661,15 +706,11 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
 
 <!-- ===== 老師 ===== -->
 <!-- ===== 全球氣候事件 ===== -->
-<section class="page" id="sg">
+<section class="page" id="sg" data-intro="2023～2026 年，世界各地發生了哪些極端天氣？它們和全球暖化、聖嬰現象有什麼關係？" data-bridge="恭喜你走完整個單元！回頭看看：哪一頁的知識，幫你看懂了這些新聞？">
  <div class="goal"><span><b>延伸</b> 世界各地近三年有名的氣候事件</span><span><b>延伸</b> 找原因：全球暖化與聖嬰現象</span><span><b>延伸</b> 和臺灣比一比</span></div>
- <div class="sub" data-sub="🌡️ 暖化條紋"><div class="card" style="margin-bottom:12px"><h3>🌡️ 地球的「暖化條紋」：一條代表一年</h3><canvas id="gsCv"></canvas>
-  <p id="gsRead"></p>
-  <p>藍色是比較涼的年，紅色是比較熱的年。越右邊越紅：<b>2024 年</b>是有紀錄以來全球最熱的一年，也是第一次整年比<button class="gterm" data-g="工業革命前">工業革命前</button>高出超過 <button class="gterm" data-g="1.5℃">1.5℃</button>；2023、2025 年也都是前三熱。<span class="m-only">把滑鼠移到條紋上</span><span class="t-only">用手指點條紋</span>看看每一年。</p>
-  <p class="src">資料：美國航太總署（全球年平均氣溫）；2024 年 1.55℃ 為世界氣象組織公布值。</p></div>
- <div class="card" style="margin-bottom:12px"><h3>📖 名詞小辭典 <small class="src">點一下名詞看解釋；事件卡裡藍色虛線的字也可以點</small></h3><div class="chips" id="glChips"></div></div>
- </div><!--/sub-->
- <div class="sub" data-sub="🗺️ 世界氣候地圖"><div class="grid">
+ 
+ <div class="sub" data-sub="🗺️ 世界氣候地圖"><div class="card" style="margin-bottom:12px"><h3>📖 名詞小辭典 <small class="src">點一下名詞看解釋；事件卡裡藍色虛線的字也可以點</small></h3><div class="chips" id="glChips"></div></div>
+ <div class="grid">
   <div class="stage"><div class="globe-host" id="wgHost"><div class="wpins"></div><div class="hint"><span class="m-only">🖱️ 拖曳旋轉｜滾輪縮放｜點圖示看事件</span><span class="t-only">👆 拖曳旋轉｜兩指縮放｜點圖示看事件</span></div></div></div>
   <div class="panel">
    <div class="card"><h3>🗺️ 世界氣候地圖（2023～2026）</h3>
@@ -730,44 +771,41 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
    <p class="src">「常見」表示比較容易發生，不是每一次都一樣。資料：中央氣象署聖嬰與反聖嬰說明。</p></div>
  </div>
  </div><!--/sub-->
- <div class="sub" data-sub="🌍 世界氣候帶"><div class="card" data-nolean="1"><h3>🌍 世界氣候帶：地球上哪裡熱、哪裡乾？</h3>
-  <div class="mapscroll"><canvas id="czMap"></canvas></div><div class="legend" id="czLegend"></div>
-  <div class="two" style="margin-top:10px"><canvas id="czGraph"></canvas><div><p>點地圖上的城市，或按下面的按鈕，看看那裡一年的氣溫和雨量，和臺北比一比。</p><div class="chips" id="czCities"></div><p id="czSay" style="margin-top:8px"></p></div></div>
-  <p class="src"><span class="t-only">👉 地圖可以左右滑動。</span>氣候帶是依柯本氣候分類簡化的示意圖（高山等細節省略）；城市資料為各國氣象機構 30 年平均的約略值。美國三年級、英國國中地理都有「世界各地的氣候」單元。</p></div>
- </div><!--/sub-->
+ 
  <div class="sub" data-sub="✏️ 小測驗"><div id="qg"></div></div><!--/sub-->
 
 </section>
 <section class="page teacher" id="st">
  <div class="card"><h3>👩‍🏫 教學對應表（康軒 115 學年度 六上 自然 第一單元「探索天氣的變化」）</h3>
  <table><tr><th>學習目標</th><th>對應頁面</th><th>建議操作</th></tr>
- <tr><td>A 了解水循環</td><td>💧 水循環</td><td>先按「雲」看完整循環；調高氣溫看連鎖反應；點「露」「霜」後做鋼杯實驗（對應課本 1-1 活動）。</td></tr>
- <tr><td>延伸：雲、霧、露的成因；三種雨</td><td>☁️ 雲和雨</td><td>「空氣的水杯」：先拖氣溫滑桿，看杯子（空氣能裝的水蒸氣）變大變小，再按 5 個生活例子，看氣溫降到露點時凝結；「寶特瓶做雲」可先在網頁上預測，再實際做（需要打氣瓶蓋、線香）；「臺灣的三種雨」切換對流雨、地形雨、鋒面雨，共同點都是空氣被抬升、變冷、凝結。「看雲猜天氣」點十種雲看高度與天氣提示，「猜猜我是誰」依題目點出雲，雲量滑桿對照晴、陰；「高氣壓晴、低氣壓雨」可切換側面與俯視（北半球順／逆時鐘）。參考日本中學「霧や雲の発生」、韓國小五「날씨와 우리 생활」、英國 KS3「Types of rainfall」。</td></tr>
+ <tr><td>延伸：氣象觀測與記錄</td><td>🌡️ 小小氣象站</td><td>點校園裡的百葉箱（會打開）、溫度計、乾溼球溼度計（可拉滑桿算相對溼度）、雨量筒（對照臺灣雨量分級）、風向計（可選 8 個風向）、風速計、氣壓計，每個都有「自己做做看」；蒲福風級 0～17 級動畫（樹、旗子、煙、撐傘、海浪），和颱風等級對照；「天氣日記」記錄一週，自動畫出氣溫折線和雨量長條，偵測到氣溫驟降又吹北風時會提示可能是冷鋒，可下載成圖片交作業（資料只存在該台電腦的瀏覽器）。參考日本中學校園連續觀測、美國 NGSS 三年級用圖表整理天氣、英國 KS3 天氣日記。</td></tr>
+ <tr><td>A 了解水循環</td><td>💧 水循環</td><td>先按「雲」看完整循環；調高氣溫看連鎖反應；接著看「空氣的水杯」理解露點；再做「鋼杯實驗」（對應課本 1-1 活動）：先讓學生猜三杯會怎樣，選乾燥／普通／潮溼的天氣，看杯壁溫度降到綠色露點線出現水珠、降到 0℃ 以下結霜；甲杯是對照組，說明水珠來自空氣。</td></tr>
+ <tr><td>延伸：雲、霧、露的成因；三種雨</td><td>💧 水循環「空氣的水杯」、☁️ 雲和雨</td><td>「空氣的水杯」（在水循環頁）：先拖氣溫滑桿，看杯子（空氣能裝的水蒸氣）變大變小，再按 5 個生活例子，看氣溫降到露點時凝結；「寶特瓶做雲」可先在網頁上預測，再實際做（需要打氣瓶蓋、線香）；「臺灣的三種雨」切換對流雨、地形雨、鋒面雨，共同點都是空氣被抬升、變冷、凝結。「看雲猜天氣」點十種雲看高度與天氣提示，「猜猜我是誰」依題目點出雲，雲量滑桿對照晴、陰；「高氣壓晴、低氣壓雨」可切換側面與俯視（北半球順／逆時鐘）。參考日本中學「霧や雲の発生」、韓國小五「날씨와 우리 생활」、英國 KS3「Types of rainfall」。</td></tr>
  <tr><td>B 衛星雲圖與地面天氣圖</td><td>🛰️ 雲圖與天氣圖</td><td>切換三種檢視；滑鼠移到地圖上（平板：點一下地圖）讀氣壓與雲量。</td></tr>
  <tr><td>C 用雲層分布與變化預測天氣</td><td>🛰️ 活動①、③</td><td>拖動日期滑桿（2/27→2/28）；「預報員挑戰」改用臺灣附近的地圖，共 7 種臺灣常見天氣（東北季風、冷鋒、梅雨、颱風兩種位置、西南氣流、太平洋高壓），判斷 6 個城市，可分組比賽。</td></tr>
  <tr><td>D 用兩種圖認識天氣現象與鋒面</td><td>🛰️ 活動②</td><td>疊圖滑桿：鋒面位置＝雲帶位置。</td></tr>
  <tr><td>E 天氣圖符號</td><td>🛰️ 天氣符號圖鑑、天氣符號小測驗</td><td>逐一點選 H、L、等壓線、冷鋒、暖鋒、滯留鋒、囚錮鋒、颱風，地圖會閃爍標示；「天氣符號小測驗」12 題涵蓋全部天氣圖符號與 4 種颱風強度符號。</td></tr>
  <tr><td>B～E、I～J 真實資料</td><td>📡 真實天氣</td><td>需要網路。播放過去 2 天真實衛星雲圖、過去 3 天地面天氣圖與未來一週預測圖；依「觀察任務」讓學生先預測、隔天驗證；有颱風時顯示颱風消息與路徑潛勢圖。可用 單元一 資料夾的「真實天氣_立即存檔.bat」「真實天氣_設定每天自動存檔.bat」把圖存到電腦，之後切換「本機存檔」離線播放，並用「預測對答案」比較幾天前的預測與實際分析圖。</td></tr>
- <tr><td>延伸：氣象觀測與記錄</td><td>🌡️ 小小氣象站</td><td>點校園裡的百葉箱（會打開）、溫度計、乾溼球溼度計（可拉滑桿算相對溼度）、雨量筒（對照臺灣雨量分級）、風向計（可選 8 個風向）、風速計、氣壓計，每個都有「自己做做看」；蒲福風級 0～17 級動畫（樹、旗子、煙、撐傘、海浪），和颱風等級對照；「天氣日記」記錄一週，自動畫出氣溫折線和雨量長條，偵測到氣溫驟降又吹北風時會提示可能是冷鋒，可下載成圖片交作業（資料只存在該台電腦的瀏覽器）。參考日本中學校園連續觀測、美國 NGSS 三年級用圖表整理天氣、英國 KS3 天氣日記。</td></tr>
  <tr><td>F 冷、暖氣團與鋒面種類</td><td>🌬️ 氣團與鋒面</td><td>「自由實驗」拉動兩個氣團滑桿、拖曳地圖上的 H 和 L，觀察藍色（冷氣團）與橘色（暖氣團）範圍改變，鋒面就在兩色交界；按「重置」回到初始位置。</td></tr>
  <tr><td>G 冷鋒過境</td><td>🌬️ 情境「冷鋒過境」</td><td>播放後比較測站氣溫；對照課本第 29 頁表格。</td></tr>
  <tr><td>H 滯留鋒徘徊</td><td>🌬️ 情境「梅雨滯留鋒」</td><td>播放 3 天，觀察累積雨量。</td></tr>
  <tr><td>I 颱風特徵</td><td>🌀 颱風</td><td>切換雲圖（螺旋雲團、颱風眼）與天氣圖（密集等壓線）。</td></tr>
  <tr><td>J 颱風路線與強度</td><td>🌀 楊柳颱風重播、颱風實驗室</td><td>重播課本的楊柳颱風；實驗室改變海水溫度與太平洋高氣壓，預測路線。</td></tr>
  <tr><td>延伸：季風與地方風</td><td>🏔️ 臺灣的風</td><td>用真實海拔資料的 3D 臺灣，配合風向動畫與側面圖：季風成因、東北季風、西南季風、九降風、落山風、焚風、午後雷陣雨、海陸風、山谷風、狹管效應、冬季空氣品質、臺北盆地悶熱。</td></tr>
- <tr><td>延伸：海陸風</td><td>🏔️ 臺灣的風（頁面下方）</td><td>「沙子和水，誰比較快變熱？」：拖時間滑桿或播放一整天，看沙灘與海水溫度曲線和海風、陸風的轉換，可搭配韓國小五的沙與水加熱實驗。</td></tr>
+ <tr><td>延伸：海陸風</td><td>🏔️ 臺灣的風「海風和陸風」（第一個小主題，先學一天的變化，再學一整年的季風）</td><td>「沙子和水，誰比較快變熱？」：拖時間滑桿或播放一整天，看沙灘與海水溫度曲線和海風、陸風的轉換，可搭配韓國小五的沙與水加熱實驗。</td></tr>
  <tr><td>延伸：預報與防災</td><td>⛑️ 預報與防災</td><td>「降雨機率」拉滑桿後模擬 100 天，討論 70% 的意思（氣象署定義：12 小時內下 0.1 毫米以上）；「閃電離我多遠」看到閃電開始計時、聽到雷聲按鈕，秒數 × 340 公尺，搭配 30-30 安全守則（有聲音）；「防災小設計師」選避雷針、加固屋頂、防水閘門、清水溝、滯洪池，讓颱風來，比較保護了幾種危險；「空氣品質」切換 4 種天氣狀況，看境外污染、沙塵、本地污染被風帶到哪裡（數值為示意）。</td></tr>
- <tr><td>K 氣候變遷趨勢</td><td>🔥 氣候變遷</td><td>讀臺灣年均溫與全球氣溫圖。</td></tr>
+ <tr><td>K 氣候變遷趨勢</td><td>🔥 氣候變遷</td><td>先看「暖化條紋」（一條代表一年），再讀臺灣年均溫與全球氣溫圖；接著用「世界氣候帶」說明什麼是氣候。</td></tr>
  <tr><td>L 臺灣極端天氣</td><td>🔥 事件卡、雨量等級計</td><td>討論百年大旱、2025 豪雨。</td></tr>
  <tr><td>M 影響與危機</td><td>🔥 影響示意、地球頁</td><td>調高二氧化碳，看影響等級、冰河，回地球頁看北極海冰。</td></tr>
- <tr><td>延伸：全球近年氣候事件</td><td>🗺️ 全球氣候事件</td><td>暖化條紋看 2023～2025 最熱的年；3D 地球上 15 個 2023～2026 年的事件，可依年份、類型篩選或「依時間順序看一遍」，每張卡片都有「和臺灣有什麼關係」；5 組前後對比圖（拖動中間的線）；名詞小辭典（點名詞看白話解釋）；「信風是什麼？」三步驟動畫（連結颱風頁的科氏力）；聖嬰實驗室拖動信風滑桿，看暖水、雲雨移動與全球乾溼變化。</td></tr>
- <tr><td>延伸：世界氣候帶</td><td>🗺️ 全球氣候事件（頁面下方）</td><td>簡化的世界氣候帶地圖（熱帶、乾燥帶、溫帶、冷帶、寒帶）；點 7 個城市看氣候圖（月均溫＋月雨量），自動疊上臺北的氣溫比較；北迴歸線通過臺灣，北部溫帶、南部熱帶。</td></tr>
+ <tr><td>延伸：全球近年氣候事件</td><td>🗺️ 全球氣候事件</td><td>3D 地球上 15 個 2023～2026 年的事件，可依年份、類型篩選或「依時間順序看一遍」，每張卡片都有「和臺灣有什麼關係」；5 組前後對比圖（拖動中間的線）；名詞小辭典（點名詞看白話解釋）；「信風是什麼？」三步驟動畫（連結颱風頁的科氏力）；聖嬰實驗室拖動信風滑桿，看暖水、雲雨移動與全球乾溼變化。</td></tr>
+ <tr><td>延伸：世界氣候帶</td><td>🔥 氣候變遷「世界氣候帶」</td><td>簡化的世界氣候帶地圖（熱帶、乾燥帶、溫帶、冷帶、寒帶）；點 7 個城市看氣候圖（月均溫＋月雨量），自動疊上臺北的氣溫比較；北迴歸線通過臺灣，北部溫帶、南部熱帶。</td></tr>
  <tr><td>N 二氧化碳與氣溫</td><td>🔥 雙軸圖、溫室效應動畫</td><td>滑鼠移到圖上（平板：點一下圖）比較兩條線；調整二氧化碳看溫度計。</td></tr></table></div>
+ <div class="card" style="margin-top:12px"><h3>🧭 頁面順序：由淺入深</h3><p>分頁依「觀察 → 水和雲雨 → 看懂天氣圖 → 天氣系統 → 生活應用 → 氣候」排列：🌍 地球、🌡️ 小小氣象站 → 💧 水循環、☁️ 雲和雨 → 🛰️ 雲圖與天氣圖 → 🌬️ 氣團與鋒面、🌀 颱風、🏔️ 臺灣的風 → 📡 真實天氣、⛑️ 預報與防災 → 🔥 氣候變遷、🗺️ 全球氣候事件。課本 A～N 的先後不變。每頁上方有一句「這頁學什麼」，最後一個小主題下方有接到下一頁的一句話和按鈕。颱風頁標「⭐ 挑戰」的兩個小主題是加深內容，可視班級程度選用。</p></div>
  <div class="card" style="margin-top:12px"><h3>📱 平板／iPad 操作提示</h3><ul>
   <li>螢幕寬度小於 1100 像素（平板、iPad、手機）時，上方的單元列會收成右下角的 <b>☰ 選單元</b> 按鈕，點一下會跳出大圖示的單元選單。</li>
   <li><b>圖固定在上方</b>：主畫面（地球、天氣圖、3D 臺灣…）會黏在螢幕上方，往下捲動調整滑桿時仍看得到畫面變化。橫式（橫著拿）時圖在左邊固定、操作區在右邊捲動。</li>
   <li><b>說明文字預設收合</b>：較長的說明只顯示前幾行，點一下卡片就展開，再點一下收合。</li>
-  <li><b>小測驗改成按鈕叫出</b>：每一頁最下方的「▶ 開始小測驗」按鈕按下去才會出現題目，可以留到最後再做。</li>
+  <li><b>小測驗是每頁的最後一個小主題</b>：上完前面的小主題再點「✏️ 小測驗」。</li>
   <li>按鈕、選項都放大到手指好按的尺寸；地圖上拖曳 H、L 或旋轉 3D 地球時不會誤捲動頁面。</li>
   <li>電腦（寬螢幕）維持原本的上方單元列、左右兩欄與展開的測驗，不受影響。</li></ul></div>
  <div class="card" style="margin-top:12px"><h3>🔗 跨頁「連環影響」</h3><p>氣候變遷頁的二氧化碳濃度是全站共用的：調高後，<b>水循環頁</b>的地面氣溫會加上暖化幅度（蒸發變多）、<b>颱風頁</b>的海水溫度會提高（颱風更容易增強）、<b>地球頁</b>的北極海冰會縮小。每一頁右側的「連鎖反應」條會依學生的操作，一步一步顯示因果關係。</p></div>
@@ -1422,27 +1460,44 @@ const Water=(()=>{
 })();
 
 /* 鋼杯實驗：露與霜 */
-const Cups=(()=>{let cv,ctx,run=false,t=0;const cups=[{n:'甲：常溫水',goal:25},{n:'乙：加冰塊',goal:3},{n:'丙：冰塊＋食鹽',goal:-8}];let temps=[25,25,25];
+const Cups=(()=>{let cv,ctx,run=false,t=0,hum='mid',done=false;
+  // 三個杯子：甲是對照組（常溫水），乙加冰塊，丙加冰塊和食鹽（鹽讓冰在 0℃ 以下也會融化，融化時吸熱，杯子可以冷到 0℃ 以下）
+  const cups=[{n:'甲：常溫水',goal:25},{n:'乙：加冰塊',goal:3},{n:'丙：冰塊＋食鹽',goal:-8}];let temps=[25,25,25];
+  const HUM={dry:{n:'乾燥的天氣',rh:40},mid:{n:'普通的天氣',rh:60},wet:{n:'潮溼的天氣',rh:85}},AIR=25;
+  const dp=()=>dewPt(rhoSat(AIR)*HUM[hum].rh/100);
+  const state=T=>T<=0&&T<dp()?'frost':T<dp()?'dew':'none';
+  const SAY={none:'沒有變化',dew:'小水珠（像露）',frost:'白色的霜'};
   function init(c){cv=c;ctx=c.getContext('2d');}
-  function start(){run=true;t=0;temps=[25,25,25];}
-  function draw(dt){fitCanvas(cv);const W=cv.width,H=cv.height;ctx.clearRect(0,0,W,H);const s=W/600;ctx.save();ctx.scale(s,s);
-    if(run){t+=dt;temps=temps.map((v,i)=>v+(cups[i].goal-v)*dt*0.18);}
-    cups.forEach((c,i)=>{const x=40+i*190,y=40;
+  function start(){run=true;done=false;t=0;temps=[25,25,25];$('#cupRes').innerHTML='<p class="src">⏳ 觀察中……杯子慢慢變冷，注意溫度計上的<b>露點線</b>。</p>';}
+  function setHum(k){hum=k;$$('#cupHum .chip').forEach(b=>b.classList.toggle('on',b.dataset.h===k));
+    $('#cupDp').innerHTML=`氣溫 ${AIR}℃、相對溼度 ${HUM[k].rh}%：這時空氣的<b>露點約 ${dp().toFixed(0)}℃</b>。杯壁冷到露點以下，貼著杯子的空氣就裝不下水蒸氣了。`;
+    if(run)start();}
+  function result(){done=true;const pred=$$('#cupPred [data-c]').map(r=>{const on=r.querySelector('.chip.on');return on?on.dataset.v:null;});
+    const rows=cups.map((c,i)=>{const r=state(temps[i]),g=pred[i];return `<li><b>${c.n}</b>：${SAY[r]}${g?(g===r?' ✅ 猜對了':` ❌ 你猜「${SAY[g]}」`):''}</li>`;}).join('');
+    $('#cupRes').innerHTML=`<ul style="margin:4px 0;padding-left:20px">${rows}</ul><p>甲杯是<b>對照組</b>：杯子和空氣一樣溫暖，什麼都沒有。所以乙、丙杯外面的水，不是從杯子裡滲出來的，而是<b>杯子外面空氣裡的水蒸氣</b>遇冷凝結的。</p>`
+      +(hum==='dry'?'<p>空氣很乾燥時露點比較低，杯子要冷很多才會出現水珠。換成「潮溼的天氣」再做一次，比比看。</p>':'');}
+  function draw(dt){if(!cv)return;if(run){t+=dt;temps=temps.map((v,i)=>v+(cups[i].goal-v)*dt*0.18);if(!done&&t>14)result();} // 畫布捲到畫面外時實驗照樣進行，只是不重畫
+    if(!OnScreen(cv))return;fitCanvas(cv);const W=cv.width,s=W/600;ctx.clearRect(0,0,W,cv.height);ctx.save();ctx.scale(s,s);
+    const ink=getComputedStyle(document.body).getPropertyValue('--ink')||'#222',d=dp(),narrow=cv.clientWidth<560; // 手機上字有最小 12px，省略小標籤
+    const ty=(y,v)=>y+146-clamp((v+15)/45,0,1)*140;
+    cups.forEach((c,i)=>{const x=40+i*190,y=24,T=temps[i],st=state(T);
       ctx.fillStyle='#cfd8dc';ctx.strokeStyle='#78909c';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+120,y);ctx.lineTo(x+108,y+150);ctx.lineTo(x+12,y+150);ctx.closePath();ctx.fill();ctx.stroke();
       ctx.fillStyle='rgba(120,180,230,.6)';ctx.fillRect(x+10,y+30,100,115);
       if(i>0&&run){for(let k=0;k<5;k++){ctx.fillStyle='rgba(230,245,255,.9)';ctx.fillRect(x+20+k*16,y+34+(k%2)*14,12,12);}}
       if(i===2&&run){ctx.fillStyle='#fff';for(let k=0;k<12;k++)ctx.fillRect(x+20+(k*23)%80,y+60+(k*17)%60,2,2);}
-      const T=temps[i];
-      // 杯壁外側
-      if(T<12&&T>0){for(let k=0;k<14;k++){ctx.fillStyle='rgba(180,220,255,.95)';ctx.beginPath();ctx.arc(x+4+((k*37)%112),y+20+((k*53)%120),3.5,0,7);ctx.fill();}}
-      if(T<=0){ctx.fillStyle='rgba(255,255,255,.9)';for(let k=0;k<60;k++){ctx.fillRect(x+4+((k*37)%112),y+10+((k*53)%135),3,3);}}
-      // 溫度計
+      // 杯壁外側：低於露點出現水珠，低於 0℃ 變成霜
+      if(st==='dew'){for(let k=0;k<14;k++){ctx.fillStyle='rgba(180,220,255,.95)';ctx.beginPath();ctx.arc(x+4+((k*37)%112),y+20+((k*53)%120),3.5,0,7);ctx.fill();}}
+      if(st==='frost'){ctx.fillStyle='rgba(255,255,255,.9)';for(let k=0;k<60;k++){ctx.fillRect(x+4+((k*37)%112),y+10+((k*53)%135),3,3);}}
+      // 溫度計＋露點線、0℃ 線
       ctx.fillStyle='#fff';ctx.strokeStyle='#555';ctx.lineWidth=2;roundRect(ctx,x+128,y,16,150,8);ctx.fill();ctx.stroke();
       const h=clamp((T+15)/45,0,1)*140;ctx.fillStyle=T<=0?'#1e88e5':'#e53935';ctx.fillRect(x+132,y+146-h,8,h);
-      ctx.fillStyle=getComputedStyle(document.body).getPropertyValue('--ink')||'#222';ctx.font='bold 18px sans-serif';ctx.fillText(`${T.toFixed(1)}℃`,x+20,y+180);ctx.font='16px sans-serif';ctx.fillText(c.n,x+5,y+205);
-      const res=!run||t<3?'':T<=0?'杯外有白色固體（像霜）':T<12?'杯外有小水滴（像露）':'沒有變化';ctx.fillStyle='#e65100';ctx.fillText(res,x-5,y+228);
+      ctx.setLineDash([4,3]);ctx.lineWidth=2;ctx.strokeStyle='#2e7d32';ctx.beginPath();ctx.moveTo(x+122,ty(y,d));ctx.lineTo(x+152,ty(y,d));ctx.stroke();
+      ctx.strokeStyle='#1e88e5';ctx.beginPath();ctx.moveTo(x+122,ty(y,0));ctx.lineTo(x+152,ty(y,0));ctx.stroke();ctx.setLineDash([]);
+      if(!narrow){ctx.font='12px sans-serif';ctx.textAlign='left';ctx.fillStyle='#2e7d32';ctx.fillText('露點',x+154,ty(y,d)+4);ctx.fillStyle='#1e88e5';ctx.fillText('0℃',x+154,ty(y,0)+4);}
+      ctx.fillStyle=ink;ctx.font='bold 18px sans-serif';ctx.fillText(`${T.toFixed(1)}℃`,x+20,y+176);ctx.font='16px sans-serif';ctx.fillText(c.n,x+5,y+200);
+      const res=!run||t<3?'':narrow?{none:'沒變化',dew:'小水珠',frost:'霜'}[st]:'杯外：'+SAY[st];ctx.fillStyle='#e65100';ctx.fillText(res,x-5,y+224);
     });ctx.restore();}
-  return {init,start,draw};})();
+  return {init,start,draw,setHum};})();
 
 /* ===== 單元 2：衛星雲圖與地面天氣圖 ===== */
 // 臺灣中央山脈（簡化）：給定緯度回傳山脊的經度
@@ -1838,7 +1893,7 @@ const LeeExplain=(()=>{
   const TXT={
     1:['① 颱風的風從西邊吹過臺灣','薔琵在臺灣<b>東北方</b>的海上，颱風的風是<b>逆時針</b>旋轉的。這時候吹到臺灣的是<b>從西邊來的風</b>，風必須翻過高高的<b>中央山脈</b>，才能到達花蓮、臺東。'],
     2:['② 爬山：越高越冷，水氣變成雨','空氣沿著山坡往上爬，<b>越高越冷</b>（每升高 100 公尺約冷 0.6℃）。空氣裡的水蒸氣遇冷凝結成雲，在山的<b>西邊</b>下雨，空氣裡的水分就<b>變少</b>了。<br><small>（圖上小圓點的顏色：藍＝冷、紅＝熱）</small>'],
-    3:['③ 下山：越往下越熱，變成焚風','翻過山頂後，<b>乾燥</b>的空氣沿著山坡往下衝，每下降 100 公尺約<b>熱 1℃</b>，比爬山時變冷得還多。所以到了東部山腳，就變成<b>又熱又乾的焚風</b>。薔琵經過時，臺東成功在<b>半夜</b>測到 <b>39.3℃</b>！<br><small>（圖上小圓點的顏色：藍＝冷、紅＝熱）</small>'],
+    3:['③ 下山：越往下越熱，變成焚風','翻過山頂後，空氣往下沉時會被壓縮、變熱（還記得寶特瓶打氣會變熱嗎？）。<b>乾燥</b>的空氣沿著山坡往下衝，每下降 100 公尺約<b>熱 1℃</b>，比爬山時變冷得還多。所以到了東部山腳，就變成<b>又熱又乾的焚風</b>。薔琵經過時，臺東成功在<b>半夜</b>測到 <b>39.3℃</b>！<br><small>（圖上小圓點的顏色：藍＝冷、紅＝熱）</small>'],
     4:['④ 背風低壓把颱風拉過來','下山的空氣<b>又熱又輕</b>，花東沿海的氣壓就變低，形成一個小小的<b>背風低壓</b>（L）。它像<b>吸塵器</b>一樣把颱風中心往西南拉。這時太平洋高氣壓的<b>推力剛好很弱</b>，颱風就被拉過來，在宜蘭外海<b>繞了一圈</b>才離開。2024 年的凱米颱風也發生過類似的打轉。']};
   const CH={1:[{i:'🌀',t:'颱風在東北方、逆時針轉'},{i:'➡️',t:'臺灣吹西風'},{i:'⛰️',t:'風要翻過中央山脈'}],
     2:[{i:'⬆️',t:'空氣爬山'},{i:'🥶',t:'越高越冷',d:'down'},{i:'🌧️',t:'西邊下雨、水分變少',d:'down'}],
@@ -2446,7 +2501,7 @@ const WindTW=(()=>{
      field:(lo,la)=>{let s=1+0.6*strait(lo,la);if(isTW(lo,la)&&lo<ridge(la)-0.1&&la<24.4)s*=0.35;return NE(s);},
      clouds:[{lon:121.6,lat:25.1,r:0.35,n:10,dark:1,rain:1,alt:10},{lon:121.75,lat:24.6,r:0.2,n:6,dark:1,rain:1,alt:12},{lon:121.55,lat:24.0,r:0.2,n:6,dark:1,rain:1,alt:14},{lon:122.2,lat:24.9,r:0.4,n:8,alt:8},{lon:121.3,lat:23.3,r:0.2,n:4,alt:16}],
      glow:[],hl:['臺北','基隆','宜蘭','花蓮','臺中','高雄','雪山山脈','中央山脈'],cam:[-0.1,0.72,480,[20,0,-20]],
-     txt:`<p><b>風從哪裡來：</b>冬天亞洲大陸很冷，形成很強的高氣壓，冷空氣往東南方的海洋流，吹到臺灣時是<b>東北風</b>。</p><p><b>迎風面</b>（北部、東北部、東部）：溼冷的空氣碰到山被抬升、冷卻，形成雲和雨，<b>基隆、宜蘭冬天常下雨</b>。</p><p><b>背風面</b>（中南部）：空氣越過山後變乾，<b>天氣多半晴朗乾燥</b>，但風比較小，空氣汙染物不容易吹散。</p>`,
+     txt:`<p><b>風從哪裡來：</b>冬天亞洲大陸很冷，形成很強的高氣壓，冷空氣往東南方的海洋流，吹到臺灣時是<b>東北風</b>。</p><p><b>迎風面</b>（北部、東北部、東部）：溼冷的空氣碰到山被抬升、冷卻，形成雲和雨，<b>基隆、宜蘭冬天常下雨</b>。</p><p><b>背風面</b>（中南部）：空氣越過山後變乾，<b>天氣多半晴朗乾燥</b>，但風比較小，空氣汙染物不容易吹散。</p><p class="src">冬天亞洲大陸上的冷空氣，就是「🌬️ 氣團與鋒面」學過的<b>大陸冷氣團</b>。</p>`,
      chain:[{i:'🥶',t:'大陸冷高壓'},{i:'🌬️',t:'東北季風'},{i:'⛰️',t:'迎風面抬升'},{i:'🌧️',t:'北部、東北部溼冷下雨'},{i:'☀️',t:'中南部背風面晴朗'}]},
    sw:{name:'夏季：西南季風',group:'季風',season:'約 5 月～9 月',T0:29,
      field:(lo,la)=>{let s=1;if(isTW(lo,la)&&lo>ridge(la)+0.1)s*=0.35;return SW(s);},
@@ -2492,7 +2547,7 @@ const WindTW=(()=>{
    haze:{name:'冬季中南部空氣品質較差',group:'其他地形效應',season:'約 10 月～隔年 3 月',T0:17,
      field:(lo,la)=>{let s=1;if(isTW(lo,la)&&lo<ridge(la)-0.05&&la<24.4)s*=0.12;else if(lo>119.6&&lo<120.6&&la>22.3&&la<24.3)s*=0.35;return NE(s);},
      clouds:[{lon:121.65,lat:25.0,r:0.3,n:6,dark:1,rain:1,alt:10}],glow:[{kind:'haze',lon:120.4,lat:23.4,size:150,alt:6,op:1,flat:0.5},{kind:'haze',lon:120.35,lat:22.8,size:130,alt:6,op:1,flat:0.5},{kind:'haze',lon:120.6,lat:24.0,size:120,alt:6,op:0.9,flat:0.5},{kind:'haze',lon:120.45,lat:23.1,size:120,alt:14,op:0.8,flat:0.5}],hl:['臺中','嘉義','高雄','臺北','中央山脈'],cam:[-0.7,0.6,380,[-10,0,40]],
-     txt:`<p><b>成因：</b>東北季風吹來時，中南部剛好在中央山脈的<b>背風面</b>，風變得很小；冬天大氣也比較穩定，空氣不容易上下混合。工廠、車輛排放的汙染物<b>吹不走</b>，就累積在中南部平原上空，看起來灰濛濛的（棕色區域）。</p><p><b>影響：</b>冬天中南部比較常出現空氣品質不良，要注意空氣品質指標，減少戶外劇烈運動。</p>`,
+     txt:`<p><b>成因：</b>東北季風吹來時，中南部剛好在中央山脈的<b>背風面</b>，風變得很小；冬天大氣也比較穩定，空氣不容易上下混合。工廠、車輛排放的汙染物<b>吹不走</b>，就累積在中南部平原上空，看起來灰濛濛的（棕色區域）。</p><p><b>影響：</b>冬天中南部比較常出現空氣品質不良，要注意空氣品質指標，減少戶外劇烈運動。</p><button class="btn small ghost" data-goto="sd:aqCv">😷 到「預報與防災」看風把髒空氣帶到哪裡</button>`,
      chain:[{i:'🌬️',t:'東北季風'},{i:'⛰️',t:'中南部在背風面'},{i:'🍃',t:'風小、空氣不流動'},{i:'🏭',t:'汙染物累積'},{i:'😷',t:'空氣品質變差'}]},
    basin:{name:'臺北盆地的悶熱',group:'其他地形效應',season:'夏天',T0:31,
      field:(lo,la)=>{const b=Math.exp(-(((lo-121.52)/0.12)**2+((la-25.04)/0.09)**2));let w=SW(0.6);return[w[0]*(1-0.9*b),w[1]*(1-0.9*b)];},
@@ -2989,7 +3044,7 @@ const Gloss=(()=>{let tip;
     tip.style.left=clamp(r.left+r.width/2-w/2,12,innerWidth-w-12)+'px';const h=tip.offsetHeight;tip.style.top=(r.bottom+8+h<innerHeight?r.bottom+8:Math.max(8,r.top-h-8))+'px';}
   function init(box){tip=el('div',{id:'glTip'});document.body.appendChild(tip);
     Object.keys(GLOSS).forEach(k=>box.appendChild(el('button',{class:'chip gterm-chip','data-g':k},k)));
-    document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#sg [data-g]');if(b){show(b);e.stopPropagation();return;}if(!e.target.closest('#glTip'))tip.classList.remove('on');},true);
+    document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#sg [data-g], #s5 [data-g]');if(b){show(b);e.stopPropagation();return;}if(!e.target.closest('#glTip'))tip.classList.remove('on');},true);
     window.addEventListener('scroll',()=>tip.classList.remove('on'),{passive:true});}
   return {init,wrap};
 })();
@@ -3016,7 +3071,7 @@ const World=(()=>{
   function stopTour(){if(tour){clearInterval(tour);tour=null;$('#wgTour').textContent='▶ 依時間順序看一遍';}}
   function init(){chain=makeChain($('#wgChain'));
     chain.show([{i:'🏭',t:'溫室氣體增加',d:'up'},{i:'🌡️',t:'全球變暖',d:'up'},{i:'🌍',t:'各地的極端天氣更常見',d:'up'}],'為什麼世界各地都出現極端天氣？');
-    WorldGlobe.init($('#wgHost'),pick);Stripes.init($('#gsCv'));
+    WorldGlobe.init($('#wgHost'),pick);
     const tb=$('#wgTypes');Object.entries(EV_TYPES).forEach(([k,T])=>{const b=el('button',{class:'chip tchip on',style:`--c:${T.c}`},`${T.i} ${T.n}`);
       b.onclick=()=>{if(types.has(k)&&types.size===Object.keys(EV_TYPES).length){types=new Set([k]);}else if(types.has(k)){types.delete(k);if(!types.size)types=new Set(Object.keys(EV_TYPES));}else types.add(k);
         $$('.tchip',tb).forEach((x,i)=>x.classList.toggle('on',types.has(Object.keys(EV_TYPES)[i])));apply();};tb.appendChild(b);});
@@ -3026,12 +3081,12 @@ const World=(()=>{
     $('#wgReset').onclick=()=>{stopTour();sel=null;WorldGlobe.mark(null);WorldGlobe.reset();card(null);};
     card(null);apply();
     $$('.bacv').forEach(c=>BeforeAfter.add(c,c.dataset.k));
-    Enso.init($('#enCv'),makeChain($('#enChain')),$('#enMap'));Gloss.init($('#glChips'));
+    Enso.init($('#enCv'),makeChain($('#enChain')),$('#enMap'));
     TradeWind.init($('#twdCv'));$$('#twdSteps .chip').forEach(b=>b.onclick=()=>TradeWind.set(+b.dataset.s));$('#twdAuto').onclick=()=>TradeWind.toggle();
     $$('[data-twd]').forEach(b=>b.onclick=()=>Subs.reveal($('#twdCard')));
     $('#enWind').oninput=e=>Enso.set(+e.target.value/100);$$('#enPre .chip').forEach(b=>b.onclick=()=>Enso.set(+b.dataset.v));}
   function frame(t,dt){WorldGlobe.frame();Enso.frame(t,dt);TradeWind.frame(t,dt);}
-  function resize(){WorldGlobe.resize();Stripes.draw();BeforeAfter.redraw();Enso.drawMap();}
+  function resize(){WorldGlobe.resize();BeforeAfter.redraw();Enso.drawMap();}
   return {init,frame,resize};
 })();
 
@@ -3246,11 +3301,11 @@ const Station=(()=>{
   const INST={
    box:{i:'🏠',n:'百葉箱',p:'<p>量氣溫和溼度的「小房子」。要量的是<b>空氣</b>的溫度，所以要放在<b>陰影裡、通風好</b>的地方。</p><ul><li><b>白色</b>：反射陽光，箱子不容易變熱。</li><li><b>百葉窗</b>：空氣可以流進流出，又能擋住陽光和雨。</li><li>放在<b>草地</b>上，溫度計大約離地 1.25～2 公尺（世界氣象組織的建議），不會被地面的熱影響。</li><li>門朝<b>北</b>開：在北半球，打開門時太陽不會直接照到溫度計。</li></ul><p>👆 箱子打開了，點裡面的儀器看看。</p>',diy:'用紙箱塗成白色，四面剪出斜斜的縫，就是簡易百葉箱。'},
    thermo:{i:'🌡️',n:'溫度計',p:'<p>量<b>氣溫</b>，單位是 <b>℃</b>（攝氏度）。</p><p>為什麼不能拿到太陽下量？太陽直接照，溫度計自己會變熱，量到的比空氣還高。</p><p>氣象站還有「最高最低溫度計」，可以記下一天裡最熱和最冷的溫度。</p>',diy:'每天固定時間、固定地點（陰影下）量氣溫，記在下面的天氣日記。'},
-   psy:{i:'💧',n:'乾溼球溼度計',p:'<p>兩支溫度計，一支是普通的（<b>乾球</b>），另一支的玻璃球包著溼紗布（<b>溼球</b>）。</p><p>水<b>蒸發</b>時會帶走熱，所以溼球比較冷。空氣越乾，水蒸發得越快，兩支溫度計<b>差越多</b>，溼度就越低。</p>',calc:1,diy:'洗完手不擦乾，手會覺得涼，就是蒸發帶走熱。'},
+   psy:{i:'💧',n:'乾溼球溼度計',p:'<p>兩支溫度計，一支是普通的（<b>乾球</b>），另一支的玻璃球包著溼紗布（<b>溼球</b>）。</p><p>水<b>蒸發</b>時會帶走熱，所以溼球比較冷。空氣越乾，水蒸發得越快，兩支溫度計<b>差越多</b>，溼度就越低。</p><p>量到的「相對溼度」，就是空氣裡的水蒸氣「裝了幾成滿」，之後在「💧 水循環」的「空氣的水杯」會學到原理。</p>',calc:1,diy:'洗完手不擦乾，手會覺得涼，就是蒸發帶走熱。'},
    rain:{i:'🌧️',n:'雨量筒',p:'<p>量<b>下了多少雨</b>，單位是<b>毫米</b>。雨量是「雨水沒有流走、也沒有滲進土裡時，在地上積的深度」。</p><p>1 毫米的雨：每 1 平方公尺的地面接到 <b>1 公升</b>的水。</p>',rain:1,diy:'把寶特瓶上半部剪下來倒過來當漏斗，瓶身要上下一樣粗，貼上尺就能量雨。'},
    vane:{i:'🧭',n:'風向計',p:'<p>箭頭會轉到<b>風吹來的方向</b>。風向用「從哪裡吹來」命名：從北方吹來的風叫<b>北風</b>。</p><p>臺灣冬天常吹<b>東北季風</b>，夏天常吹<b>西南季風</b>。</p>',dir:1,diy:'吸管一頭貼三角形紙片當箭頭、另一頭貼大一點的尾翼，用大頭針插在鉛筆的橡皮擦上。'},
    cup:{i:'🌀',n:'風速計',p:'<p>杯子被風推著轉，<b>風越強轉得越快</b>。風速的單位是<b>公尺／秒</b>：每秒鐘空氣跑幾公尺。</p><p>沒有風速計時，可以看樹和旗子估計「風級」，往下看<b>蒲福風級</b>。</p>',cup:1,diy:'4 個紙杯黏在十字吸管上，插在鉛筆上，數 10 秒轉幾圈，比一比哪裡風比較大。'},
-   baro:{i:'⏲️',n:'氣壓計',p:'<p>量<b>空氣壓下來的力量</b>（氣壓），單位是<b>百帕</b>。海平面平均大約 1013 百帕。</p><p>氣壓一直<b>下降</b>，常常表示低氣壓或颱風接近、天氣要變壞；颱風中心的氣壓可以低到 900 多百帕。天氣圖上的等壓線，就是用各地的氣壓畫出來的。</p>',diy:'氣壓計放在室內也能量，因為空氣到處都有。'}};
+   baro:{i:'⏲️',n:'氣壓計',p:'<p>量<b>空氣壓下來的力量</b>（氣壓），單位是<b>百帕</b>。海平面平均大約 1013 百帕。</p><p>氣壓一直<b>下降</b>，常常表示低氣壓或颱風接近、天氣要變壞；颱風中心的氣壓可以低到 900 多百帕。天氣圖上的等壓線，就是用各地的氣壓畫出來的。</p><p>氣壓到底是什麼？之後在「☁️ 雲和雨」的「高低氣壓」會學到。</p>',diy:'氣壓計放在室內也能量，因為空氣到處都有。'}};
   function init(c){cv=c;ctx=c.getContext('2d');
     const pos=e=>{const r=cv.getBoundingClientRect();return [(e.clientX-r.left)/r.width*W,(e.clientY-r.top)/r.height*H];};
     const hit=(x,y)=>{for(const k of ['thermo','psy','box','rain','cup','vane','baro']){if((k==='thermo'||k==='psy')&&!open)continue;const [a,b,w,h]=SPOTS[k];if(x>=a&&x<=a+w&&y>=b&&y<=b+h)return k;}return null;};
@@ -3753,12 +3808,19 @@ function initPage(p){if(inited[p])return;inited[p]=1;
      else if(s===-1)ch.show([{i:'🌤️',t:'太陽直射南半球'},{i:'🌡️',t:'北半球變冷',d:'down'},{i:'🥶',t:'大陸冷氣團變強',d:'up'},{i:'❄️',t:'冷鋒、寒流南下臺灣'}],'冬天');
      else ch.show([{i:'🌸',t:'太陽直射赤道附近'},{i:'⚖️',t:'南北半球冷熱差不多'},{i:'🌦️',t:'冷暖空氣交替，天氣多變'}],'春天、秋天');});}
  if(p==='s1'){const ch=makeChain($('#wChain'));Water.init($('#wCv'),ch,$('#wInfo'));Cups.init($('#cupCv'));Water.setMode('cloud');
+   AirCup.init($('#cdCv'),makeChain($('#cdChain')));$('#cdT').oninput=e=>AirCup.setT(+e.target.value);$('#cdV').oninput=e=>AirCup.setV(+e.target.value);
+   $$('#cdScen .chip').forEach(b=>b.onclick=()=>AirCup.setScen(b.dataset.k));
+   $$('#cupHum .chip').forEach(b=>b.onclick=()=>Cups.setHum(b.dataset.h));Cups.setHum('mid');
+   $$('#cupPred .chip').forEach(b=>b.onclick=()=>{$$('.chip',b.parentElement).forEach(x=>x.classList.toggle('on',x===b));});
    $('#wT').oninput=e=>{Water.setT(+e.target.value);Water.updLabels();};$('#wSun').oninput=e=>{Water.sun=+e.target.value;Water.updLabels();};$('#wWind').oninput=e=>{Water.wind=+e.target.value;Water.updLabels();};
    $$('#wModes .chip').forEach(b=>b.onclick=()=>Water.setMode(b.dataset.m));$('#cupGo').onclick=()=>Cups.start();Water.updLabels();G.on(()=>Water.updLabels());
    makeQuiz($('#q1'),'q1',[
     {q:'清晨到山上露營，發現草葉上有許多小水珠，這最可能是什麼？',o:['霧','露','霜','雪'],a:1,w:'夜晚氣溫下降，水蒸氣遇到較冷的草葉凝結成小水滴，就是露。'},
     {q:'雨和雪最主要的差別是什麼？',o:['形成的位置不同','掉落到地面時的形態不同','顏色不同','形成的季節不同'],a:1,w:'雨和雪都從雲中掉落，差別在落到地面時是液態的水還是固態的冰晶。'},
     {q:'下列關於水循環的說法，哪一個正確？',o:['地下水不屬於水循環','植物會把水分蒸散到空氣中','霜是液態的水','雲只由水蒸氣組成，看不見'],a:1,w:'植物會蒸散水分；地下水也是水循環的一部分；霜是固態；雲是小水滴或冰晶。'},
+    {q:'冰飲料的杯子外面出現很多小水珠，這些水是從哪裡來的？',o:['杯子裡的飲料滲出來','空氣裡的水蒸氣遇到冰冷的杯子凝結','冰塊融化流出來','杯子在流汗'],a:1,w:'杯子旁邊的空氣被冷卻，裝不下的水蒸氣就凝結在杯子外面。'},
+    {q:'氣溫下降時，空氣最多能裝的水蒸氣會怎麼變？',o:['變多','變少','不會改變','變成零'],a:1,w:'溫度越低，空氣能裝的水蒸氣越少，所以晚上、清晨或高山上容易凝結。'},
+    {q:'相對溼度 100% 是什麼意思？',o:['空氣裡全部都是水','空氣裝滿了水蒸氣，再冷一點就會凝結','一定正在下大雨','氣溫是 100℃'],a:1,w:'相對溼度是「裝了幾成滿」，100% 就是裝滿了，常常有霧或正在下雨。'},
     {q:'鋼杯實驗中，加了冰塊和食鹽的丙杯，杯外出現白色固體，它像哪一種天氣現象？',o:['露','霧','霜','雨'],a:2,w:'杯壁低於 0℃，水蒸氣直接變成冰晶附著，就像霜的形成。'}]);}
  if(p==='s2'){const ch=makeChain($('#cChain'));Charts.init($('#cCv'),ch,$('#cInfo'));
    $$('#cScen .chip').forEach(b=>b.onclick=()=>Charts.setScen(b.dataset.s));$$('#cView .chip').forEach(b=>b.onclick=()=>Charts.setView(b.dataset.v));
@@ -3824,24 +3886,23 @@ function initPage(p){if(inited[p])return;inited[p]=1;
    $$('#s5 .chip[data-set]').forEach(b=>b.onclick=()=>Climate.setCo2(+b.dataset.set,+b.dataset.set===280?'回到過去：二氧化碳':'二氧化碳'));
    $('#kT').onchange=$('#kC').onchange=()=>Climate.drawGlobal();$('#kRain').oninput=e=>Climate.rainGauge(+e.target.value);Climate.rainGauge(120);$$('#s5 .chip[data-r]').forEach(b=>b.onclick=()=>{$('#kRain').value=b.dataset.r;Climate.rainGauge(+b.dataset.r);});
    const co2b=()=>{$('#kCo2b').value=G.co2;$('#kCo2bv').textContent=`${Math.round(G.co2)} ppm`;};$('#kCo2b').oninput=e=>Climate.setCo2(+e.target.value);G.on(co2b);co2b();
+   Stripes.init($('#gsCv'));ClimZones.init($('#czMap'),$('#czGraph'));
    Climate.updImpacts();setTimeout(()=>{Climate.drawGlobal();Climate.drawTaiwan();},50);
    window.addEventListener('resize',()=>{if(current==='s5'){Climate.drawGlobal();Climate.drawTaiwan();Climate.updImpacts();}});
    makeQuiz($('#q5'),'q5',[
     {q:'「天氣」和「氣候」有什麼不同？',o:['兩個意思完全一樣','天氣是短時間的大氣變化；氣候是長時間天氣的平均狀態和趨勢','天氣只看溫度，氣候只看雨量','氣候是每天的天氣預報'],a:1,w:'天氣看短時間，氣候看很長時間的平均和趨勢。'},
+    {q:'看「暖化條紋」，到 2025 年為止，全球有紀錄以來最熱的是哪一年？',o:['1880 年','1998 年','2016 年','2024 年'],a:3,w:'2024 年是有紀錄以來最熱的一年，也是第一次整年比工業革命前高出超過 1.5℃。'},
+    {q:'開羅一年只下約 25 毫米的雨，屬於哪一種氣候帶？',o:['熱帶','乾燥帶（沙漠）','溫帶','寒帶'],a:1,w:'雨量非常少的地方是乾燥帶，北非的撒哈拉沙漠就在這裡。'},
+    {q:'北迴歸線通過臺灣，臺灣的氣候屬於哪裡？',o:['全部是寒帶','北部屬溫帶（副熱帶溼潤），南部屬熱帶','全部是沙漠','和莫斯科一樣'],a:1,w:'北迴歸線以北的北部屬於溫帶，以南的嘉義、高雄、屏東屬於熱帶。'},
     {q:'下列哪一種氣體「不是」溫室氣體？',o:['二氧化碳','水蒸氣','甲烷','氧氣'],a:3,w:'二氧化碳、水蒸氣、甲烷都能吸收熱能，氧氣不是溫室氣體。'},
     {q:'觀察這一百多年的圖表，全球平均氣溫和二氧化碳濃度有什麼關係？',o:['二氧化碳增加，氣溫也跟著上升','二氧化碳增加，氣溫下降','兩者都沒有改變','氣溫上升讓二氧化碳消失'],a:0,w:'兩條線都一起往上升，科學家發現氣候變遷和溫室氣體增加有關。'},
     {q:'在臺灣，24 小時內累積雨量超過多少毫米，稱為豪雨？',o:['50 毫米','80 毫米','200 毫米','1000 毫米'],a:2,w:'24 小時累積 200 毫米以上（或 3 小時 100 毫米以上）稱為豪雨。'},
     {q:'下列哪一種做法，對減少碳足跡比較有幫助？',o:['多吃牛肉','使用一次性餐具','多搭乘大眾運輸工具','把冷氣開到最冷'],a:2,w:'搭大眾運輸能減少燃燒化石燃料產生的二氧化碳。'}]);}
- if(p==='sc'){AirCup.init($('#cdCv'),makeChain($('#cdChain')));$('#cdT').oninput=e=>AirCup.setT(+e.target.value);$('#cdV').oninput=e=>AirCup.setV(+e.target.value);
-   $$('#cdScen .chip').forEach(b=>b.onclick=()=>AirCup.setScen(b.dataset.k));
-   Bottle.init($('#btCv'));$('#btPump').onclick=()=>Bottle.pump();$('#btOpen').onclick=()=>Bottle.release();$('#btSmoke').onclick=()=>Bottle.toggleSmoke();$('#btReset').onclick=()=>Bottle.reset();
+ if(p==='sc'){Bottle.init($('#btCv'));$('#btPump').onclick=()=>Bottle.pump();$('#btOpen').onclick=()=>Bottle.release();$('#btSmoke').onclick=()=>Bottle.toggleSmoke();$('#btReset').onclick=()=>Bottle.reset();
    Rain3.init($('#rnCv'),makeChain($('#rnChain')));$$('#rnModes .chip').forEach(b=>b.onclick=()=>Rain3.set(b.dataset.m));
    CloudAtlas.init($('#caCv'),$('#caAmtCv'));$('#caPlay').onclick=()=>CloudAtlas.play();$('#caAmt').oninput=e=>CloudAtlas.setAmt(+e.target.value);
    HiLo.init($('#hlCv'),makeChain($('#hlChain')));$$('#hlView .chip').forEach(b=>b.onclick=()=>HiLo.set(b.dataset.v));
    makeQuiz($('#qc'),'qc',[
-    {q:'冰飲料的杯子外面出現很多小水珠，這些水是從哪裡來的？',o:['杯子裡的飲料滲出來','空氣裡的水蒸氣遇到冰冷的杯子凝結','冰塊融化流出來','杯子在流汗'],a:1,w:'杯子旁邊的空氣被冷卻，裝不下的水蒸氣就凝結在杯子外面。'},
-    {q:'氣溫下降時，空氣最多能裝的水蒸氣會怎麼變？',o:['變多','變少','不會改變','變成零'],a:1,w:'溫度越低，空氣能裝的水蒸氣越少，所以晚上、清晨或高山上容易凝結。'},
-    {q:'相對溼度 100% 是什麼意思？',o:['空氣裡全部都是水','空氣裝滿了水蒸氣，再冷一點就會凝結','一定正在下大雨','氣溫是 100℃'],a:1,w:'相對溼度是「裝了幾成滿」，100% 就是裝滿了，常常有霧或正在下雨。'},
     {q:'寶特瓶打氣後一打開瓶蓋，瓶子裡突然變白，主要原因是什麼？',o:['空氣一下子膨脹、溫度下降，水蒸氣凝結','瓶子破了','打氣把白色的灰塵打進去','瓶子裡的水沸騰了'],a:0,w:'空氣膨脹會變冷，冷到露點以下水蒸氣就凝結成小水滴，就像空氣上升到高空膨脹變冷形成雲。'},
     {q:'夏天早上晴朗炎熱，下午突然打雷下大雨，這是哪一種雨？',o:['對流雨','地形雨','鋒面雨','颱風雨'],a:0,w:'太陽把地面曬熱，熱空氣上升形成積雨雲，就是對流雨（午後雷陣雨）。'},
     {q:'冬天吹東北季風時，基隆常常下雨，臺中卻是晴天，為什麼？',o:['基隆比較靠近赤道','基隆在山的迎風面，空氣被山抬升形成地形雨','臺中有比較多工廠','臺中比較高'],a:1,w:'風被山擋住往上爬，在迎風面變冷下雨；翻過山的背風面就乾燥晴朗。'},
@@ -3869,16 +3930,13 @@ function initPage(p){if(inited[p])return;inited[p]=1;
     {q:'避雷針的作用是什麼？',o:['把閃電吸走變成電力使用','讓閃電打在針上，把電安全導進地下','讓雷聲變小','讓雨停下來'],a:1,w:'避雷針讓閃電打在針上，電流沿著導線流進地下，保護房子。'},
     {q:'公園裡的「滯洪池」可以減少哪一種災害？',o:['強風','淹水','閃電','地震'],a:1,w:'大雨時先把雨水存在滯洪池，街道和房子就比較不會淹水。'},
     {q:'為什麼臺灣夏天的空氣品質通常比冬天好？',o:['夏天工廠都放假','夏天吹來海上乾淨的空氣，雷陣雨也把懸浮微粒洗掉','夏天沒有汽機車','夏天的空氣比較重'],a:1,w:'冬天東北季風帶來境外污染，風弱時污染又容易累積；夏天西南風和雨水讓空氣變乾淨。'}],'✏️ 預報與防災小測驗');}
- if(p==='sg'){World.init();ClimZones.init($('#czMap'),$('#czGraph'));
+ if(p==='sg'){World.init();
    makeQuiz($('#qg'),'qg',[
-    {q:'看「暖化條紋」，到 2025 年為止，全球有紀錄以來最熱的是哪一年？',o:['1880 年','1998 年','2016 年','2024 年'],a:3,w:'2024 年是有紀錄以來最熱的一年，也是第一次整年比工業革命前高出超過 1.5℃。'},
     {q:'2024 年杜拜一天下了約 160 毫米的雨，為什麼淹得那麼嚴重？',o:['因為 160 毫米是臺灣的超大豪雨','杜拜平常一年只下約 100 毫米，排水系統不是為大雨設計的','因為杜拜在海底','因為下的是冰雹'],a:1,w:'160 毫米在臺灣只是大雨等級，但杜拜很少下雨，一天就下了一年半的雨量，排水來不及。'},
     {q:'「聖嬰現象」是怎麼發生的？',o:['北極的冰全部融化','赤道太平洋的信風變弱，溫暖的海水往東流','月亮離地球太近','臺灣的颱風太多'],a:1,w:'信風變弱，原本堆在印尼附近的溫暖海水往東流回來，下雨的地方也跟著往東移。'},
     {q:'聖嬰年時，下列哪一個地方比較容易發生乾旱、野火？',o:['印尼和澳洲','秘魯沿海','美國南部','東非'],a:0,w:'暖水和雨雲往東移，印尼、澳洲一帶就少雨，容易乾旱和野火。'},
     {q:'2025 年颶風梅莉莎一天多就變成最強的五級，最主要的原因是什麼？',o:['加勒比海的海水特別熱','颶風碰到高山','冬天的冷氣團','月亮的引力'],a:0,w:'海水越熱，提供颶風（颱風）越多能量，就越容易快速增強，和颱風頁的實驗一樣。'},
     {q:'2025 年洛杉磯大火時，從山上往下衝、又乾又熱的聖塔安娜風，很像臺灣的哪一種風？',o:['海風','焚風','梅雨','東北季風帶來的雨'],a:1,w:'空氣從山上往下衝會變熱、變乾，和臺灣的焚風、落山風很像。'},
-    {q:'開羅一年只下約 25 毫米的雨，屬於哪一種氣候帶？',o:['熱帶','乾燥帶（沙漠）','溫帶','寒帶'],a:1,w:'雨量非常少的地方是乾燥帶，北非的撒哈拉沙漠就在這裡。'},
-    {q:'北迴歸線通過臺灣，臺灣的氣候屬於哪裡？',o:['全部是寒帶','北部屬溫帶（副熱帶溼潤），南部屬熱帶','全部是沙漠','和莫斯科一樣'],a:1,w:'北迴歸線以北的北部屬於溫帶，以南的嘉義、高雄、屏東屬於熱帶。'},
     {q:'珊瑚為什麼會「白化」？',o:['被魚吃掉顏色','海水太熱，住在珊瑚裡的藻類離開了','太陽太大把珊瑚曬白','海水太冷'],a:1,w:'珊瑚的顏色和養分大多來自共生的藻類，海水太熱時藻類離開，珊瑚就變白、變虛弱。'},
     {q:'2025 年瑞士冰河崩塌埋住村莊，但大部分村民平安，是因為什麼？',o:['運氣好','科學家監測到山在移動，提早讓村民撤離','冰河會先發出警報聲','村民剛好去旅行'],a:1,w:'持續監測和提早撤離能救命，就像臺灣颱風、豪雨時山區的預防性撤離。'}],'✏️ 全球氣候事件小測驗');}
  if(p==='sr'){RealWx.init();}
@@ -3893,12 +3951,12 @@ function initPage(p){if(inited[p])return;inited[p]=1;
     {q:'恆春半島的落山風最常出現在什麼時候？',o:['夏天午後','颱風眼經過時','約 10 月到隔年 4 月東北季風強時','每天早上'],a:2,w:'東北季風翻過中央山脈南端較低的山頭，沿坡往下衝，形成強勁的落山風。'}],'✏️ 臺灣的風小測驗');}
  updateScore();
 }
-window.addEventListener('resize',()=>{Globe.resize();if(inited.sw)WindTW.resize();if(inited.sg)World.resize();if(inited.sm)Diary.draw();if(inited.sg)ClimZones.draw();if(inited.sc)CloudAtlas.redraw();});
+window.addEventListener('resize',()=>{Globe.resize();if(inited.sw)WindTW.resize();if(inited.sg)World.resize();if(inited.sm)Diary.draw();if(inited.s5){Stripes.draw();ClimZones.draw();}if(inited.sc)CloudAtlas.redraw();});
 let lastT=performance.now();
 function loop(now){const dt=Math.min(0.05,(now-lastT)/1000);lastT=now;const t=now/1000;
   try{
   if(current==='s0')Globe.frame(now);
-  if(current==='s1'){Water.step(dt);Water.draw(t);Cups.draw(dt);}
+  if(current==='s1'){Water.step(dt);Water.draw(t);Cups.draw(dt);AirCup.frame(t,dt);}
   if(current==='s2')Charts.frame(t);
   if(current==='s3')Fronts.frame(t,dt);
   if(current==='s4')Typhoon.frame(t,dt);
@@ -3906,12 +3964,22 @@ function loop(now){const dt=Math.min(0.05,(now-lastT)/1000);lastT=now;const t=no
   if(current==='sr')RealWx.frame(dt);
   if(current==='sg')World.frame(t,dt);
   if(current==='sw'){WindTW.frame(t,dt);SeaLand.frame(t,dt);}
-  if(current==='sc'){AirCup.frame(t,dt);Bottle.frame(t,dt);Rain3.frame(t,dt);CloudAtlas.frame(t,dt);HiLo.frame(t,dt);}
+  if(current==='sc'){Bottle.frame(t,dt);Rain3.frame(t,dt);CloudAtlas.frame(t,dt);HiLo.frame(t,dt);}
   if(current==='sd'){RainProb.frame(t,dt);Thunder.frame(t,dt);Shield.frame(t,dt);AirQ.frame(t,dt);}
   if(current==='sm'){Station.frame(t,dt);Beaufort.frame(t,dt);}
   }catch(e){console.error(e);}
   requestAnimationFrame(loop);}
 $$('.page').forEach(Subs.build);
+/* ---- 每頁開頭一句「這頁學什麼」、最後一句接到下一頁 ---- */
+$$('.page[data-intro]').forEach(sec=>{const nav=$(':scope>.subnav',sec);const p=el('p',{class:'pintro'},sec.dataset.intro);(nav||sec.firstElementChild).before(p);
+  const subs=$$(':scope>.sub',sec);let pg=subs.length?$('.subpager',subs.at(-1)):null;if(!pg){pg=el('div',{class:'subpager'});sec.appendChild(pg);}
+  const nb=$(`#nav button[data-p="${sec.id}"]`).nextElementSibling,box=el('div',{class:'bridge'});box.appendChild(el('span',{},sec.dataset.bridge));
+  if(nb&&nb.dataset.p!=='st')box.appendChild(el('button',{class:'btn alt',type:'button',onclick:()=>show(nb.dataset.p)},`下一頁：${nb.textContent.trim()} ▶`));
+  pg.after(box);});
+/* ---- 跨頁連結：data-goto="頁:元素id" ---- */
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-goto]');if(!b)return;const [p,id]=b.dataset.goto.split(':');show(p);
+  const t=id&&document.getElementById(id);if(t)setTimeout(()=>Subs.reveal(t),60);});
+Gloss.init($('#glChips'));
 $$('img[data-sym]').forEach(i=>i.src=symImg(i.dataset.sym));
 initPage('s0');requestAnimationFrame(loop);
 

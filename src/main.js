@@ -41,12 +41,19 @@ function initPage(p){if(inited[p])return;inited[p]=1;
      else if(s===-1)ch.show([{i:'🌤️',t:'太陽直射南半球'},{i:'🌡️',t:'北半球變冷',d:'down'},{i:'🥶',t:'大陸冷氣團變強',d:'up'},{i:'❄️',t:'冷鋒、寒流南下臺灣'}],'冬天');
      else ch.show([{i:'🌸',t:'太陽直射赤道附近'},{i:'⚖️',t:'南北半球冷熱差不多'},{i:'🌦️',t:'冷暖空氣交替，天氣多變'}],'春天、秋天');});}
  if(p==='s1'){const ch=makeChain($('#wChain'));Water.init($('#wCv'),ch,$('#wInfo'));Cups.init($('#cupCv'));Water.setMode('cloud');
+   AirCup.init($('#cdCv'),makeChain($('#cdChain')));$('#cdT').oninput=e=>AirCup.setT(+e.target.value);$('#cdV').oninput=e=>AirCup.setV(+e.target.value);
+   $$('#cdScen .chip').forEach(b=>b.onclick=()=>AirCup.setScen(b.dataset.k));
+   $$('#cupHum .chip').forEach(b=>b.onclick=()=>Cups.setHum(b.dataset.h));Cups.setHum('mid');
+   $$('#cupPred .chip').forEach(b=>b.onclick=()=>{$$('.chip',b.parentElement).forEach(x=>x.classList.toggle('on',x===b));});
    $('#wT').oninput=e=>{Water.setT(+e.target.value);Water.updLabels();};$('#wSun').oninput=e=>{Water.sun=+e.target.value;Water.updLabels();};$('#wWind').oninput=e=>{Water.wind=+e.target.value;Water.updLabels();};
    $$('#wModes .chip').forEach(b=>b.onclick=()=>Water.setMode(b.dataset.m));$('#cupGo').onclick=()=>Cups.start();Water.updLabels();G.on(()=>Water.updLabels());
    makeQuiz($('#q1'),'q1',[
     {q:'清晨到山上露營，發現草葉上有許多小水珠，這最可能是什麼？',o:['霧','露','霜','雪'],a:1,w:'夜晚氣溫下降，水蒸氣遇到較冷的草葉凝結成小水滴，就是露。'},
     {q:'雨和雪最主要的差別是什麼？',o:['形成的位置不同','掉落到地面時的形態不同','顏色不同','形成的季節不同'],a:1,w:'雨和雪都從雲中掉落，差別在落到地面時是液態的水還是固態的冰晶。'},
     {q:'下列關於水循環的說法，哪一個正確？',o:['地下水不屬於水循環','植物會把水分蒸散到空氣中','霜是液態的水','雲只由水蒸氣組成，看不見'],a:1,w:'植物會蒸散水分；地下水也是水循環的一部分；霜是固態；雲是小水滴或冰晶。'},
+    {q:'冰飲料的杯子外面出現很多小水珠，這些水是從哪裡來的？',o:['杯子裡的飲料滲出來','空氣裡的水蒸氣遇到冰冷的杯子凝結','冰塊融化流出來','杯子在流汗'],a:1,w:'杯子旁邊的空氣被冷卻，裝不下的水蒸氣就凝結在杯子外面。'},
+    {q:'氣溫下降時，空氣最多能裝的水蒸氣會怎麼變？',o:['變多','變少','不會改變','變成零'],a:1,w:'溫度越低，空氣能裝的水蒸氣越少，所以晚上、清晨或高山上容易凝結。'},
+    {q:'相對溼度 100% 是什麼意思？',o:['空氣裡全部都是水','空氣裝滿了水蒸氣，再冷一點就會凝結','一定正在下大雨','氣溫是 100℃'],a:1,w:'相對溼度是「裝了幾成滿」，100% 就是裝滿了，常常有霧或正在下雨。'},
     {q:'鋼杯實驗中，加了冰塊和食鹽的丙杯，杯外出現白色固體，它像哪一種天氣現象？',o:['露','霧','霜','雨'],a:2,w:'杯壁低於 0℃，水蒸氣直接變成冰晶附著，就像霜的形成。'}]);}
  if(p==='s2'){const ch=makeChain($('#cChain'));Charts.init($('#cCv'),ch,$('#cInfo'));
    $$('#cScen .chip').forEach(b=>b.onclick=()=>Charts.setScen(b.dataset.s));$$('#cView .chip').forEach(b=>b.onclick=()=>Charts.setView(b.dataset.v));
@@ -112,24 +119,23 @@ function initPage(p){if(inited[p])return;inited[p]=1;
    $$('#s5 .chip[data-set]').forEach(b=>b.onclick=()=>Climate.setCo2(+b.dataset.set,+b.dataset.set===280?'回到過去：二氧化碳':'二氧化碳'));
    $('#kT').onchange=$('#kC').onchange=()=>Climate.drawGlobal();$('#kRain').oninput=e=>Climate.rainGauge(+e.target.value);Climate.rainGauge(120);$$('#s5 .chip[data-r]').forEach(b=>b.onclick=()=>{$('#kRain').value=b.dataset.r;Climate.rainGauge(+b.dataset.r);});
    const co2b=()=>{$('#kCo2b').value=G.co2;$('#kCo2bv').textContent=`${Math.round(G.co2)} ppm`;};$('#kCo2b').oninput=e=>Climate.setCo2(+e.target.value);G.on(co2b);co2b();
+   Stripes.init($('#gsCv'));ClimZones.init($('#czMap'),$('#czGraph'));
    Climate.updImpacts();setTimeout(()=>{Climate.drawGlobal();Climate.drawTaiwan();},50);
    window.addEventListener('resize',()=>{if(current==='s5'){Climate.drawGlobal();Climate.drawTaiwan();Climate.updImpacts();}});
    makeQuiz($('#q5'),'q5',[
     {q:'「天氣」和「氣候」有什麼不同？',o:['兩個意思完全一樣','天氣是短時間的大氣變化；氣候是長時間天氣的平均狀態和趨勢','天氣只看溫度，氣候只看雨量','氣候是每天的天氣預報'],a:1,w:'天氣看短時間，氣候看很長時間的平均和趨勢。'},
+    {q:'看「暖化條紋」，到 2025 年為止，全球有紀錄以來最熱的是哪一年？',o:['1880 年','1998 年','2016 年','2024 年'],a:3,w:'2024 年是有紀錄以來最熱的一年，也是第一次整年比工業革命前高出超過 1.5℃。'},
+    {q:'開羅一年只下約 25 毫米的雨，屬於哪一種氣候帶？',o:['熱帶','乾燥帶（沙漠）','溫帶','寒帶'],a:1,w:'雨量非常少的地方是乾燥帶，北非的撒哈拉沙漠就在這裡。'},
+    {q:'北迴歸線通過臺灣，臺灣的氣候屬於哪裡？',o:['全部是寒帶','北部屬溫帶（副熱帶溼潤），南部屬熱帶','全部是沙漠','和莫斯科一樣'],a:1,w:'北迴歸線以北的北部屬於溫帶，以南的嘉義、高雄、屏東屬於熱帶。'},
     {q:'下列哪一種氣體「不是」溫室氣體？',o:['二氧化碳','水蒸氣','甲烷','氧氣'],a:3,w:'二氧化碳、水蒸氣、甲烷都能吸收熱能，氧氣不是溫室氣體。'},
     {q:'觀察這一百多年的圖表，全球平均氣溫和二氧化碳濃度有什麼關係？',o:['二氧化碳增加，氣溫也跟著上升','二氧化碳增加，氣溫下降','兩者都沒有改變','氣溫上升讓二氧化碳消失'],a:0,w:'兩條線都一起往上升，科學家發現氣候變遷和溫室氣體增加有關。'},
     {q:'在臺灣，24 小時內累積雨量超過多少毫米，稱為豪雨？',o:['50 毫米','80 毫米','200 毫米','1000 毫米'],a:2,w:'24 小時累積 200 毫米以上（或 3 小時 100 毫米以上）稱為豪雨。'},
     {q:'下列哪一種做法，對減少碳足跡比較有幫助？',o:['多吃牛肉','使用一次性餐具','多搭乘大眾運輸工具','把冷氣開到最冷'],a:2,w:'搭大眾運輸能減少燃燒化石燃料產生的二氧化碳。'}]);}
- if(p==='sc'){AirCup.init($('#cdCv'),makeChain($('#cdChain')));$('#cdT').oninput=e=>AirCup.setT(+e.target.value);$('#cdV').oninput=e=>AirCup.setV(+e.target.value);
-   $$('#cdScen .chip').forEach(b=>b.onclick=()=>AirCup.setScen(b.dataset.k));
-   Bottle.init($('#btCv'));$('#btPump').onclick=()=>Bottle.pump();$('#btOpen').onclick=()=>Bottle.release();$('#btSmoke').onclick=()=>Bottle.toggleSmoke();$('#btReset').onclick=()=>Bottle.reset();
+ if(p==='sc'){Bottle.init($('#btCv'));$('#btPump').onclick=()=>Bottle.pump();$('#btOpen').onclick=()=>Bottle.release();$('#btSmoke').onclick=()=>Bottle.toggleSmoke();$('#btReset').onclick=()=>Bottle.reset();
    Rain3.init($('#rnCv'),makeChain($('#rnChain')));$$('#rnModes .chip').forEach(b=>b.onclick=()=>Rain3.set(b.dataset.m));
    CloudAtlas.init($('#caCv'),$('#caAmtCv'));$('#caPlay').onclick=()=>CloudAtlas.play();$('#caAmt').oninput=e=>CloudAtlas.setAmt(+e.target.value);
    HiLo.init($('#hlCv'),makeChain($('#hlChain')));$$('#hlView .chip').forEach(b=>b.onclick=()=>HiLo.set(b.dataset.v));
    makeQuiz($('#qc'),'qc',[
-    {q:'冰飲料的杯子外面出現很多小水珠，這些水是從哪裡來的？',o:['杯子裡的飲料滲出來','空氣裡的水蒸氣遇到冰冷的杯子凝結','冰塊融化流出來','杯子在流汗'],a:1,w:'杯子旁邊的空氣被冷卻，裝不下的水蒸氣就凝結在杯子外面。'},
-    {q:'氣溫下降時，空氣最多能裝的水蒸氣會怎麼變？',o:['變多','變少','不會改變','變成零'],a:1,w:'溫度越低，空氣能裝的水蒸氣越少，所以晚上、清晨或高山上容易凝結。'},
-    {q:'相對溼度 100% 是什麼意思？',o:['空氣裡全部都是水','空氣裝滿了水蒸氣，再冷一點就會凝結','一定正在下大雨','氣溫是 100℃'],a:1,w:'相對溼度是「裝了幾成滿」，100% 就是裝滿了，常常有霧或正在下雨。'},
     {q:'寶特瓶打氣後一打開瓶蓋，瓶子裡突然變白，主要原因是什麼？',o:['空氣一下子膨脹、溫度下降，水蒸氣凝結','瓶子破了','打氣把白色的灰塵打進去','瓶子裡的水沸騰了'],a:0,w:'空氣膨脹會變冷，冷到露點以下水蒸氣就凝結成小水滴，就像空氣上升到高空膨脹變冷形成雲。'},
     {q:'夏天早上晴朗炎熱，下午突然打雷下大雨，這是哪一種雨？',o:['對流雨','地形雨','鋒面雨','颱風雨'],a:0,w:'太陽把地面曬熱，熱空氣上升形成積雨雲，就是對流雨（午後雷陣雨）。'},
     {q:'冬天吹東北季風時，基隆常常下雨，臺中卻是晴天，為什麼？',o:['基隆比較靠近赤道','基隆在山的迎風面，空氣被山抬升形成地形雨','臺中有比較多工廠','臺中比較高'],a:1,w:'風被山擋住往上爬，在迎風面變冷下雨；翻過山的背風面就乾燥晴朗。'},
@@ -157,16 +163,13 @@ function initPage(p){if(inited[p])return;inited[p]=1;
     {q:'避雷針的作用是什麼？',o:['把閃電吸走變成電力使用','讓閃電打在針上，把電安全導進地下','讓雷聲變小','讓雨停下來'],a:1,w:'避雷針讓閃電打在針上，電流沿著導線流進地下，保護房子。'},
     {q:'公園裡的「滯洪池」可以減少哪一種災害？',o:['強風','淹水','閃電','地震'],a:1,w:'大雨時先把雨水存在滯洪池，街道和房子就比較不會淹水。'},
     {q:'為什麼臺灣夏天的空氣品質通常比冬天好？',o:['夏天工廠都放假','夏天吹來海上乾淨的空氣，雷陣雨也把懸浮微粒洗掉','夏天沒有汽機車','夏天的空氣比較重'],a:1,w:'冬天東北季風帶來境外污染，風弱時污染又容易累積；夏天西南風和雨水讓空氣變乾淨。'}],'✏️ 預報與防災小測驗');}
- if(p==='sg'){World.init();ClimZones.init($('#czMap'),$('#czGraph'));
+ if(p==='sg'){World.init();
    makeQuiz($('#qg'),'qg',[
-    {q:'看「暖化條紋」，到 2025 年為止，全球有紀錄以來最熱的是哪一年？',o:['1880 年','1998 年','2016 年','2024 年'],a:3,w:'2024 年是有紀錄以來最熱的一年，也是第一次整年比工業革命前高出超過 1.5℃。'},
     {q:'2024 年杜拜一天下了約 160 毫米的雨，為什麼淹得那麼嚴重？',o:['因為 160 毫米是臺灣的超大豪雨','杜拜平常一年只下約 100 毫米，排水系統不是為大雨設計的','因為杜拜在海底','因為下的是冰雹'],a:1,w:'160 毫米在臺灣只是大雨等級，但杜拜很少下雨，一天就下了一年半的雨量，排水來不及。'},
     {q:'「聖嬰現象」是怎麼發生的？',o:['北極的冰全部融化','赤道太平洋的信風變弱，溫暖的海水往東流','月亮離地球太近','臺灣的颱風太多'],a:1,w:'信風變弱，原本堆在印尼附近的溫暖海水往東流回來，下雨的地方也跟著往東移。'},
     {q:'聖嬰年時，下列哪一個地方比較容易發生乾旱、野火？',o:['印尼和澳洲','秘魯沿海','美國南部','東非'],a:0,w:'暖水和雨雲往東移，印尼、澳洲一帶就少雨，容易乾旱和野火。'},
     {q:'2025 年颶風梅莉莎一天多就變成最強的五級，最主要的原因是什麼？',o:['加勒比海的海水特別熱','颶風碰到高山','冬天的冷氣團','月亮的引力'],a:0,w:'海水越熱，提供颶風（颱風）越多能量，就越容易快速增強，和颱風頁的實驗一樣。'},
     {q:'2025 年洛杉磯大火時，從山上往下衝、又乾又熱的聖塔安娜風，很像臺灣的哪一種風？',o:['海風','焚風','梅雨','東北季風帶來的雨'],a:1,w:'空氣從山上往下衝會變熱、變乾，和臺灣的焚風、落山風很像。'},
-    {q:'開羅一年只下約 25 毫米的雨，屬於哪一種氣候帶？',o:['熱帶','乾燥帶（沙漠）','溫帶','寒帶'],a:1,w:'雨量非常少的地方是乾燥帶，北非的撒哈拉沙漠就在這裡。'},
-    {q:'北迴歸線通過臺灣，臺灣的氣候屬於哪裡？',o:['全部是寒帶','北部屬溫帶（副熱帶溼潤），南部屬熱帶','全部是沙漠','和莫斯科一樣'],a:1,w:'北迴歸線以北的北部屬於溫帶，以南的嘉義、高雄、屏東屬於熱帶。'},
     {q:'珊瑚為什麼會「白化」？',o:['被魚吃掉顏色','海水太熱，住在珊瑚裡的藻類離開了','太陽太大把珊瑚曬白','海水太冷'],a:1,w:'珊瑚的顏色和養分大多來自共生的藻類，海水太熱時藻類離開，珊瑚就變白、變虛弱。'},
     {q:'2025 年瑞士冰河崩塌埋住村莊，但大部分村民平安，是因為什麼？',o:['運氣好','科學家監測到山在移動，提早讓村民撤離','冰河會先發出警報聲','村民剛好去旅行'],a:1,w:'持續監測和提早撤離能救命，就像臺灣颱風、豪雨時山區的預防性撤離。'}],'✏️ 全球氣候事件小測驗');}
  if(p==='sr'){RealWx.init();}
@@ -181,12 +184,12 @@ function initPage(p){if(inited[p])return;inited[p]=1;
     {q:'恆春半島的落山風最常出現在什麼時候？',o:['夏天午後','颱風眼經過時','約 10 月到隔年 4 月東北季風強時','每天早上'],a:2,w:'東北季風翻過中央山脈南端較低的山頭，沿坡往下衝，形成強勁的落山風。'}],'✏️ 臺灣的風小測驗');}
  updateScore();
 }
-window.addEventListener('resize',()=>{Globe.resize();if(inited.sw)WindTW.resize();if(inited.sg)World.resize();if(inited.sm)Diary.draw();if(inited.sg)ClimZones.draw();if(inited.sc)CloudAtlas.redraw();});
+window.addEventListener('resize',()=>{Globe.resize();if(inited.sw)WindTW.resize();if(inited.sg)World.resize();if(inited.sm)Diary.draw();if(inited.s5){Stripes.draw();ClimZones.draw();}if(inited.sc)CloudAtlas.redraw();});
 let lastT=performance.now();
 function loop(now){const dt=Math.min(0.05,(now-lastT)/1000);lastT=now;const t=now/1000;
   try{
   if(current==='s0')Globe.frame(now);
-  if(current==='s1'){Water.step(dt);Water.draw(t);Cups.draw(dt);}
+  if(current==='s1'){Water.step(dt);Water.draw(t);Cups.draw(dt);AirCup.frame(t,dt);}
   if(current==='s2')Charts.frame(t);
   if(current==='s3')Fronts.frame(t,dt);
   if(current==='s4')Typhoon.frame(t,dt);
@@ -194,11 +197,21 @@ function loop(now){const dt=Math.min(0.05,(now-lastT)/1000);lastT=now;const t=no
   if(current==='sr')RealWx.frame(dt);
   if(current==='sg')World.frame(t,dt);
   if(current==='sw'){WindTW.frame(t,dt);SeaLand.frame(t,dt);}
-  if(current==='sc'){AirCup.frame(t,dt);Bottle.frame(t,dt);Rain3.frame(t,dt);CloudAtlas.frame(t,dt);HiLo.frame(t,dt);}
+  if(current==='sc'){Bottle.frame(t,dt);Rain3.frame(t,dt);CloudAtlas.frame(t,dt);HiLo.frame(t,dt);}
   if(current==='sd'){RainProb.frame(t,dt);Thunder.frame(t,dt);Shield.frame(t,dt);AirQ.frame(t,dt);}
   if(current==='sm'){Station.frame(t,dt);Beaufort.frame(t,dt);}
   }catch(e){console.error(e);}
   requestAnimationFrame(loop);}
 $$('.page').forEach(Subs.build);
+/* ---- 每頁開頭一句「這頁學什麼」、最後一句接到下一頁 ---- */
+$$('.page[data-intro]').forEach(sec=>{const nav=$(':scope>.subnav',sec);const p=el('p',{class:'pintro'},sec.dataset.intro);(nav||sec.firstElementChild).before(p);
+  const subs=$$(':scope>.sub',sec);let pg=subs.length?$('.subpager',subs.at(-1)):null;if(!pg){pg=el('div',{class:'subpager'});sec.appendChild(pg);}
+  const nb=$(`#nav button[data-p="${sec.id}"]`).nextElementSibling,box=el('div',{class:'bridge'});box.appendChild(el('span',{},sec.dataset.bridge));
+  if(nb&&nb.dataset.p!=='st')box.appendChild(el('button',{class:'btn alt',type:'button',onclick:()=>show(nb.dataset.p)},`下一頁：${nb.textContent.trim()} ▶`));
+  pg.after(box);});
+/* ---- 跨頁連結：data-goto="頁:元素id" ---- */
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-goto]');if(!b)return;const [p,id]=b.dataset.goto.split(':');show(p);
+  const t=id&&document.getElementById(id);if(t)setTimeout(()=>Subs.reveal(t),60);});
+Gloss.init($('#glChips'));
 $$('img[data-sym]').forEach(i=>i.src=symImg(i.dataset.sym));
 initPage('s0');requestAnimationFrame(loop);

@@ -102,6 +102,10 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
 .subpager{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px;flex-wrap:wrap}
 .subpager .btn{max-width:100%}
 .subh{margin:0 0 10px;font-size:19px}
+.cupgrid{grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);align-items:start}@media (max-width:980px){.cupgrid{grid-template-columns:1fr}}
+.pintro{margin:0 0 10px;font-size:16px;color:var(--ink2)}
+.bridge{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:14px;padding:10px 14px;border-radius:14px;background:rgba(232,89,12,.08);border:1px dashed var(--accent2)}
+@media (max-width:600px){.bridge .btn{width:100%}}
 .sub>.quiz{margin-top:0}.sub>.quiz>.qtoggle{display:none}.sub>.quiz .qbody{display:block}
 @media (max-width:1100px){
  .subnav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;border:0;box-shadow:0 1px 4px rgba(0,0,0,.1);margin-bottom:8px}
@@ -227,14 +231,14 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
  <div class="hrow"><h1>🌏 探索天氣的變化 <small>互動地球實驗室｜六年級上學期 自然 第一單元</small></h1>
  <div class="gstat"><span id="gCo2" title="到氣候變遷頁調整">🏭 二氧化碳 420 ppm</span><span id="gTmp">🌡️ 全球平均 15.0℃</span><span id="scoreBadge"></span></div></div>
  <nav id="nav">
-  <button data-p="s0" class="on">🌍 地球</button><button data-p="s1">💧 水循環</button><button data-p="sc">☁️ 雲和雨</button><button data-p="s2">🛰️ 雲圖與天氣圖</button><button data-p="sr">📡 真實天氣</button><button data-p="sm">🌡️ 小小氣象站</button><button data-p="s3">🌬️ 氣團與鋒面</button><button data-p="s4">🌀 颱風</button><button data-p="sw">🏔️ 臺灣的風</button><button data-p="sd">⛑️ 預報與防災</button><button data-p="s5">🔥 氣候變遷</button><button data-p="sg">🗺️ 全球氣候事件</button><button data-p="st">👩‍🏫 老師看這裡</button>
+  <button data-p="s0" class="on">🌍 地球</button><button data-p="sm">🌡️ 小小氣象站</button><button data-p="s1">💧 水循環</button><button data-p="sc">☁️ 雲和雨</button><button data-p="s2">🛰️ 雲圖與天氣圖</button><button data-p="s3">🌬️ 氣團與鋒面</button><button data-p="s4">🌀 颱風</button><button data-p="sw">🏔️ 臺灣的風</button><button data-p="sr">📡 真實天氣</button><button data-p="sd">⛑️ 預報與防災</button><button data-p="s5">🔥 氣候變遷</button><button data-p="sg">🗺️ 全球氣候事件</button><button data-p="st">👩‍🏫 老師看這裡</button>
  </nav>
 </header>
 <button id="menuBtn">☰ 選單元</button>
 <div id="menuMask"><div id="menuCard"><h3>選擇單元</h3><div id="menuList"></div><button class="btn ghost" id="menuClose" style="width:100%">關閉</button></div></div>
 <main>
 <!-- ===== 0 地球 ===== -->
-<section class="page on" id="s0">
+<section class="page on" id="s0" data-intro="天氣發生在包住地球的大氣層裡。先轉轉地球，找到臺灣在哪裡。" data-bridge="下一頁：用氣象儀器量量看，今天的天氣是什麼樣子。">
  <div class="goal"><span>先認識舞台：<b>天氣發生在地球的大氣層裡</b>，而天氣變化的主角是 <b>水</b></span></div>
  <div class="grid">
   <div class="stage"><div class="globe-host" id="globeHost"><div class="hint"><span class="m-only">🖱️ 拖曳旋轉地球｜滾輪放大縮小</span><span class="t-only">👆 單指拖曳旋轉地球｜兩指開合放大縮小</span></div></div></div>
@@ -256,7 +260,7 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
 </section>
 
 <!-- ===== 1 水循環 ===== -->
-<section class="page" id="s1">
+<section class="page" id="s1" data-intro="水在海洋、天空、陸地之間不停旅行。看看水蒸氣怎麼變成雲、露和霜。" data-bridge="知道水蒸氣遇冷會凝結以後，下一頁看看雲是怎麼做出來的，又怎麼變成雨。">
  <div class="goal"><span>學習目標 <b>A</b>：了解水循環</span><span>雲、霧、露、霜、雨、雪、雹是怎麼形成的</span></div>
  <div class="sub" data-sub="💧 水的旅行"><div class="grid">
   <div><div class="stage"><canvas id="wCv"></canvas></div>
@@ -274,14 +278,6 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
    <div class="card"><h4>🌊 海洋是地球的冷暖氣機</h4><p>海洋面積很大，吸收了大部分的太陽熱能。海水溫度變化比陸地小，所以海洋能<b>調節氣溫</b>。</p></div>
   </div>
  </div></div><!--/sub-->
- <div class="sub" data-sub="🧪 鋼杯實驗"><div class="card"><h3>🧪 鋼杯實驗：露和霜</h3><p>三個鋼杯都裝常溫水。乙杯加冰塊，丙杯加冰塊和食鹽。杯子外面會出現什麼？</p><canvas id="cupCv" style="width:100%;max-width:900px;display:block;margin:0 auto;aspect-ratio:600/250"></canvas><button class="btn" id="cupGo">▶ 開始實驗</button></div></div><!--/sub-->
- <div class="sub" data-sub="✏️ 小測驗"><div id="q1"></div></div><!--/sub-->
-
-</section>
-
-<!-- ===== 雲和雨 ===== -->
-<section class="page" id="sc">
- <div class="goal"><span><b>延伸</b> 雲、霧、露是怎麼來的：空氣裝不下水蒸氣</span><span><b>延伸</b> 寶特瓶做雲</span><span><b>延伸</b> 臺灣的三種雨</span></div>
  <div class="sub" data-sub="🥛 空氣的水杯"><div class="grid">
   <div class="stage"><canvas id="cdCv"></canvas></div>
   <div class="panel">
@@ -293,10 +289,34 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
     <div class="chips" id="cdScen"><button class="chip" data-k="cup">🥤 冰飲料杯</button><button class="chip" data-k="dew">🌿 清晨的露水</button><button class="chip" data-k="fog">🌫️ 冬天清晨的霧</button><button class="chip" data-k="mirror">🪞 浴室鏡子起霧</button><button class="chip" data-k="mountain">⛰️ 空氣爬上山</button><button class="chip on" data-k="free">🧪 自由實驗</button></div>
     <div class="data" style="margin-top:8px"><div><span>這個溫度最多能裝</span><b id="cdCap"></b></div><div><span>相對溼度（裝了幾成滿）</span><b id="cdRH"></b></div><div><span>露點（冷到幾度會開始凝結）</span><b id="cdDP"></b></div><div><span>凝結成小水滴</span><b id="cdLiq"></b></div></div>
     <p id="cdSee" style="margin-top:8px"></p>
-    <p class="src">「公克」指每 1 立方公尺（大約一個大紙箱裝得下的 1000 公升）空氣裡的水蒸氣。</p></div>
+    <p class="src">小小氣象站的乾溼球溼度計量的，就是這個「裝了幾成滿」（相對溼度）。「公克」指每 1 立方公尺（大約一個大紙箱裝得下的 1000 公升）空氣裡的水蒸氣。</p></div>
   </div>
  </div>
  </div><!--/sub-->
+ <div class="sub" data-sub="🧪 鋼杯實驗"><div class="two cupgrid">
+  <div class="card"><h3>🧪 鋼杯實驗：露和霜</h3><p>三個鋼杯都裝常溫水（約 25℃）。乙杯加冰塊，丙杯加冰塊和食鹽。杯子外面會出現什麼？</p>
+   <canvas id="cupCv" style="width:100%;display:block;aspect-ratio:600/260"></canvas>
+   <p class="src">綠色虛線＝露點（杯壁冷到這裡以下，開始出現水珠）；藍色虛線＝0℃（再冷就結成霜）。</p></div>
+  <div class="panel">
+   <div class="card" data-nolean="1"><h3>① 先猜猜看</h3><div id="cupPred">
+    <div class="ctl" data-c="0" style="grid-template-columns:5.5em 1fr"><label>甲 常溫水</label><span class="chips"><button class="chip" data-v="none">沒變化</button><button class="chip" data-v="dew">小水珠</button><button class="chip" data-v="frost">白色的霜</button></span></div>
+    <div class="ctl" data-c="1" style="grid-template-columns:5.5em 1fr"><label>乙 加冰塊</label><span class="chips"><button class="chip" data-v="none">沒變化</button><button class="chip" data-v="dew">小水珠</button><button class="chip" data-v="frost">白色的霜</button></span></div>
+    <div class="ctl" data-c="2" style="grid-template-columns:5.5em 1fr"><label>丙 冰＋鹽</label><span class="chips"><button class="chip" data-v="none">沒變化</button><button class="chip" data-v="dew">小水珠</button><button class="chip" data-v="frost">白色的霜</button></span></div></div></div>
+   <div class="card" data-nolean="1"><h3>② 選今天的天氣，開始實驗</h3><div class="chips" id="cupHum"><button class="chip" data-h="dry">🏜️ 乾燥</button><button class="chip on" data-h="mid">⛅ 普通</button><button class="chip" data-h="wet">💦 潮溼</button></div>
+    <p id="cupDp" style="margin-top:6px"></p><button class="btn" id="cupGo">▶ 開始實驗</button><div id="cupRes" style="margin-top:6px"></div></div>
+   <div class="card"><h4>🧂 為什麼加鹽會更冷？</h4><p>冰融化時會從旁邊<b>吸走熱</b>。加了鹽，冰在 0℃ 以下也會一直融化、一直吸熱，所以杯子可以冷到<b>零下好幾度</b>。杯壁低於 0℃，空氣裡的水蒸氣就直接在杯外結成白白的<b>霜</b>。</p>
+    <p>🌿 生活中：晴朗夜晚草葉變冷，早上有<b>露</b>；寒流來時高山上的草葉低於 0℃，就結<b>霜</b>。</p>
+    <button class="btn small ghost" data-subgo="prev">◀ 回去看「空氣的水杯」</button></div>
+  </div>
+ </div></div><!--/sub-->
+ <div class="sub" data-sub="✏️ 小測驗"><div id="q1"></div></div><!--/sub-->
+
+</section>
+
+<!-- ===== 雲和雨 ===== -->
+<section class="page" id="sc" data-intro="空氣被抬上去、變冷，水蒸氣就凝結成雲。做一朵雲，認識各種雲和三種雨。" data-bridge="最後學到的 H 和 L，就是下一頁天氣圖上最重要的符號。">
+ <div class="goal"><span><b>延伸</b> 雲、霧、露是怎麼來的：空氣裝不下水蒸氣</span><span><b>延伸</b> 寶特瓶做雲</span><span><b>延伸</b> 臺灣的三種雨</span></div>
+ 
  <div class="sub" data-sub="🧴 寶特瓶做雲"><div class="card"><h3>🧴 寶特瓶做雲：把空氣壓緊再放開</h3>
   <div class="two"><canvas id="btCv"></canvas>
    <div><div class="chips"><button class="btn" id="btPump">🖐️ 打氣</button><button class="btn alt" id="btOpen">🔓 打開瓶蓋</button><button class="chip on" id="btSmoke">🌫️ 加一點線香的煙</button><button class="btn small ghost" id="btReset">↺ 重來</button></div>
@@ -304,23 +324,7 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
     <p class="src">真的做做看：寶特瓶裡倒一點點水搖一搖，請老師點線香讓一點煙進去，鎖上「汽水打氣蓋」打氣 20～30 下，再一口氣打開瓶蓋。韓國小學五年級的課本也有這個實驗。</p></div></div></div>
 
  </div><!--/sub-->
- <div class="sub" data-sub="🌧️ 三種雨"><h3 class="subh">🌧️ 臺灣的三種雨：都是「空氣被抬上去 → 變冷 → 凝結成雲」</h3>
- <div class="grid">
-  <div class="stage"><canvas id="rnCv"></canvas></div>
-  <div class="panel">
-   <div class="card"><h3>☁️ 誰把空氣抬上去？</h3><div class="chips" id="rnModes"><button class="chip" data-m="conv">☀️ 對流雨</button><button class="chip" data-m="oro">⛰️ 地形雨</button><button class="chip" data-m="front">🌬️ 鋒面雨</button></div></div>
-   <div id="rnChain"></div>
-   <div class="card" id="rnInfo" data-nolean="1"></div>
-  </div>
- </div>
- <div class="card" style="margin-top:12px" data-nolean="1"><h3>📋 三種雨比一比</h3><div class="dyscroll"><table class="mini" style="min-width:520px">
-  <tr><th></th><th>☀️ 對流雨</th><th>⛰️ 地形雨</th><th>🌬️ 鋒面雨</th></tr>
-  <tr><td><b>誰把空氣抬上去</b></td><td>太陽曬熱地面，熱空氣上升</td><td>風被山擋住，沿著山坡往上爬</td><td>冷空氣鑽到暖空氣下面</td></tr>
-  <tr><td><b>臺灣常見</b></td><td>夏天午後雷陣雨</td><td>冬天東北季風時的北部、東北部</td><td>5、6 月梅雨；冷鋒通過</td></tr>
-  <tr><td><b>雨的樣子</b></td><td>又急又大、常打雷，時間短、範圍小</td><td>迎風面下得久，背風面晴朗</td><td>範圍大，可能連續好幾天</td></tr></table></div>
-  <p class="src">英國的國中地理課也用這三種方式介紹降雨；颱風的雨則是很強的低氣壓把空氣一直往上抬，再加上地形雨。</p></div>
-
- </div><!--/sub-->
+ 
  <div class="sub" data-sub="☁️ 看雲猜天氣"><h3 class="subh">☁️ 看雲猜天氣：雲的「高度大樓」</h3>
  <div class="grid">
   <div class="stage"><canvas id="caCv"></canvas></div>
@@ -334,16 +338,45 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
  </div>
 
  </div><!--/sub-->
- <div class="sub" data-sub="⬇️⬆️ 高低氣壓"><h3 class="subh">⬇️ 高氣壓晴、⬆️ 低氣壓雨</h3>
+<div class="sub" data-sub="🌧️ 三種雨"><h3 class="subh">🌧️ 臺灣的三種雨：都是「空氣被抬上去 → 變冷 → 凝結成雲」</h3>
+ <div class="grid">
+  <div class="stage"><canvas id="rnCv"></canvas></div>
+  <div class="panel">
+   <div class="card"><h3>☁️ 誰把空氣抬上去？</h3><div class="chips" id="rnModes"><button class="chip" data-m="conv">☀️ 對流雨</button><button class="chip" data-m="oro">⛰️ 地形雨</button><button class="chip" data-m="front">🌬️ 鋒面雨</button></div></div>
+   <div id="rnChain"></div>
+   <div class="card" id="rnInfo" data-nolean="1"></div>
+  </div>
+ </div>
+ <div class="card" style="margin-top:12px" data-nolean="1"><h3>📋 三種雨比一比</h3><div class="dyscroll"><table class="mini" style="min-width:520px">
+  <tr><th></th><th>☀️ 對流雨</th><th>⛰️ 地形雨</th><th>🌬️ 鋒面雨</th></tr>
+  <tr><td><b>誰把空氣抬上去</b></td><td>太陽曬熱地面，熱空氣上升</td><td>風被山擋住，沿著山坡往上爬</td><td>冷空氣鑽到暖空氣下面</td></tr>
+  <tr><td><b>臺灣常見</b></td><td>夏天午後雷陣雨</td><td>冬天東北季風時的北部、東北部</td><td>5、6 月梅雨；冷鋒通過</td></tr>
+  <tr><td><b>雨的樣子</b></td><td>又急又大、常打雷，時間短、範圍小</td><td>迎風面下得久，背風面晴朗</td><td>範圍大，可能連續好幾天</td></tr></table></div>
+  <p class="src">鋒面雨的「鋒面」，之後在「🌬️ 氣團與鋒面」頁會仔細學。英國的國中地理課也用這三種方式介紹降雨；颱風的雨則是很強的低氣壓把空氣一直往上抬，再加上地形雨。</p></div>
+
+ </div><!--/sub-->
+ <div class="sub" data-sub="⬇️⬆️ 高低氣壓"><div class="card" style="margin-bottom:12px" data-nolean="1"><h3>🤔 先搞懂：氣壓是什麼？</h3>
+  <div class="two"><svg viewBox="0 0 400 200" role="img" aria-label="海邊頭上的空氣比山頂多，所以氣壓比較高" style="width:100%;max-width:440px;display:block;margin:0 auto">
+   <rect x="0" y="0" width="400" height="200" rx="10" fill="#dff0fb"/>
+   <g fill="#7fb7e6" opacity=".55"><rect x="50" y="30" width="70" height="142"/><rect x="270" y="30" width="70" height="62"/></g>
+   <path d="M180 172 L305 92 L340 120 L400 172 Z" fill="#8d9b5e"/><rect x="0" y="172" width="400" height="28" fill="#2f6fa8"/>
+   <circle cx="85" cy="166" r="6" fill="#d84315"/><circle cx="305" cy="86" r="6" fill="#d84315"/>
+   <text x="85" y="22" text-anchor="middle" font-size="13" fill="#10324f">頭上的空氣多</text><text x="305" y="22" text-anchor="middle" font-size="13" fill="#10324f">頭上的空氣少</text>
+   <text x="85" y="192" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">海邊 約 1013 百帕</text><text x="320" y="192" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">玉山頂 約 650 百帕</text></svg>
+   <div><p>空氣看不見，但它<b>有重量</b>。我們頭上有一大疊空氣一直壓下來，這個壓力就是<b>氣壓</b>，單位是<b>百帕</b>。</p>
+    <p>爬到高山上，頭上的空氣變少，氣壓就變低。</p>
+    <p>同樣在地面上，空氣<b>擠得比較多</b>的地方叫<b>高氣壓</b>（H），比較少的地方叫<b>低氣壓</b>（L）。空氣會從高氣壓往低氣壓跑，這就是<b>風</b>。</p>
+    <button class="btn small ghost" data-goto="sm:stCv">⏲️ 回小小氣象站看氣壓計</button></div></div></div>
+ <h3 class="subh">⬇️ 高氣壓晴、⬆️ 低氣壓雨</h3>
  <div class="grid">
   <div class="stage"><canvas id="hlCv"></canvas></div>
   <div class="panel">
    <div class="card"><div class="chips" id="hlView"><button class="chip on" data-v="side">從旁邊看</button><button class="chip" data-v="top">從上面看</button></div></div>
    <div id="hlChain"></div>
    <div class="card" data-nolean="1"><p>天氣圖上的 <b style="color:#1e5bd6">H</b> 和 <b style="color:#d32f2f">L</b> 為什麼一個晴、一個雨？</p>
-    <p><b>高氣壓</b>：空氣從高空<b>往下沉</b>，下沉時被壓縮、變暖，水蒸氣裝得下，雲就消失了，所以多半晴朗。</p>
+    <p><b>高氣壓</b>：空氣從高空<b>往下沉</b>，下沉時被壓縮、變暖（就像寶特瓶打氣時會變熱），水蒸氣裝得下，雲就消失了，所以多半晴朗。</p>
     <p><b>低氣壓</b>：四周的空氣往中間擠，只好<b>往上升</b>，升高變冷就凝結成雲、下雨。這也是「把空氣抬上去」的第四種方法；<b>颱風</b>就是非常強的低氣壓。</p>
-    <p class="src">從上面看（北半球）：高氣壓的風順時鐘往外吹，低氣壓的風逆時鐘往中心吹，和颱風頁學的「往右偏」是同一個原因。</p></div>
+    <p class="src">從上面看（北半球）：高氣壓的風順時鐘往外吹，低氣壓的風逆時鐘往中心吹，這是地球自轉造成的「往右偏」，之後在「🌀 颱風」頁會學到。</p></div>
   </div>
  </div>
  </div><!--/sub-->
@@ -352,7 +385,7 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
 </section>
 
 <!-- ===== 2 雲圖與天氣圖 ===== -->
-<section class="page" id="s2">
+<section class="page" id="s2" data-intro="從太空拍的衛星雲圖和氣象署畫的天氣圖，是預測天氣的兩大工具。" data-bridge="天氣圖上的冷鋒、暖鋒是怎麼來的？下一頁讓冷空氣和暖空氣比一比。">
  <div class="goal"><span><b>B</b> 衛星雲圖與地面天氣圖</span><span><b>C</b> 用雲層分布預測天氣</span><span><b>D</b> 用兩種圖認識鋒面</span><span><b>E</b> 天氣符號的意義</span></div>
  <div class="sub" data-sub="🛰️ 雲圖與天氣圖"><div class="grid">
   <div class="stage"><canvas id="cCv"></canvas></div>
@@ -376,7 +409,7 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
 </section>
 
 <!-- ===== 真實天氣 ===== -->
-<section class="page" id="sr">
+<section class="page" id="sr" data-intro="用中央氣象署真的衛星雲圖和天氣圖，找找看學過的符號、鋒面和颱風。" data-bridge="看得懂預報以後，下一頁學會用預報保護自己。">
  <div class="goal"><span><b>B</b> 真的衛星雲圖與地面天氣圖</span><span><b>C</b> 用雲層變化預測天氣</span><span><b>D、E</b> 在真實天氣圖上找符號和鋒面</span><span><b>I、J</b> 目前的颱風</span></div>
  <div class="chips" id="rMode" style="margin-bottom:8px"><button class="chip on" data-v="live">🌐 即時（需要網路）</button><button class="chip" data-v="arch">💾 本機存檔（不需網路）</button></div>
  <div id="rStatus" class="rstatus"></div>
@@ -419,7 +452,7 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
 </section>
 
 <!-- ===== 小小氣象站 ===== -->
-<section class="page" id="sm">
+<section class="page" id="sm" data-intro="氣象員怎麼知道今天幾度、多潮溼、風多大？認識氣象儀器，自己也能當小小氣象員。" data-bridge="量到的溼度、雨量都和「水」有關。下一頁看看水怎麼在地球上旅行。">
  <div class="goal"><span><b>延伸</b> 認識氣象儀器：怎麼量氣溫、溼度、雨量、風</span><span><b>延伸</b> 用蒲福風級估計風的大小</span><span><b>延伸</b> 記錄一週天氣，畫成圖表</span></div>
  <div class="sub" data-sub="🌡️ 氣象儀器"><div class="grid">
   <div class="stage"><canvas id="stCv"></canvas></div>
@@ -445,7 +478,7 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
 </section>
 
 <!-- ===== 3 氣團與鋒面 ===== -->
-<section class="page" id="s3">
+<section class="page" id="s3" data-intro="冷空氣和暖空氣碰在一起，交界的地方就是鋒面，常常帶來雲和雨。" data-bridge="夏天和秋天，臺灣最怕的天氣是颱風。下一頁來認識它。">
  <div class="goal"><span><b>F</b> 冷、暖氣團與鋒面種類</span><span><b>G</b> 冷鋒過境的天氣</span><span><b>H</b> 滯留鋒徘徊的天氣</span></div>
  <div class="sub" data-sub="🌬️ 氣團與鋒面"><div class="grid">
   <div><div class="stage"><canvas id="fCv"></canvas></div>
@@ -469,7 +502,7 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
 </section>
 
 <!-- ===== 4 颱風 ===== -->
-<section class="page" id="s4">
+<section class="page" id="s4" data-intro="颱風是非常強的低氣壓。看懂它在雲圖、天氣圖上的樣子和它走的路線。" data-bridge="颱風的風碰到臺灣的高山會改變。下一頁看看海、陸地和高山怎麼改變臺灣的風。">
  <div class="goal"><span><b>I</b> 從雲圖與天氣圖認識颱風特徵</span><span><b>J</b> 從行進路線圖了解路線與強度變化</span></div>
  <div class="sub" data-sub="🌀 颱風路徑與實驗室"><div class="grid">
   <div class="stage"><canvas id="tCv"></canvas></div>
@@ -492,21 +525,7 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
   </div>
  </div>
  </div><!--/sub-->
- <div class="sub" data-sub="🔄 為什麼逆時鐘轉"><div class="card" id="tSpinCard" data-nolean="1"><h3>🌀 颱風的風為什麼是逆時鐘轉？（跟薔琵打轉有什麼關係？）</h3>
-  <div class="chips" id="tSpinTabs"><button class="chip" data-t="b1">① 往低壓擠</button><button class="chip" data-t="b2">② 地球自轉往右偏</button><button class="chip" data-t="b3">③ 逆時鐘漩渦</button><button class="chip" data-t="a">🎠 旋轉圓盤丟球</button><button class="chip" data-t="c">🧭 拖動颱風看臺灣的風</button></div>
-  <canvas id="tSpinCv" style="width:100%;display:block;border-radius:10px;margin-top:8px"></canvas>
-  <div class="chips"><button class="btn small ghost" id="tSpinHemi" data-for="b2 b3 a">🌏 切換：南半球</button><button class="btn small" id="tSpinFour" data-for="a">🎯 從四個方向一起丟</button><label class="chip" data-for="a"><input type="checkbox" id="tSpinRot" checked> 圓盤會轉</label><button class="btn small ghost" id="tSpinClear" data-for="a">🧽 擦掉</button><button class="btn small" id="tSpinChampi" data-for="c">📍 放到薔琵 10/23 晚上的位置</button></div>
-  <div id="tSpinStat"></div><div id="tSpinChain" style="margin-top:8px"></div><div id="tSpinTxt"></div>
-  <p class="src">「往右偏」就是科氏力（地球自轉造成的偏向），圖中的偏轉和風場都是簡化示意。</p></div>
- </div><!--/sub-->
- <div class="sub" data-sub="⛰️ 背風低壓與焚風"><div class="card" id="tLeeCard" data-nolean="1"><h3>⛰️ 背風低壓是怎麼來的？（薔琵為什麼會打轉、臺東為什麼半夜 39℃）</h3>
-  <div class="chips" id="tLeeSteps"><button class="chip" data-s="1">① 颱風帶來西風</button><button class="chip" data-s="2">② 爬山變冷下雨</button><button class="chip" data-s="3">③ 下山變熱：焚風</button><button class="chip" data-s="4">④ 背風低壓拉住颱風</button></div>
-  <canvas id="tLeeCv" style="width:100%;aspect-ratio:800/300;display:block;border-radius:10px;margin-top:8px"></canvas>
-  <div id="tLeeChain" style="margin-top:8px"></div><div id="tLeeTxt"></div>
-  <div class="chips"><button class="btn small" id="tLeeAuto">▶ 自動播放四個步驟</button><button class="btn small ghost" id="tLeeSpin">🌀 颱風的風為什麼逆時鐘轉？</button><button class="btn small ghost" id="tLeeGo3D">🏔️ 到「臺灣的風」看 3D 焚風</button></div>
-  <p class="src">資料來源：中央氣象署、氣象專家鄭明典與吳聖宇（聯合報、中時新聞網 2026/10/23～24 報導）。溫度變化為簡化示意。</p></div>
- </div><!--/sub-->
- <div class="sub" data-sub="📏 強度分級"><div class="card"><h4>颱風的強度分級與符號（看近中心最大風速）</h4>
+<div class="sub" data-sub="📏 強度分級"><div class="card"><h4>颱風的強度分級與符號（看近中心最大風速）</h4>
     <table class="mini tyt"><tr><th>符號</th><th>強度</th><th>近中心最大風速</th><th>像什麼感覺？</th></tr>
     <tr><td><img data-sym="td" alt="熱帶性低氣壓符號"></td><td style="color:#8e24aa"><b>熱帶性低氣壓</b></td><td>每秒 17.1 公尺以下<br><small>（每小時 61 公里以下，7 級風以下）</small></td><td>大樹整棵搖晃，逆風走路很吃力，傘撐不太住。</td></tr>
     <tr><td><img data-sym="ts" alt="輕度颱風符號"></td><td style="color:#1e5bd6"><b>輕度颱風</b></td><td>每秒 17.2～32.6 公尺<br><small>（每小時約 62～117 公里，8～11 級風）</small></td><td>風的速度和<b>高速公路上的汽車</b>差不多。樹枝會被折斷，人很難站穩往前走。</td></tr>
@@ -516,13 +535,35 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
     <p>颱風生成在<b>溫暖的熱帶海洋</b>上，由熱帶性低氣壓發展而來。中心叫<b>颱風眼</b>，颱風眼經過的地方通常無風無雨，但不是每個颱風都有明顯的颱風眼。</p>
     <p>颱風常在<b>夏、秋兩季</b>侵襲臺灣。路徑和強度可以預測，做好防颱準備就能減少災害；颱風帶來的雨也是臺灣重要的水源。</p></div>
  </div><!--/sub-->
+ <div class="sub" data-sub="⭐ 挑戰：為什麼逆時鐘轉"><div class="card" id="tSpinCard" data-nolean="1"><h3>🌀 颱風的風為什麼是逆時鐘轉？（跟薔琵打轉有什麼關係？）</h3>
+  <div class="chips" id="tSpinTabs"><button class="chip" data-t="b1">① 往低壓擠</button><button class="chip" data-t="b2">② 地球自轉往右偏</button><button class="chip" data-t="b3">③ 逆時鐘漩渦</button><button class="chip" data-t="a">🎠 旋轉圓盤丟球</button><button class="chip" data-t="c">🧭 拖動颱風看臺灣的風</button></div>
+  <canvas id="tSpinCv" style="width:100%;display:block;border-radius:10px;margin-top:8px"></canvas>
+  <div class="chips"><button class="btn small ghost" id="tSpinHemi" data-for="b2 b3 a">🌏 切換：南半球</button><button class="btn small" id="tSpinFour" data-for="a">🎯 從四個方向一起丟</button><label class="chip" data-for="a"><input type="checkbox" id="tSpinRot" checked> 圓盤會轉</label><button class="btn small ghost" id="tSpinClear" data-for="a">🧽 擦掉</button><button class="btn small" id="tSpinChampi" data-for="c">📍 放到薔琵 10/23 晚上的位置</button></div>
+  <div id="tSpinStat"></div><div id="tSpinChain" style="margin-top:8px"></div><div id="tSpinTxt"></div>
+  <p class="src">「往右偏」就是科氏力（地球自轉造成的偏向），圖中的偏轉和風場都是簡化示意。</p></div>
+ </div><!--/sub-->
+ <div class="sub" data-sub="⭐ 挑戰：背風低壓"><div class="card" id="tLeeCard" data-nolean="1"><h3>⛰️ 背風低壓是怎麼來的？（薔琵為什麼會打轉、臺東為什麼半夜 39℃）</h3>
+  <div class="chips" id="tLeeSteps"><button class="chip" data-s="1">① 颱風帶來西風</button><button class="chip" data-s="2">② 爬山變冷下雨</button><button class="chip" data-s="3">③ 下山變熱：焚風</button><button class="chip" data-s="4">④ 背風低壓拉住颱風</button></div>
+  <canvas id="tLeeCv" style="width:100%;aspect-ratio:800/300;display:block;border-radius:10px;margin-top:8px"></canvas>
+  <div id="tLeeChain" style="margin-top:8px"></div><div id="tLeeTxt"></div>
+  <div class="chips"><button class="btn small" id="tLeeAuto">▶ 自動播放四個步驟</button><button class="btn small ghost" id="tLeeSpin">🌀 颱風的風為什麼逆時鐘轉？</button><button class="btn small ghost" id="tLeeGo3D">🏔️ 到「臺灣的風」看 3D 焚風</button></div>
+  <p class="src">資料來源：中央氣象署、氣象專家鄭明典與吳聖宇（聯合報、中時新聞網 2026/10/23～24 報導）。溫度變化為簡化示意。</p></div>
+ </div><!--/sub-->
+ 
  <div class="sub" data-sub="✏️ 小測驗"><div id="q4"></div></div><!--/sub-->
 
 </section>
 
 <!-- ===== 臺灣的風 ===== -->
-<section class="page" id="sw">
+<section class="page" id="sw" data-intro="海和陸地熱得快慢不一樣，就會吹風；臺灣的高山又讓各地的風很不一樣。" data-bridge="學完雲、鋒面、颱風和風，下一頁打開真的衛星雲圖和天氣圖，自己當預報員。">
  <div class="goal"><span>季風的成因與影響</span><span>臺灣的地方風：九降風、落山風、焚風</span><span>熱對流、海陸風、山谷風</span><span>地形造成的天氣差異</span></div>
+ <div class="sub" data-sub="🏖️ 海風和陸風"><div class="card" data-nolean="1"><h3>🏖️ 海風和陸風：沙子和水，誰比較快變熱？</h3>
+  <div class="two"><canvas id="slCv"></canvas>
+   <div><div class="ctl"><label>時間</label><input type="range" id="slH" min="0" max="23" step="1" value="14"><output id="slHv"></output></div>
+    <button class="btn small" id="slPlay">⏸ 停止</button><p id="slSay" style="margin-top:8px"></p>
+    <p>這就是「💧 水循環」說的<b>海洋是地球的冷暖氣機</b>。把這個道理放大到一整年：冬天大陸冷得快、夏天大陸熱得快，就吹起<b>季風</b>，下一個小主題來看看。</p>
+    <p class="src">韓國小學五年級的實驗：把沙子和水放在太陽下（或燈下），每隔一段時間量溫度。沙子熱得快、也冷得快；水熱得慢、冷得也慢。在透明箱子裡放線香，就能看到煙從涼的那邊流向熱的那邊。</p></div></div></div>
+ </div><!--/sub-->
  <div class="sub" data-sub="🏔️ 季風與地方風"><div class="grid">
   <div>
    <div class="stage"><div id="wtHost" class="wt-host"><div class="hint"><span class="m-only">🖱️ 拖曳旋轉｜滾輪放大縮小｜按住 Shift 拖曳可平移</span><span class="t-only">👆 單指拖曳旋轉｜兩指開合放大縮小</span></div></div><canvas id="wtCause" style="display:none;aspect-ratio:800/560"></canvas></div>
@@ -539,18 +580,13 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
   </div>
  </div>
  </div><!--/sub-->
- <div class="sub" data-sub="🏖️ 海風和陸風"><div class="card" data-nolean="1"><h3>🏖️ 海風和陸風：沙子和水，誰比較快變熱？</h3>
-  <div class="two"><canvas id="slCv"></canvas>
-   <div><div class="ctl"><label>時間</label><input type="range" id="slH" min="0" max="23" step="1" value="14"><output id="slHv"></output></div>
-    <button class="btn small" id="slPlay">⏸ 停止</button><p id="slSay" style="margin-top:8px"></p>
-    <p class="src">韓國小學五年級的實驗：把沙子和水放在太陽下（或燈下），每隔一段時間量溫度。沙子熱得快、也冷得快；水熱得慢、冷得也慢。在透明箱子裡放線香，就能看到煙從涼的那邊流向熱的那邊。</p></div></div></div>
- </div><!--/sub-->
+ 
  <div class="sub" data-sub="✏️ 小測驗"><div id="qw"></div></div><!--/sub-->
 
 </section>
 
 <!-- ===== 預報與防災 ===== -->
-<section class="page" id="sd">
+<section class="page" id="sd" data-intro="降雨機率怎麼看？打雷時怎麼躲？颱風來了怎麼準備？把天氣知識用在生活裡。" data-bridge="如果地球越來越熱，天氣會變得更極端嗎？下一頁看看氣候變遷。">
  <div class="goal"><span><b>延伸</b> 看懂降雨機率</span><span><b>延伸</b> 雷雨安全：閃電離我多遠</span><span><b>延伸</b> 防災設計</span><span><b>延伸</b> 空氣品質與風</span></div>
  <div class="sub" data-sub="☔ 降雨機率"><div class="card" data-nolean="1"><h3>☔ 降雨機率 70% 是什麼意思？</h3>
   <div class="ctl"><label>降雨機率</label><input type="range" id="rpP" min="0" max="100" step="10" value="70"><output id="rpPv"></output></div>
@@ -593,9 +629,13 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
 </section>
 
 <!-- ===== 5 氣候變遷 ===== -->
-<section class="page" id="s5">
+<section class="page" id="s5" data-intro="天氣是每天的變化，氣候是很多年的平均。看看地球的氣候正在怎麼改變。" data-bridge="下一頁到世界各地，看看最近幾年發生了哪些極端天氣。">
  <div class="goal"><span><b>K</b> 察覺氣候變遷的趨勢</span><span><b>L</b> 臺灣的極端天氣</span><span><b>M</b> 氣候變遷的影響與危機</span><span><b>N</b> 二氧化碳與全球氣溫的關係</span></div>
- <div class="sub" data-sub="📈 氣溫越來越高"><div class="card" style="margin-bottom:12px"><p class="bigq">天氣和氣候有什麼不同？</p><p><b>天氣</b>是短時間內大氣的變化（今天下雨、明天放晴）；<b>氣候</b>是很長一段時間天氣的<b>平均狀態和趨勢</b>（例如臺灣夏天通常又熱又潮溼）。</p></div>
+ <div class="sub" data-sub="📈 氣溫越來越高"><div class="card" style="margin-bottom:12px"><h3>🌡️ 地球的「暖化條紋」：一條代表一年</h3><canvas id="gsCv"></canvas>
+  <p id="gsRead"></p>
+  <p>藍色是比較涼的年，紅色是比較熱的年。越右邊越紅：<b>2024 年</b>是有紀錄以來全球最熱的一年，也是第一次整年比<button class="gterm" data-g="工業革命前">工業革命前</button>高出超過 <button class="gterm" data-g="1.5℃">1.5℃</button>；2023、2025 年也都是前三熱。<span class="m-only">把滑鼠移到條紋上</span><span class="t-only">用手指點條紋</span>看看每一年。</p>
+  <p class="src">資料：美國航太總署（全球年平均氣溫）；2024 年 1.55℃ 為世界氣象組織公布值。</p></div>
+ <div class="card" style="margin-bottom:12px"><p class="bigq">天氣和氣候有什麼不同？</p><p><b>天氣</b>是短時間內大氣的變化（今天下雨、明天放晴）；<b>氣候</b>是很長一段時間天氣的<b>平均狀態和趨勢</b>（例如臺灣夏天通常又熱又潮溼）。</p></div>
  <div class="two">
   <div class="card"><h3>📈 臺灣的年平均氣溫越來越高</h3><canvas id="twCv" class="chartcv"></canvas>
    <p>紅色虛線是長期變化的<b>趨勢示意</b>；紅點是中央氣象署公布的紀錄：<b>2024 年全臺平均 24.97℃</b>，是 1897 年有紀錄以來最熱的一年，第二熱是 2020 年（24.91℃）。灰色虛線是百年平均 23.31℃。</p>
@@ -604,6 +644,11 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
    <div class="chips"><label><input type="checkbox" id="kT" checked> 全球平均氣溫</label><label><input type="checkbox" id="kC" checked> 二氧化碳濃度</label></div>
    <p id="kRead"></p><p class="src">資料：美國航太總署（全球氣溫，以 1951–1980 平均約 14℃ 換算）；美國海洋暨大氣總署夏威夷觀測站（二氧化碳，1959 年起），1959 年以前為南極冰芯約略值。</p></div>
  </div>
+ </div><!--/sub-->
+ <div class="sub" data-sub="🌍 世界氣候帶"><div class="card" data-nolean="1"><h3>🌍 世界氣候帶：地球上哪裡熱、哪裡乾？</h3>
+  <div class="mapscroll"><canvas id="czMap"></canvas></div><div class="legend" id="czLegend"></div>
+  <div class="two" style="margin-top:10px"><canvas id="czGraph"></canvas><div><p>點地圖上的城市，或按下面的按鈕，看看那裡一年的氣溫和雨量，和臺北比一比。</p><div class="chips" id="czCities"></div><p id="czSay" style="margin-top:8px"></p></div></div>
+  <p class="src"><span class="t-only">👉 地圖可以左右滑動。</span>氣候帶是依柯本氣候分類簡化的示意圖（高山等細節省略）；城市資料為各國氣象機構 30 年平均的約略值。美國三年級、英國國中地理都有「世界各地的氣候」單元。</p></div>
  </div><!--/sub-->
  <div class="sub" data-sub="🌫️ 溫室效應"><div class="grid">
   <div><div class="stage"><canvas id="ghCv" style="aspect-ratio:2/1"></canvas></div>
@@ -661,15 +706,11 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
 
 <!-- ===== 老師 ===== -->
 <!-- ===== 全球氣候事件 ===== -->
-<section class="page" id="sg">
+<section class="page" id="sg" data-intro="2023～2026 年，世界各地發生了哪些極端天氣？它們和全球暖化、聖嬰現象有什麼關係？" data-bridge="恭喜你走完整個單元！回頭看看：哪一頁的知識，幫你看懂了這些新聞？">
  <div class="goal"><span><b>延伸</b> 世界各地近三年有名的氣候事件</span><span><b>延伸</b> 找原因：全球暖化與聖嬰現象</span><span><b>延伸</b> 和臺灣比一比</span></div>
- <div class="sub" data-sub="🌡️ 暖化條紋"><div class="card" style="margin-bottom:12px"><h3>🌡️ 地球的「暖化條紋」：一條代表一年</h3><canvas id="gsCv"></canvas>
-  <p id="gsRead"></p>
-  <p>藍色是比較涼的年，紅色是比較熱的年。越右邊越紅：<b>2024 年</b>是有紀錄以來全球最熱的一年，也是第一次整年比<button class="gterm" data-g="工業革命前">工業革命前</button>高出超過 <button class="gterm" data-g="1.5℃">1.5℃</button>；2023、2025 年也都是前三熱。<span class="m-only">把滑鼠移到條紋上</span><span class="t-only">用手指點條紋</span>看看每一年。</p>
-  <p class="src">資料：美國航太總署（全球年平均氣溫）；2024 年 1.55℃ 為世界氣象組織公布值。</p></div>
- <div class="card" style="margin-bottom:12px"><h3>📖 名詞小辭典 <small class="src">點一下名詞看解釋；事件卡裡藍色虛線的字也可以點</small></h3><div class="chips" id="glChips"></div></div>
- </div><!--/sub-->
- <div class="sub" data-sub="🗺️ 世界氣候地圖"><div class="grid">
+ 
+ <div class="sub" data-sub="🗺️ 世界氣候地圖"><div class="card" style="margin-bottom:12px"><h3>📖 名詞小辭典 <small class="src">點一下名詞看解釋；事件卡裡藍色虛線的字也可以點</small></h3><div class="chips" id="glChips"></div></div>
+ <div class="grid">
   <div class="stage"><div class="globe-host" id="wgHost"><div class="wpins"></div><div class="hint"><span class="m-only">🖱️ 拖曳旋轉｜滾輪縮放｜點圖示看事件</span><span class="t-only">👆 拖曳旋轉｜兩指縮放｜點圖示看事件</span></div></div></div>
   <div class="panel">
    <div class="card"><h3>🗺️ 世界氣候地圖（2023～2026）</h3>
@@ -730,44 +771,41 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
    <p class="src">「常見」表示比較容易發生，不是每一次都一樣。資料：中央氣象署聖嬰與反聖嬰說明。</p></div>
  </div>
  </div><!--/sub-->
- <div class="sub" data-sub="🌍 世界氣候帶"><div class="card" data-nolean="1"><h3>🌍 世界氣候帶：地球上哪裡熱、哪裡乾？</h3>
-  <div class="mapscroll"><canvas id="czMap"></canvas></div><div class="legend" id="czLegend"></div>
-  <div class="two" style="margin-top:10px"><canvas id="czGraph"></canvas><div><p>點地圖上的城市，或按下面的按鈕，看看那裡一年的氣溫和雨量，和臺北比一比。</p><div class="chips" id="czCities"></div><p id="czSay" style="margin-top:8px"></p></div></div>
-  <p class="src"><span class="t-only">👉 地圖可以左右滑動。</span>氣候帶是依柯本氣候分類簡化的示意圖（高山等細節省略）；城市資料為各國氣象機構 30 年平均的約略值。美國三年級、英國國中地理都有「世界各地的氣候」單元。</p></div>
- </div><!--/sub-->
+ 
  <div class="sub" data-sub="✏️ 小測驗"><div id="qg"></div></div><!--/sub-->
 
 </section>
 <section class="page teacher" id="st">
  <div class="card"><h3>👩‍🏫 教學對應表（康軒 115 學年度 六上 自然 第一單元「探索天氣的變化」）</h3>
  <table><tr><th>學習目標</th><th>對應頁面</th><th>建議操作</th></tr>
- <tr><td>A 了解水循環</td><td>💧 水循環</td><td>先按「雲」看完整循環；調高氣溫看連鎖反應；點「露」「霜」後做鋼杯實驗（對應課本 1-1 活動）。</td></tr>
- <tr><td>延伸：雲、霧、露的成因；三種雨</td><td>☁️ 雲和雨</td><td>「空氣的水杯」：先拖氣溫滑桿，看杯子（空氣能裝的水蒸氣）變大變小，再按 5 個生活例子，看氣溫降到露點時凝結；「寶特瓶做雲」可先在網頁上預測，再實際做（需要打氣瓶蓋、線香）；「臺灣的三種雨」切換對流雨、地形雨、鋒面雨，共同點都是空氣被抬升、變冷、凝結。「看雲猜天氣」點十種雲看高度與天氣提示，「猜猜我是誰」依題目點出雲，雲量滑桿對照晴、陰；「高氣壓晴、低氣壓雨」可切換側面與俯視（北半球順／逆時鐘）。參考日本中學「霧や雲の発生」、韓國小五「날씨와 우리 생활」、英國 KS3「Types of rainfall」。</td></tr>
+ <tr><td>延伸：氣象觀測與記錄</td><td>🌡️ 小小氣象站</td><td>點校園裡的百葉箱（會打開）、溫度計、乾溼球溼度計（可拉滑桿算相對溼度）、雨量筒（對照臺灣雨量分級）、風向計（可選 8 個風向）、風速計、氣壓計，每個都有「自己做做看」；蒲福風級 0～17 級動畫（樹、旗子、煙、撐傘、海浪），和颱風等級對照；「天氣日記」記錄一週，自動畫出氣溫折線和雨量長條，偵測到氣溫驟降又吹北風時會提示可能是冷鋒，可下載成圖片交作業（資料只存在該台電腦的瀏覽器）。參考日本中學校園連續觀測、美國 NGSS 三年級用圖表整理天氣、英國 KS3 天氣日記。</td></tr>
+ <tr><td>A 了解水循環</td><td>💧 水循環</td><td>先按「雲」看完整循環；調高氣溫看連鎖反應；接著看「空氣的水杯」理解露點；再做「鋼杯實驗」（對應課本 1-1 活動）：先讓學生猜三杯會怎樣，選乾燥／普通／潮溼的天氣，看杯壁溫度降到綠色露點線出現水珠、降到 0℃ 以下結霜；甲杯是對照組，說明水珠來自空氣。</td></tr>
+ <tr><td>延伸：雲、霧、露的成因；三種雨</td><td>💧 水循環「空氣的水杯」、☁️ 雲和雨</td><td>「空氣的水杯」（在水循環頁）：先拖氣溫滑桿，看杯子（空氣能裝的水蒸氣）變大變小，再按 5 個生活例子，看氣溫降到露點時凝結；「寶特瓶做雲」可先在網頁上預測，再實際做（需要打氣瓶蓋、線香）；「臺灣的三種雨」切換對流雨、地形雨、鋒面雨，共同點都是空氣被抬升、變冷、凝結。「看雲猜天氣」點十種雲看高度與天氣提示，「猜猜我是誰」依題目點出雲，雲量滑桿對照晴、陰；「高氣壓晴、低氣壓雨」可切換側面與俯視（北半球順／逆時鐘）。參考日本中學「霧や雲の発生」、韓國小五「날씨와 우리 생활」、英國 KS3「Types of rainfall」。</td></tr>
  <tr><td>B 衛星雲圖與地面天氣圖</td><td>🛰️ 雲圖與天氣圖</td><td>切換三種檢視；滑鼠移到地圖上（平板：點一下地圖）讀氣壓與雲量。</td></tr>
  <tr><td>C 用雲層分布與變化預測天氣</td><td>🛰️ 活動①、③</td><td>拖動日期滑桿（2/27→2/28）；「預報員挑戰」改用臺灣附近的地圖，共 7 種臺灣常見天氣（東北季風、冷鋒、梅雨、颱風兩種位置、西南氣流、太平洋高壓），判斷 6 個城市，可分組比賽。</td></tr>
  <tr><td>D 用兩種圖認識天氣現象與鋒面</td><td>🛰️ 活動②</td><td>疊圖滑桿：鋒面位置＝雲帶位置。</td></tr>
  <tr><td>E 天氣圖符號</td><td>🛰️ 天氣符號圖鑑、天氣符號小測驗</td><td>逐一點選 H、L、等壓線、冷鋒、暖鋒、滯留鋒、囚錮鋒、颱風，地圖會閃爍標示；「天氣符號小測驗」12 題涵蓋全部天氣圖符號與 4 種颱風強度符號。</td></tr>
  <tr><td>B～E、I～J 真實資料</td><td>📡 真實天氣</td><td>需要網路。播放過去 2 天真實衛星雲圖、過去 3 天地面天氣圖與未來一週預測圖；依「觀察任務」讓學生先預測、隔天驗證；有颱風時顯示颱風消息與路徑潛勢圖。可用 單元一 資料夾的「真實天氣_立即存檔.bat」「真實天氣_設定每天自動存檔.bat」把圖存到電腦，之後切換「本機存檔」離線播放，並用「預測對答案」比較幾天前的預測與實際分析圖。</td></tr>
- <tr><td>延伸：氣象觀測與記錄</td><td>🌡️ 小小氣象站</td><td>點校園裡的百葉箱（會打開）、溫度計、乾溼球溼度計（可拉滑桿算相對溼度）、雨量筒（對照臺灣雨量分級）、風向計（可選 8 個風向）、風速計、氣壓計，每個都有「自己做做看」；蒲福風級 0～17 級動畫（樹、旗子、煙、撐傘、海浪），和颱風等級對照；「天氣日記」記錄一週，自動畫出氣溫折線和雨量長條，偵測到氣溫驟降又吹北風時會提示可能是冷鋒，可下載成圖片交作業（資料只存在該台電腦的瀏覽器）。參考日本中學校園連續觀測、美國 NGSS 三年級用圖表整理天氣、英國 KS3 天氣日記。</td></tr>
  <tr><td>F 冷、暖氣團與鋒面種類</td><td>🌬️ 氣團與鋒面</td><td>「自由實驗」拉動兩個氣團滑桿、拖曳地圖上的 H 和 L，觀察藍色（冷氣團）與橘色（暖氣團）範圍改變，鋒面就在兩色交界；按「重置」回到初始位置。</td></tr>
  <tr><td>G 冷鋒過境</td><td>🌬️ 情境「冷鋒過境」</td><td>播放後比較測站氣溫；對照課本第 29 頁表格。</td></tr>
  <tr><td>H 滯留鋒徘徊</td><td>🌬️ 情境「梅雨滯留鋒」</td><td>播放 3 天，觀察累積雨量。</td></tr>
  <tr><td>I 颱風特徵</td><td>🌀 颱風</td><td>切換雲圖（螺旋雲團、颱風眼）與天氣圖（密集等壓線）。</td></tr>
  <tr><td>J 颱風路線與強度</td><td>🌀 楊柳颱風重播、颱風實驗室</td><td>重播課本的楊柳颱風；實驗室改變海水溫度與太平洋高氣壓，預測路線。</td></tr>
  <tr><td>延伸：季風與地方風</td><td>🏔️ 臺灣的風</td><td>用真實海拔資料的 3D 臺灣，配合風向動畫與側面圖：季風成因、東北季風、西南季風、九降風、落山風、焚風、午後雷陣雨、海陸風、山谷風、狹管效應、冬季空氣品質、臺北盆地悶熱。</td></tr>
- <tr><td>延伸：海陸風</td><td>🏔️ 臺灣的風（頁面下方）</td><td>「沙子和水，誰比較快變熱？」：拖時間滑桿或播放一整天，看沙灘與海水溫度曲線和海風、陸風的轉換，可搭配韓國小五的沙與水加熱實驗。</td></tr>
+ <tr><td>延伸：海陸風</td><td>🏔️ 臺灣的風「海風和陸風」（第一個小主題，先學一天的變化，再學一整年的季風）</td><td>「沙子和水，誰比較快變熱？」：拖時間滑桿或播放一整天，看沙灘與海水溫度曲線和海風、陸風的轉換，可搭配韓國小五的沙與水加熱實驗。</td></tr>
  <tr><td>延伸：預報與防災</td><td>⛑️ 預報與防災</td><td>「降雨機率」拉滑桿後模擬 100 天，討論 70% 的意思（氣象署定義：12 小時內下 0.1 毫米以上）；「閃電離我多遠」看到閃電開始計時、聽到雷聲按鈕，秒數 × 340 公尺，搭配 30-30 安全守則（有聲音）；「防災小設計師」選避雷針、加固屋頂、防水閘門、清水溝、滯洪池，讓颱風來，比較保護了幾種危險；「空氣品質」切換 4 種天氣狀況，看境外污染、沙塵、本地污染被風帶到哪裡（數值為示意）。</td></tr>
- <tr><td>K 氣候變遷趨勢</td><td>🔥 氣候變遷</td><td>讀臺灣年均溫與全球氣溫圖。</td></tr>
+ <tr><td>K 氣候變遷趨勢</td><td>🔥 氣候變遷</td><td>先看「暖化條紋」（一條代表一年），再讀臺灣年均溫與全球氣溫圖；接著用「世界氣候帶」說明什麼是氣候。</td></tr>
  <tr><td>L 臺灣極端天氣</td><td>🔥 事件卡、雨量等級計</td><td>討論百年大旱、2025 豪雨。</td></tr>
  <tr><td>M 影響與危機</td><td>🔥 影響示意、地球頁</td><td>調高二氧化碳，看影響等級、冰河，回地球頁看北極海冰。</td></tr>
- <tr><td>延伸：全球近年氣候事件</td><td>🗺️ 全球氣候事件</td><td>暖化條紋看 2023～2025 最熱的年；3D 地球上 15 個 2023～2026 年的事件，可依年份、類型篩選或「依時間順序看一遍」，每張卡片都有「和臺灣有什麼關係」；5 組前後對比圖（拖動中間的線）；名詞小辭典（點名詞看白話解釋）；「信風是什麼？」三步驟動畫（連結颱風頁的科氏力）；聖嬰實驗室拖動信風滑桿，看暖水、雲雨移動與全球乾溼變化。</td></tr>
- <tr><td>延伸：世界氣候帶</td><td>🗺️ 全球氣候事件（頁面下方）</td><td>簡化的世界氣候帶地圖（熱帶、乾燥帶、溫帶、冷帶、寒帶）；點 7 個城市看氣候圖（月均溫＋月雨量），自動疊上臺北的氣溫比較；北迴歸線通過臺灣，北部溫帶、南部熱帶。</td></tr>
+ <tr><td>延伸：全球近年氣候事件</td><td>🗺️ 全球氣候事件</td><td>3D 地球上 15 個 2023～2026 年的事件，可依年份、類型篩選或「依時間順序看一遍」，每張卡片都有「和臺灣有什麼關係」；5 組前後對比圖（拖動中間的線）；名詞小辭典（點名詞看白話解釋）；「信風是什麼？」三步驟動畫（連結颱風頁的科氏力）；聖嬰實驗室拖動信風滑桿，看暖水、雲雨移動與全球乾溼變化。</td></tr>
+ <tr><td>延伸：世界氣候帶</td><td>🔥 氣候變遷「世界氣候帶」</td><td>簡化的世界氣候帶地圖（熱帶、乾燥帶、溫帶、冷帶、寒帶）；點 7 個城市看氣候圖（月均溫＋月雨量），自動疊上臺北的氣溫比較；北迴歸線通過臺灣，北部溫帶、南部熱帶。</td></tr>
  <tr><td>N 二氧化碳與氣溫</td><td>🔥 雙軸圖、溫室效應動畫</td><td>滑鼠移到圖上（平板：點一下圖）比較兩條線；調整二氧化碳看溫度計。</td></tr></table></div>
+ <div class="card" style="margin-top:12px"><h3>🧭 頁面順序：由淺入深</h3><p>分頁依「觀察 → 水和雲雨 → 看懂天氣圖 → 天氣系統 → 生活應用 → 氣候」排列：🌍 地球、🌡️ 小小氣象站 → 💧 水循環、☁️ 雲和雨 → 🛰️ 雲圖與天氣圖 → 🌬️ 氣團與鋒面、🌀 颱風、🏔️ 臺灣的風 → 📡 真實天氣、⛑️ 預報與防災 → 🔥 氣候變遷、🗺️ 全球氣候事件。課本 A～N 的先後不變。每頁上方有一句「這頁學什麼」，最後一個小主題下方有接到下一頁的一句話和按鈕。颱風頁標「⭐ 挑戰」的兩個小主題是加深內容，可視班級程度選用。</p></div>
  <div class="card" style="margin-top:12px"><h3>📱 平板／iPad 操作提示</h3><ul>
   <li>螢幕寬度小於 1100 像素（平板、iPad、手機）時，上方的單元列會收成右下角的 <b>☰ 選單元</b> 按鈕，點一下會跳出大圖示的單元選單。</li>
   <li><b>圖固定在上方</b>：主畫面（地球、天氣圖、3D 臺灣…）會黏在螢幕上方，往下捲動調整滑桿時仍看得到畫面變化。橫式（橫著拿）時圖在左邊固定、操作區在右邊捲動。</li>
   <li><b>說明文字預設收合</b>：較長的說明只顯示前幾行，點一下卡片就展開，再點一下收合。</li>
-  <li><b>小測驗改成按鈕叫出</b>：每一頁最下方的「▶ 開始小測驗」按鈕按下去才會出現題目，可以留到最後再做。</li>
+  <li><b>小測驗是每頁的最後一個小主題</b>：上完前面的小主題再點「✏️ 小測驗」。</li>
   <li>按鈕、選項都放大到手指好按的尺寸；地圖上拖曳 H、L 或旋轉 3D 地球時不會誤捲動頁面。</li>
   <li>電腦（寬螢幕）維持原本的上方單元列、左右兩欄與展開的測驗，不受影響。</li></ul></div>
  <div class="card" style="margin-top:12px"><h3>🔗 跨頁「連環影響」</h3><p>氣候變遷頁的二氧化碳濃度是全站共用的：調高後，<b>水循環頁</b>的地面氣溫會加上暖化幅度（蒸發變多）、<b>颱風頁</b>的海水溫度會提高（颱風更容易增強）、<b>地球頁</b>的北極海冰會縮小。每一頁右側的「連鎖反應」條會依學生的操作，一步一步顯示因果關係。</p></div>

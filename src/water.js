@@ -177,24 +177,41 @@ const Water=(()=>{
 })();
 
 /* 鋼杯實驗：露與霜 */
-const Cups=(()=>{let cv,ctx,run=false,t=0;const cups=[{n:'甲：常溫水',goal:25},{n:'乙：加冰塊',goal:3},{n:'丙：冰塊＋食鹽',goal:-8}];let temps=[25,25,25];
+const Cups=(()=>{let cv,ctx,run=false,t=0,hum='mid',done=false;
+  // 三個杯子：甲是對照組（常溫水），乙加冰塊，丙加冰塊和食鹽（鹽讓冰在 0℃ 以下也會融化，融化時吸熱，杯子可以冷到 0℃ 以下）
+  const cups=[{n:'甲：常溫水',goal:25},{n:'乙：加冰塊',goal:3},{n:'丙：冰塊＋食鹽',goal:-8}];let temps=[25,25,25];
+  const HUM={dry:{n:'乾燥的天氣',rh:40},mid:{n:'普通的天氣',rh:60},wet:{n:'潮溼的天氣',rh:85}},AIR=25;
+  const dp=()=>dewPt(rhoSat(AIR)*HUM[hum].rh/100);
+  const state=T=>T<=0&&T<dp()?'frost':T<dp()?'dew':'none';
+  const SAY={none:'沒有變化',dew:'小水珠（像露）',frost:'白色的霜'};
   function init(c){cv=c;ctx=c.getContext('2d');}
-  function start(){run=true;t=0;temps=[25,25,25];}
-  function draw(dt){fitCanvas(cv);const W=cv.width,H=cv.height;ctx.clearRect(0,0,W,H);const s=W/600;ctx.save();ctx.scale(s,s);
-    if(run){t+=dt;temps=temps.map((v,i)=>v+(cups[i].goal-v)*dt*0.18);}
-    cups.forEach((c,i)=>{const x=40+i*190,y=40;
+  function start(){run=true;done=false;t=0;temps=[25,25,25];$('#cupRes').innerHTML='<p class="src">⏳ 觀察中……杯子慢慢變冷，注意溫度計上的<b>露點線</b>。</p>';}
+  function setHum(k){hum=k;$$('#cupHum .chip').forEach(b=>b.classList.toggle('on',b.dataset.h===k));
+    $('#cupDp').innerHTML=`氣溫 ${AIR}℃、相對溼度 ${HUM[k].rh}%：這時空氣的<b>露點約 ${dp().toFixed(0)}℃</b>。杯壁冷到露點以下，貼著杯子的空氣就裝不下水蒸氣了。`;
+    if(run)start();}
+  function result(){done=true;const pred=$$('#cupPred [data-c]').map(r=>{const on=r.querySelector('.chip.on');return on?on.dataset.v:null;});
+    const rows=cups.map((c,i)=>{const r=state(temps[i]),g=pred[i];return `<li><b>${c.n}</b>：${SAY[r]}${g?(g===r?' ✅ 猜對了':` ❌ 你猜「${SAY[g]}」`):''}</li>`;}).join('');
+    $('#cupRes').innerHTML=`<ul style="margin:4px 0;padding-left:20px">${rows}</ul><p>甲杯是<b>對照組</b>：杯子和空氣一樣溫暖，什麼都沒有。所以乙、丙杯外面的水，不是從杯子裡滲出來的，而是<b>杯子外面空氣裡的水蒸氣</b>遇冷凝結的。</p>`
+      +(hum==='dry'?'<p>空氣很乾燥時露點比較低，杯子要冷很多才會出現水珠。換成「潮溼的天氣」再做一次，比比看。</p>':'');}
+  function draw(dt){if(!cv)return;if(run){t+=dt;temps=temps.map((v,i)=>v+(cups[i].goal-v)*dt*0.18);if(!done&&t>14)result();} // 畫布捲到畫面外時實驗照樣進行，只是不重畫
+    if(!OnScreen(cv))return;fitCanvas(cv);const W=cv.width,s=W/600;ctx.clearRect(0,0,W,cv.height);ctx.save();ctx.scale(s,s);
+    const ink=getComputedStyle(document.body).getPropertyValue('--ink')||'#222',d=dp(),narrow=cv.clientWidth<560; // 手機上字有最小 12px，省略小標籤
+    const ty=(y,v)=>y+146-clamp((v+15)/45,0,1)*140;
+    cups.forEach((c,i)=>{const x=40+i*190,y=24,T=temps[i],st=state(T);
       ctx.fillStyle='#cfd8dc';ctx.strokeStyle='#78909c';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+120,y);ctx.lineTo(x+108,y+150);ctx.lineTo(x+12,y+150);ctx.closePath();ctx.fill();ctx.stroke();
       ctx.fillStyle='rgba(120,180,230,.6)';ctx.fillRect(x+10,y+30,100,115);
       if(i>0&&run){for(let k=0;k<5;k++){ctx.fillStyle='rgba(230,245,255,.9)';ctx.fillRect(x+20+k*16,y+34+(k%2)*14,12,12);}}
       if(i===2&&run){ctx.fillStyle='#fff';for(let k=0;k<12;k++)ctx.fillRect(x+20+(k*23)%80,y+60+(k*17)%60,2,2);}
-      const T=temps[i];
-      // 杯壁外側
-      if(T<12&&T>0){for(let k=0;k<14;k++){ctx.fillStyle='rgba(180,220,255,.95)';ctx.beginPath();ctx.arc(x+4+((k*37)%112),y+20+((k*53)%120),3.5,0,7);ctx.fill();}}
-      if(T<=0){ctx.fillStyle='rgba(255,255,255,.9)';for(let k=0;k<60;k++){ctx.fillRect(x+4+((k*37)%112),y+10+((k*53)%135),3,3);}}
-      // 溫度計
+      // 杯壁外側：低於露點出現水珠，低於 0℃ 變成霜
+      if(st==='dew'){for(let k=0;k<14;k++){ctx.fillStyle='rgba(180,220,255,.95)';ctx.beginPath();ctx.arc(x+4+((k*37)%112),y+20+((k*53)%120),3.5,0,7);ctx.fill();}}
+      if(st==='frost'){ctx.fillStyle='rgba(255,255,255,.9)';for(let k=0;k<60;k++){ctx.fillRect(x+4+((k*37)%112),y+10+((k*53)%135),3,3);}}
+      // 溫度計＋露點線、0℃ 線
       ctx.fillStyle='#fff';ctx.strokeStyle='#555';ctx.lineWidth=2;roundRect(ctx,x+128,y,16,150,8);ctx.fill();ctx.stroke();
       const h=clamp((T+15)/45,0,1)*140;ctx.fillStyle=T<=0?'#1e88e5':'#e53935';ctx.fillRect(x+132,y+146-h,8,h);
-      ctx.fillStyle=getComputedStyle(document.body).getPropertyValue('--ink')||'#222';ctx.font='bold 18px sans-serif';ctx.fillText(`${T.toFixed(1)}℃`,x+20,y+180);ctx.font='16px sans-serif';ctx.fillText(c.n,x+5,y+205);
-      const res=!run||t<3?'':T<=0?'杯外有白色固體（像霜）':T<12?'杯外有小水滴（像露）':'沒有變化';ctx.fillStyle='#e65100';ctx.fillText(res,x-5,y+228);
+      ctx.setLineDash([4,3]);ctx.lineWidth=2;ctx.strokeStyle='#2e7d32';ctx.beginPath();ctx.moveTo(x+122,ty(y,d));ctx.lineTo(x+152,ty(y,d));ctx.stroke();
+      ctx.strokeStyle='#1e88e5';ctx.beginPath();ctx.moveTo(x+122,ty(y,0));ctx.lineTo(x+152,ty(y,0));ctx.stroke();ctx.setLineDash([]);
+      if(!narrow){ctx.font='12px sans-serif';ctx.textAlign='left';ctx.fillStyle='#2e7d32';ctx.fillText('露點',x+154,ty(y,d)+4);ctx.fillStyle='#1e88e5';ctx.fillText('0℃',x+154,ty(y,0)+4);}
+      ctx.fillStyle=ink;ctx.font='bold 18px sans-serif';ctx.fillText(`${T.toFixed(1)}℃`,x+20,y+176);ctx.font='16px sans-serif';ctx.fillText(c.n,x+5,y+200);
+      const res=!run||t<3?'':narrow?{none:'沒變化',dew:'小水珠',frost:'霜'}[st]:'杯外：'+SAY[st];ctx.fillStyle='#e65100';ctx.fillText(res,x-5,y+224);
     });ctx.restore();}
-  return {init,start,draw};})();
+  return {init,start,draw,setHum};})();

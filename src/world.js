@@ -385,7 +385,7 @@ const Gloss=(()=>{let tip;
     tip.style.left=clamp(r.left+r.width/2-w/2,12,innerWidth-w-12)+'px';const h=tip.offsetHeight;tip.style.top=(r.bottom+8+h<innerHeight?r.bottom+8:Math.max(8,r.top-h-8))+'px';}
   function init(box){tip=el('div',{id:'glTip'});document.body.appendChild(tip);
     Object.keys(GLOSS).forEach(k=>box.appendChild(el('button',{class:'chip gterm-chip','data-g':k},k)));
-    document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#sg [data-g]');if(b){show(b);e.stopPropagation();return;}if(!e.target.closest('#glTip'))tip.classList.remove('on');},true);
+    document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#sg [data-g], #s5 [data-g]');if(b){show(b);e.stopPropagation();return;}if(!e.target.closest('#glTip'))tip.classList.remove('on');},true);
     window.addEventListener('scroll',()=>tip.classList.remove('on'),{passive:true});}
   return {init,wrap};
 })();
@@ -412,7 +412,7 @@ const World=(()=>{
   function stopTour(){if(tour){clearInterval(tour);tour=null;$('#wgTour').textContent='▶ 依時間順序看一遍';}}
   function init(){chain=makeChain($('#wgChain'));
     chain.show([{i:'🏭',t:'溫室氣體增加',d:'up'},{i:'🌡️',t:'全球變暖',d:'up'},{i:'🌍',t:'各地的極端天氣更常見',d:'up'}],'為什麼世界各地都出現極端天氣？');
-    WorldGlobe.init($('#wgHost'),pick);Stripes.init($('#gsCv'));
+    WorldGlobe.init($('#wgHost'),pick);
     const tb=$('#wgTypes');Object.entries(EV_TYPES).forEach(([k,T])=>{const b=el('button',{class:'chip tchip on',style:`--c:${T.c}`},`${T.i} ${T.n}`);
       b.onclick=()=>{if(types.has(k)&&types.size===Object.keys(EV_TYPES).length){types=new Set([k]);}else if(types.has(k)){types.delete(k);if(!types.size)types=new Set(Object.keys(EV_TYPES));}else types.add(k);
         $$('.tchip',tb).forEach((x,i)=>x.classList.toggle('on',types.has(Object.keys(EV_TYPES)[i])));apply();};tb.appendChild(b);});
@@ -422,11 +422,11 @@ const World=(()=>{
     $('#wgReset').onclick=()=>{stopTour();sel=null;WorldGlobe.mark(null);WorldGlobe.reset();card(null);};
     card(null);apply();
     $$('.bacv').forEach(c=>BeforeAfter.add(c,c.dataset.k));
-    Enso.init($('#enCv'),makeChain($('#enChain')),$('#enMap'));Gloss.init($('#glChips'));
+    Enso.init($('#enCv'),makeChain($('#enChain')),$('#enMap'));
     TradeWind.init($('#twdCv'));$$('#twdSteps .chip').forEach(b=>b.onclick=()=>TradeWind.set(+b.dataset.s));$('#twdAuto').onclick=()=>TradeWind.toggle();
     $$('[data-twd]').forEach(b=>b.onclick=()=>Subs.reveal($('#twdCard')));
     $('#enWind').oninput=e=>Enso.set(+e.target.value/100);$$('#enPre .chip').forEach(b=>b.onclick=()=>Enso.set(+b.dataset.v));}
   function frame(t,dt){WorldGlobe.frame();Enso.frame(t,dt);TradeWind.frame(t,dt);}
-  function resize(){WorldGlobe.resize();Stripes.draw();BeforeAfter.redraw();Enso.drawMap();}
+  function resize(){WorldGlobe.resize();BeforeAfter.redraw();Enso.drawMap();}
   return {init,frame,resize};
 })();
