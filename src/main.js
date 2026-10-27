@@ -26,7 +26,7 @@ function leanPass(p){const sec=document.getElementById(p);if(!sec)return;
     if(c.textContent.trim().length>80)c.classList.add('lean');});}
 document.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest('.card.lean');
   if(c&&!e.target.closest('button,a,input,select'))c.classList.toggle('open');});
-$('#gCo2').onclick=()=>show('s5');
+$('#gCo2').onclick=()=>{show('s5');Subs.reveal($('#kCo2'),'center');};
 function updG(){$('#gCo2').textContent=`🏭 二氧化碳 ${Math.round(G.co2)} ppm`;$('#gTmp').textContent=`🌡️ 全球平均 ${G.temp.toFixed(1)}℃`;}
 G.on(updG);updG();
 
@@ -88,12 +88,12 @@ function initPage(p){if(inited[p])return;inited[p]=1;
    const lab=()=>{$('#tSSTv').textContent=`${(+$('#tSST').value).toFixed(1)}℃`+(Math.abs(G.dT)>0.05?`（暖化 ${G.dT>0?'+':''}${(G.dT*0.8).toFixed(1)}）`:'');$('#tHighv').textContent=['很弱','','弱','','','普通','','強','','','很強'][+$('#tHigh').value]||$('#tHigh').value;};
    $('#tSST').oninput=e=>{Typhoon.sst=+e.target.value;lab();};$('#tHigh').oninput=e=>{Typhoon.high=+e.target.value;lab();};G.on(lab);lab();
    $('#tQuick').onclick=()=>Typhoon.quick();$('#tShowSST').onchange=e=>Typhoon.showSST=e.target.checked;$('#tShowHigh').onchange=e=>Typhoon.showHigh=e.target.checked;
-   LeeExplain.init($('#tLeeCv'),makeChain($('#tLeeChain')));$$('#tLeeSteps .chip').forEach(b=>b.onclick=()=>{LeeExplain.setAuto(false);LeeExplain.step(+b.dataset.s);});
-   $('#tLeeAuto').onclick=()=>LeeExplain.setAuto(!LeeExplain.auto);$('#tLeeGo3D').onclick=()=>{show('sw');setTimeout(()=>{try{WindTW.setTopic('foehn');}catch(e){}},120);};
+   LeeExplain.init($('#tLeeCv'),makeChain($('#tLeeChain')));LeeExplain.step(1);$$('#tLeeSteps .chip').forEach(b=>b.onclick=()=>{LeeExplain.setAuto(false);LeeExplain.step(+b.dataset.s);});
+   $('#tLeeAuto').onclick=()=>LeeExplain.setAuto(!LeeExplain.auto);$('#tLeeGo3D').onclick=()=>{show('sw');Subs.open($('#wtHost').closest('.sub'));setTimeout(()=>{try{WindTW.setTopic('foehn');}catch(e){}},120);};
    SpinExplain.init($('#tSpinCv'),makeChain($('#tSpinChain')));$$('#tSpinTabs .chip').forEach(b=>b.onclick=()=>SpinExplain.setTab(b.dataset.t));
    $('#tSpinHemi').onclick=()=>SpinExplain.setHemi(-SpinExplain.hemi);$('#tSpinFour').onclick=()=>SpinExplain.four();$('#tSpinRot').onchange=e=>SpinExplain.spin=e.target.checked;
    $('#tSpinClear').onclick=()=>SpinExplain.spin=$('#tSpinRot').checked;$('#tSpinChampi').onclick=()=>SpinExplain.champi();
-   $('#tLeeSpin').onclick=()=>{SpinExplain.setTab('c');$('#tSpinCard').scrollIntoView({behavior:'smooth',block:'start'});};
+   $('#tLeeSpin').onclick=()=>{SpinExplain.setTab('c');Subs.reveal($('#tSpinCard'));};
    $$('#tZoom .chip').forEach(b=>b.onclick=()=>Typhoon.zoom(b.dataset.z));$('#tShowYL').onchange=e=>Typhoon.showYL=e.target.checked;
    $('#tView').onclick=e=>{const b=e.target;b.dataset.v=b.dataset.v==='sat'?'chart':'sat';b.textContent='切換：'+(b.dataset.v==='sat'?'地面天氣圖':'衛星雲圖');};
    makeQuiz($('#q4'),'q4',[
@@ -111,6 +111,7 @@ function initPage(p){if(inited[p])return;inited[p]=1;
    $('#kCo2').oninput=e=>Climate.setCo2(+e.target.value);$$('#s5 .chip[data-c]').forEach(b=>b.onclick=()=>Climate.setCo2(clamp(G.co2+ +b.dataset.c,280,800),b.dataset.w));
    $$('#s5 .chip[data-set]').forEach(b=>b.onclick=()=>Climate.setCo2(+b.dataset.set,+b.dataset.set===280?'回到過去：二氧化碳':'二氧化碳'));
    $('#kT').onchange=$('#kC').onchange=()=>Climate.drawGlobal();$('#kRain').oninput=e=>Climate.rainGauge(+e.target.value);Climate.rainGauge(120);$$('#s5 .chip[data-r]').forEach(b=>b.onclick=()=>{$('#kRain').value=b.dataset.r;Climate.rainGauge(+b.dataset.r);});
+   const co2b=()=>{$('#kCo2b').value=G.co2;$('#kCo2bv').textContent=`${Math.round(G.co2)} ppm`;};$('#kCo2b').oninput=e=>Climate.setCo2(+e.target.value);G.on(co2b);co2b();
    Climate.updImpacts();setTimeout(()=>{Climate.drawGlobal();Climate.drawTaiwan();},50);
    window.addEventListener('resize',()=>{if(current==='s5'){Climate.drawGlobal();Climate.drawTaiwan();Climate.updImpacts();}});
    makeQuiz($('#q5'),'q5',[
@@ -198,5 +199,6 @@ function loop(now){const dt=Math.min(0.05,(now-lastT)/1000);lastT=now;const t=no
   if(current==='sm'){Station.frame(t,dt);Beaufort.frame(t,dt);}
   }catch(e){console.error(e);}
   requestAnimationFrame(loop);}
+$$('.page').forEach(Subs.build);
 $$('img[data-sym]').forEach(i=>i.src=symImg(i.dataset.sym));
 initPage('s0');requestAnimationFrame(loop);

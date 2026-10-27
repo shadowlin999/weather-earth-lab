@@ -221,7 +221,7 @@ const BeforeAfter=(()=>{
     if(X>90*d)tag('◀ '+l,6*d,'left');if(W-X>90*d)tag(r+' ▶',W-6*d,'right');
     if(!fromRange){const rg=it.cv.parentElement.querySelector('input[type=range]');if(rg)rg.value=Math.round(it.x*100);}}
   function redraw(){items.forEach(it=>draw(it));}
-  function show(key){const it=items.find(i=>i.key===key);if(!it)return;it.cv.closest('.card').scrollIntoView({behavior:'smooth',block:'center'});
+  function show(key){const it=items.find(i=>i.key===key);if(!it)return;Subs.reveal(it.cv.closest('.card'),'center');
     // 自動拉一次：先看之前，再慢慢看到之後
     let t0=null;const go=t=>{if(t0==null)t0=t;const p=Math.min(1,(t-t0)/1800);it.x=0.95-0.9*smooth(p);draw(it);if(p<1)requestAnimationFrame(go);};setTimeout(()=>requestAnimationFrame(go),500);}
   return {add,redraw,show};
@@ -404,7 +404,7 @@ const World=(()=>{
       ${(()=>{const u=new Set();return `<p><b>📍 發生什麼事？</b>${Gloss.wrap(e.what,u)}</p><p><b>🔍 為什麼會這樣？</b>${Gloss.wrap(e.why,u)}</p><p class="twb"><b>📍 和臺灣有什麼關係？</b>${Gloss.wrap(e.tw,u)}</p>`;})()}
       <div class="chips" style="margin-top:8px">${btn.join('')}</div>
       <div class="chips" style="margin-top:8px"><button class="btn small ghost" data-nav="-1">◀ 上一個</button><button class="btn small ghost" data-nav="1">下一個 ▶</button></div>`;
-    $$('[data-ba]',box).forEach(b=>b.onclick=()=>BeforeAfter.show(b.dataset.ba));$$('[data-en]',box).forEach(b=>b.onclick=()=>{$('#enCard').scrollIntoView({behavior:'smooth',block:'start'});Enso.set(-0.2);});
+    $$('[data-ba]',box).forEach(b=>b.onclick=()=>BeforeAfter.show(b.dataset.ba));$$('[data-en]',box).forEach(b=>b.onclick=()=>{Subs.reveal($('#enCard'));Enso.set(-0.2);});
     $$('[data-go]',box).forEach(b=>b.onclick=()=>show(b.dataset.go));$$('[data-nav]',box).forEach(b=>b.onclick=()=>{stopTour();step(+b.dataset.nav);});}
   function pick(id,fromTour){const e=EV_LIST.find(x=>x.id===id);if(!e)return;if(!fromTour)stopTour();sel=id;WorldGlobe.mark(id);WorldGlobe.flyTo(e.lon,e.lat,TOUCH||innerWidth<700?2.5:2.3);card(e);
     const T=EV_TYPES[e.k];chain.show([{i:e.i,t:`${e.y} ${e.place}`},{i:T.i,t:T.n},{i:'🔍',t:e.enso?'聖嬰現象＋全球暖化':'全球暖化讓極端天氣更常見'},{i:'📍',t:'想想臺灣'}],'這個事件');}
@@ -424,7 +424,7 @@ const World=(()=>{
     $$('.bacv').forEach(c=>BeforeAfter.add(c,c.dataset.k));
     Enso.init($('#enCv'),makeChain($('#enChain')),$('#enMap'));Gloss.init($('#glChips'));
     TradeWind.init($('#twdCv'));$$('#twdSteps .chip').forEach(b=>b.onclick=()=>TradeWind.set(+b.dataset.s));$('#twdAuto').onclick=()=>TradeWind.toggle();
-    $$('[data-twd]').forEach(b=>b.onclick=()=>$('#twdCard').scrollIntoView({behavior:'smooth',block:'start'}));
+    $$('[data-twd]').forEach(b=>b.onclick=()=>Subs.reveal($('#twdCard')));
     $('#enWind').oninput=e=>Enso.set(+e.target.value/100);$$('#enPre .chip').forEach(b=>b.onclick=()=>Enso.set(+b.dataset.v));}
   function frame(t,dt){WorldGlobe.frame();Enso.frame(t,dt);TradeWind.frame(t,dt);}
   function resize(){WorldGlobe.resize();Stripes.draw();BeforeAfter.redraw();Enso.drawMap();}

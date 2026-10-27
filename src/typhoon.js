@@ -26,7 +26,7 @@ const Typhoon=(()=>{
       if(map.isLand(lo,lo>0?la:la)){info.innerHTML='<h4>颱風不會在陸地上生成</h4><p>颱風需要<b>溫暖的海水</b>提供水蒸氣和能量，請點選海面。</p>';return;}start(lo,la);});
     setMode('replay');}
   function setMode(m){mode=m;play=false;running=false;$('#tPlay').textContent='▶ 播放';$$('#tMode .chip').forEach(b=>b.classList.toggle('on',b.dataset.m===m));$('#tReplay').style.display=m!=='lab'?'':'none';$('#tLab').style.display=m==='lab'?'':'none';
-    $('#tChampi').style.display=m==='champi'?'':'none';$('#tLeeCard').style.display=m==='champi'?'':'none';map=mapEA;zoomUser=null;chPhase=-1;
+    $('#tChampi').style.display=m==='champi'?'':'none';map=mapEA;zoomUser=null;chPhase=-1;
     if(m!=='lab'){idx=0;$('#tIdx').max=HT(m);$('#tIdx').step=0.5;$('#tIdx').value=0;}
     if(m==='champi'){setIdx(0);LeeExplain.step(1);return;}
     if(m==='replay'){setIdx(0);
@@ -146,7 +146,7 @@ const Typhoon=(()=>{
     if(mode!=='lab'&&play){let sp=24;if(mode==='champi'){const h=H0(mode)+idx;sp=h>=tyHr('10/23 14時')&&h<tyHr('10/24 08時')?3:h>=tyHr('10/22 08時')?10:30;} // 每秒走幾小時；繞圈時放慢
       idx+=dt*sp;if(idx>=HT(mode)){idx=HT(mode);play=false;$('#tPlay').textContent='▶ 播放';}$('#tIdx').value=idx;setIdx(idx);}
     if(mode==='lab'&&running){acc+=dt;while(acc>0.05){acc-=0.05;stepLab();if(!running)break;}}
-    map.mode=$('#tView').dataset.v||'sat';map.overlays=[drawLabOverlay,drawTrack,drawChampi];if(map.W!==map.cv.width)map.resize();map.draw(t);if(mode==='champi')LeeExplain.frame(dt);SpinExplain.frame(dt);}
+    map.mode=$('#tView').dataset.v||'sat';map.overlays=[drawLabOverlay,drawTrack,drawChampi];if(map.W!==map.cv.width)map.resize();map.draw(t);LeeExplain.frame(dt);SpinExplain.frame(dt);}
   return {init,setMode,frame,setIdx,togglePlay(){play=!play;if(play&&idx>=HT(mode))idx=0;$('#tPlay').textContent=play?'⏸ 暫停':'▶ 播放';},
     set sst(v){const up=v>lastSST;sst=v;lastSST=v;chain.show(up?[{i:'🌡️',t:'海水溫度',d:'up'},{i:'💨',t:'蒸發旺盛、水蒸氣多',d:'up'},{i:'🌀',t:'颱風能量多、更強',d:'up'}]:[{i:'🌡️',t:'海水溫度',d:'down'},{i:'💨',t:'水蒸氣少',d:'down'},{i:'🌀',t:'颱風不易增強',d:'down'}],'你改變了海水溫度');},
     set high(v){high=v;setHigh();chain.show(v>=6?[{i:'🅷',t:'太平洋高氣壓強、往西伸',d:'up'},{i:'⬅️',t:'颱風被推著往西走'},{i:'🏝️',t:'較可能侵襲臺灣',d:'up'}]:[{i:'🅷',t:'太平洋高氣壓弱、往東退',d:'down'},{i:'↗️',t:'颱風容易往北轉向'},{i:'🗾',t:'較可能往日本方向',d:''}],'你改變了太平洋高氣壓');},
@@ -217,7 +217,7 @@ const LeeExplain=(()=>{
     if(st===3){label(705,sy(G(700))-62,'成功 39.3℃ 🔥','#d12a2a');label(585,130,'下山變熱、又乾','#d12a2a');
       ctx.fillStyle='rgba(255,90,40,.18)';ctx.beginPath();ctx.ellipse(690,200,90,50,0,0,7);ctx.fill();}
     ctx.fillStyle='#fff';ctx.font='bold 14px sans-serif';ctx.textAlign='center';ctx.fillText(st===2?'每升高 100 公尺約冷 0.6℃（水氣凝結成雲雨）':'每下降 100 公尺約熱 1℃（空氣已經變乾）',400,284);ctx.textAlign='left';}
-  function frame(dt){if(!cv||$('#tLeeCard').style.display==='none')return;T+=dt;if(auto){autoT+=dt;if(autoT>9){autoT=0;step(st%4+1);}}
+  function frame(dt){if(!cv||!OnScreen(cv))return;T+=dt;if(auto){autoT+=dt;if(autoT>9){autoT=0;step(st%4+1);}}
     fitCanvas(cv);ctx.save();ctx.scale(cv.width/800,cv.height/300);ctx.clearRect(0,0,800,300);if(st===1||st===4)topView();else sideView();ctx.restore();}
   return {init,step,frame,setAuto,get auto(){return auto}};
 })();

@@ -24,6 +24,26 @@ function unwrapRings(rings){return rings.map(r=>{let px=null,sh=0;return r.map((
 const OnScreen=(()=>{const m=new WeakMap();const io=typeof IntersectionObserver==='undefined'?null:new IntersectionObserver(es=>es.forEach(e=>m.set(e.target,e.isIntersecting)),{rootMargin:'150px'});
   return e=>{if(!io)return true;if(!m.has(e)){m.set(e,true);io.observe(e);}return m.get(e);};})();
 
+/* ===== 小主題：分頁裡的 .sub 一次只顯示一個，上方是小主題列、下方是上一個／下一個 ===== */
+const Subs=(()=>{
+  function build(sec){const subs=$$(':scope>.sub',sec);if(!subs.length)return;
+    const nav=el('div',{class:'subnav'});
+    subs.forEach((s,i)=>{const b=el('button',{type:'button'},`<b>${i+1}</b>${s.dataset.sub}`);b.onclick=()=>open(s,true);nav.appendChild(b);s._btn=b;});
+    subs.forEach((s,i)=>{const pv=subs[i-1],nx=subs[i+1],pg=el('div',{class:'subpager'});
+      if(pv)pg.appendChild(el('button',{class:'btn ghost',type:'button',onclick:()=>open(pv,true)},`◀ ${pv.dataset.sub}`));else pg.appendChild(el('span'));
+      if(nx)pg.appendChild(el('button',{class:'btn',type:'button',onclick:()=>open(nx,true)},`下一個：${nx.dataset.sub} ▶`));
+      s.appendChild(pg);
+      $$('[data-subgo]',s).forEach(b=>b.onclick=()=>open(subs[i+(b.dataset.subgo==='next'?1:-1)]||s,true));});
+    subs[0].before(nav);sec.classList.add('hassub');open(subs[0]);}
+  function open(s,toTop){const sec=s.parentElement;
+    $$(':scope>.sub',sec).forEach(x=>{x.classList.toggle('on',x===s);x._btn.classList.toggle('on',x===s);});
+    const nav=s._btn.parentElement,b=s._btn;if(nav.scrollWidth>nav.clientWidth)nav.scrollLeft=b.offsetLeft-(nav.clientWidth-b.offsetWidth)/2;
+    if(toTop)window.scrollTo({top:0});
+    setTimeout(()=>window.dispatchEvent(new Event('resize')),30);} // 剛顯示出來的畫布重新量尺寸
+  // 跳到某個元素：先打開它所在的小主題
+  function reveal(e,block='start'){const s=e.closest('.sub');if(s&&!s.classList.contains('on'))open(s);setTimeout(()=>e.scrollIntoView({behavior:'smooth',block}),80);}
+  return {build,open,reveal};})();
+
 /* ===== 雜訊（產生雲） ===== */
 const Noise=(()=>{const p=new Uint8Array(512);let s=1234567;const rnd=()=>{s=(s*16807)%2147483647;return s/2147483647};const perm=[...Array(256).keys()];for(let i=255;i>0;i--){const j=Math.floor(rnd()*(i+1));[perm[i],perm[j]]=[perm[j],perm[i]];}for(let i=0;i<512;i++)p[i]=perm[i&255];
  const g=(h,x,y)=>{switch(h&7){case 0:return x+y;case 1:return -x+y;case 2:return x-y;case 3:return -x-y;case 4:return x;case 5:return -x;case 6:return y;default:return -y;}};
