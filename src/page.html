@@ -59,7 +59,9 @@ input[type=range]{width:100%;accent-color:var(--accent);height:28px}
 .globe-host{height:min(68vh,640px);position:relative;touch-action:none;background:radial-gradient(ellipse at center,#0b1a33 0%,#02050b 75%)}
 .globe-label{position:absolute;transform:translate(8px,-50%);color:#fff;background:rgba(255,59,48,.85);padding:1px 8px;border-radius:8px;font-size:14px;pointer-events:none}
 .hint{position:absolute;left:12px;bottom:10px;color:#cfe3ff;font-size:14px;background:rgba(0,0,0,.35);padding:3px 10px;border-radius:10px;pointer-events:none}
-#wCv{aspect-ratio:1000/600}#cCv{aspect-ratio:10/8.2}#fCv{aspect-ratio:10/9.6;touch-action:none}#tCv{aspect-ratio:10/7.6}
+#wCv{--canvas-ratio:calc(1000 / 600)}#cCv{--canvas-ratio:calc(10 / 8.2)}#fCv{--canvas-ratio:calc(10 / 9.6);touch-action:none}#tCv{--canvas-ratio:calc(10 / 7.6)}
+#wtCause{--canvas-ratio:calc(800 / 560)}#ghCv{--canvas-ratio:2}
+.stage>:is(#wCv,#cCv,#fCv,#tCv,#wtCause,#ghCv){aspect-ratio:var(--canvas-ratio)}
 #fX{width:100%;display:block;aspect-ratio:800/260;background:#fff;border-radius:10px}
 .bar{display:grid;grid-template-columns:9.5em 1fr 2.5em;gap:8px;align-items:center;font-size:14px;margin:3px 0}
 .bar i{display:block;height:12px;border-radius:6px;border:1px solid var(--line);transition:width .4s}
@@ -116,8 +118,9 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
 
 /* ===== 平板／觸控介面（≤1100px：圖固定在上方、單元改成選單） ===== */
 #menuBtn{display:none}
-#menuMask{display:none;position:fixed;inset:0;background:rgba(6,14,26,.75);z-index:60;overflow:auto;padding:12px}
-#menuMask.on{display:block}
+#menuMask{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;background:transparent;color:var(--ink);overflow:auto;padding:12px}
+#menuMask::backdrop{background:rgba(6,14,26,.75)}
+.lean-toggle{display:none}
 #menuCard{background:var(--card);border-radius:18px;padding:16px;max-width:700px;margin:24px auto}
 #menuCard h3{margin:0 0 6px;font-size:20px}
 #menuList{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
@@ -144,10 +147,9 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
  .sym{min-height:64px;min-width:78px}
  input[type=range]{height:40px}
  .stage{position:sticky;top:0;z-index:6;box-shadow:0 8px 16px rgba(0,0,0,.28)}
- .card.lean{position:relative;max-height:8.4em;overflow:hidden;cursor:pointer}
- .card.lean::after{content:'▾ 點一下看說明';position:absolute;left:0;right:0;bottom:0;text-align:center;font-size:14px;color:var(--accent);padding:16px 0 4px;background:linear-gradient(to bottom,rgba(0,0,0,0),var(--card) 60%)}
- .card.lean.open{max-height:none}
- .card.lean.open::after{content:''}
+ .card.lean{cursor:pointer}
+ .card.lean:not(.open)>.lean-content{max-height:6em;overflow:hidden}
+ .lean-toggle{display:block;width:100%;min-height:44px;border:0;background:var(--card);color:var(--accent);font:inherit;cursor:pointer}
 }
 /* 直式（或較窄）：單欄，圖固定在最上方，操作區在下方捲動 */
 @media (max-width:1000px){
@@ -157,12 +159,13 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
  .grid>.panel{order:1}
  .grid>.card,.grid>div>.card{order:2}
  .two{grid-template-columns:1fr}
- .stage{border-radius:0 0 16px 16px;display:flex;align-items:center;justify-content:center;max-height:46vh}
+ .stage{--stage-height:46vh;border-radius:0 0 16px 16px;display:flex;align-items:center;justify-content:center;max-height:46vh}
  .stage canvas{height:46vh;width:auto;max-width:100%;margin:0 auto}
+ .stage>:is(#wCv,#cCv,#fCv,#tCv,#wtCause,#ghCv){width:min(100%,calc(var(--stage-height) * var(--canvas-ratio)));height:auto;min-width:0}
  .globe-host,.wt-host{height:46vh;width:100%}
 }
 @media (max-width:1000px) and (orientation:landscape){
- .stage{max-height:62vh}
+ .stage{--stage-height:62vh;max-height:62vh}
  .stage canvas{height:62vh}
  .globe-host,.wt-host{height:62vh}
 }
@@ -175,7 +178,7 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
 @media (max-width:600px){
  h1{font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}h1 small{display:none}
  .gstat{flex-wrap:nowrap;overflow-x:auto;gap:6px;font-size:12px;padding-bottom:2px;scrollbar-width:none}.gstat span{white-space:nowrap;padding:1px 8px}
- .stage{max-height:40vh}.stage canvas{height:40vh}.globe-host,.wt-host{height:40vh}
+ .stage{--stage-height:40vh;max-height:40vh}.stage canvas{height:40vh}.globe-host,.wt-host{height:40vh}
  #menuBtn{padding:10px 16px;font-size:15px;right:10px;bottom:10px;opacity:.94}
  main{padding-bottom:84px}
  .wl{font-size:12px}.wl.hl{font-size:13px}
@@ -234,8 +237,8 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
   <button data-p="s0" class="on">🌍 地球</button><button data-p="sm">🌡️ 小小氣象站</button><button data-p="s1">💧 水循環</button><button data-p="sc">☁️ 雲和雨</button><button data-p="s2">🛰️ 雲圖與天氣圖</button><button data-p="s3">🌬️ 氣團與鋒面</button><button data-p="s4">🌀 颱風</button><button data-p="sw">🏔️ 臺灣的風</button><button data-p="sr">📡 真實天氣</button><button data-p="sd">⛑️ 預報與防災</button><button data-p="s5">🔥 氣候變遷</button><button data-p="sg">🗺️ 全球氣候事件</button><button data-p="st">👩‍🏫 老師看這裡</button>
  </nav>
 </header>
-<button id="menuBtn">☰ 選單元</button>
-<div id="menuMask"><div id="menuCard"><h3>選擇單元</h3><div id="menuList"></div><button class="btn ghost" id="menuClose" style="width:100%">關閉</button></div></div>
+<button id="menuBtn" aria-haspopup="dialog" aria-controls="menuMask">☰ 選單元</button>
+<dialog id="menuMask" aria-labelledby="menuTitle"><div id="menuCard"><h3 id="menuTitle">選擇單元</h3><div id="menuList"></div><button class="btn ghost" id="menuClose" style="width:100%">關閉</button></div></dialog>
 <main>
 <!-- ===== 0 地球 ===== -->
 <section class="page on" id="s0" data-intro="天氣發生在包住地球的大氣層裡。先轉轉地球，找到臺灣在哪裡。" data-bridge="下一頁：用氣象儀器量量看，今天的天氣是什麼樣子。">
@@ -397,7 +400,7 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
     <div class="ctl" id="cDayBox"><label>日期</label><input type="range" id="cDay" min="0" max="1" step="0.02" value="0"><output id="cDayv"></output></div>
     <div id="cGame" style="display:none"><div id="cGameQ"></div><div class="chips" style="margin-top:6px"><button class="btn alt" id="cReveal">公布答案</button><button class="btn ghost" id="cNew">換一題</button></div><div id="cGameR"></div></div>
    </div>
-   <div class="card" id="cInfo"></div>
+   <div class="card" data-lean><div id="cInfo"></div></div>
    <div class="card"><h3>📖 天氣符號圖鑑（點一下）</h3><div class="chips" id="cSym"></div></div>
    <div class="card"><p class="src"><span class="m-only">🖱️ 把滑鼠移到地圖上</span><span class="t-only">👆 用手指點一下地圖</span>，可以看到那個位置的<b>氣壓</b>和<b>雲量</b>。</p></div>
   </div>
@@ -492,7 +495,7 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
     <div class="chips"><button class="btn" id="fPlay">▶ 播放</button><button class="btn ghost" id="fReset">↺ 重置</button><button class="chip on" id="fView" data-v="chart">切換：地面天氣圖</button><label class="chip"><input type="checkbox" id="fMass" checked> 用顏色顯示氣團範圍</label></div>
     <p id="fType" style="margin:6px 0 0"></p><p class="src">藍色越深：冷氣團越強；橘色越深：暖氣團越強。兩種顏色交界的地方就是鋒面。</p>
     <p><b id="fTime"></b></p><div class="stns" id="fStations"></div></div>
-   <div class="card" id="fInfo"></div>
+   <div class="card" data-lean><div id="fInfo"></div></div>
    <div class="card"><h4>什麼是氣團？</h4><p>空氣在廣大、平坦的地方（大陸或海洋）上空停留一段時間，溫度、溼度變得差不多，就形成<b>氣團</b>。依發源地分成<b>大陸氣團</b>、<b>海洋氣團</b>；依溫度分成<b>冷氣團</b>、<b>暖氣團</b>。冷、暖氣團相遇時，暖空氣中的水蒸氣遇冷凝結，在交界處形成一條雲帶，就是<b>鋒面</b>。</p></div>
   </div>
  </div>
@@ -520,7 +523,7 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
      <div class="chips"><label class="chip"><input type="checkbox" id="tShowSST" checked> 顯示海水溫度</label><label class="chip"><input type="checkbox" id="tShowHigh" checked> 顯示太平洋高氣壓與引導氣流</label></div><p class="src">白色箭頭是颱風會被推著走的方向（引導氣流），颱風常沿著太平洋高氣壓的邊緣移動。</p>
      <button class="btn alt" id="tQuick">🌀 在關島附近生成颱風</button><div id="tSum"></div></div>
     <div class="data" id="tData" style="margin-top:8px"></div></div>
-   <div class="card" id="tInfo"></div>
+   <div class="card" data-lean><div id="tInfo"></div></div>
    
   </div>
  </div>
@@ -576,7 +579,7 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
     <div id="wtSeasonBox" class="chips" style="margin-top:8px;display:none"><span id="wtSeason" class="chips"><button class="chip on" data-v="winter">❄️ 冬天</button><button class="chip" data-v="summer">☀️ 夏天</button></span></div>
     <div id="wtDN" class="chips" style="margin-top:8px;display:none"><button class="chip on" data-v="day">☀️ 白天</button><button class="chip" data-v="night">🌙 晚上</button></div>
     <div id="wtTime" style="display:none"><div class="ctl"><label>時間</label><input type="range" id="wtHour" min="7" max="20" step="1" value="14"><output id="wtHourV"></output></div></div></div>
-   <div class="card" id="wtInfo"></div>
+   <div class="card" data-lean><div id="wtInfo"></div></div>
   </div>
  </div>
  </div><!--/sub-->
@@ -802,8 +805,8 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
  <tr><td>N 二氧化碳與氣溫</td><td>🔥 雙軸圖、溫室效應動畫</td><td>滑鼠移到圖上（平板：點一下圖）比較兩條線；調整二氧化碳看溫度計。</td></tr></table></div>
  <div class="card" style="margin-top:12px"><h3>🧭 頁面順序：由淺入深</h3><p>分頁依「觀察 → 水和雲雨 → 看懂天氣圖 → 天氣系統 → 生活應用 → 氣候」排列：🌍 地球、🌡️ 小小氣象站 → 💧 水循環、☁️ 雲和雨 → 🛰️ 雲圖與天氣圖 → 🌬️ 氣團與鋒面、🌀 颱風、🏔️ 臺灣的風 → 📡 真實天氣、⛑️ 預報與防災 → 🔥 氣候變遷、🗺️ 全球氣候事件。課本 A～N 的先後不變。每頁上方有一句「這頁學什麼」，最後一個小主題下方有接到下一頁的一句話和按鈕。颱風頁標「⭐ 挑戰」的兩個小主題是加深內容，可視班級程度選用。</p></div>
  <div class="card" style="margin-top:12px"><h3>📱 平板／iPad 操作提示</h3><ul>
-  <li>螢幕寬度小於 1100 像素（平板、iPad、手機）時，上方的單元列會收成右下角的 <b>☰ 選單元</b> 按鈕，點一下會跳出大圖示的單元選單。</li>
-  <li><b>圖固定在上方</b>：主畫面（地球、天氣圖、3D 臺灣…）會黏在螢幕上方，往下捲動調整滑桿時仍看得到畫面變化。橫式（橫著拿）時圖在左邊固定、操作區在右邊捲動。</li>
+  <li>螢幕寬度在 1100 像素以內時，點右下角的 <b>☰ 選單元</b> 就能切換單元。</li>
+  <li>寬度在 1000 像素以內時，圖在上方、操作區在下方，手機橫拿也一樣。寬度在 1001～1100 像素時，圖在左側，操作區在右側。</li>
   <li><b>說明文字預設收合</b>：較長的說明只顯示前幾行，點一下卡片就展開，再點一下收合。</li>
   <li><b>小測驗是每頁的最後一個小主題</b>：上完前面的小主題再點「✏️ 小測驗」。</li>
   <li>按鈕、選項都放大到手指好按的尺寸；地圖上拖曳 H、L 或旋轉 3D 地球時不會誤捲動頁面。</li>
@@ -818,7 +821,7 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
  <div class="card" style="margin-top:12px"><h3>💾 把真實天氣圖存到電腦（老師用）</h3>
   <p>氣象署網站只保留最近 2～3 天的圖。<b>單元一</b> 資料夾裡有三個檔案，按兩下就能執行（需要網路）：</p>
   <table class="mini"><tr><th>檔案</th><th>作用</th></tr><tr><td>真實天氣_立即存檔.bat</td><td>馬上下載氣象署目前保留的圖，已存過的不會重複下載</td></tr><tr><td>真實天氣_設定每天自動存檔.bat</td><td>設定電腦每天 12:30 自動存一次（當時沒開機，下次開機會補做），並先存一次</td></tr><tr><td>真實天氣_取消自動存檔.bat</td><td>取消每天自動存檔</td></tr></table>
-  <p class="src">圖片存在「單元一\真實天氣存檔」資料夾，約每天 15 MB。存下來後，上面切換到「💾 本機存檔」就能在沒網路時播放、回顧以前的天氣，並用「預測對答案」比較預測和實際。</p></div>
+  <p class="src">圖片存在「單元一\真實天氣存檔」資料夾，約每天 15 MB。存好後，回到「📡 真實天氣」頁，切換到「💾 本機存檔」就能離線播放以前的天氣圖，並用「預測對答案」比較預測和實際。</p></div>
  <div class="card" style="margin-top:12px"><h3>📚 資料來源</h3><ul class="src">
   <li>康軒版 115 學年度 國小自然 六上 第一單元 教師手冊（教學篇）、活動架構圖、重點整理</li>
   <li>中央氣象署：颱風資料庫、雨量分級定義、2024 年氣候新聞稿</li>

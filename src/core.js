@@ -78,18 +78,29 @@ function makeChain(box){
 
 /* ===== 小測驗 ===== */
 const QuizScore={};
+const tabletLayout = matchMedia('(max-width:1100px)');
+function syncQuiz(box) {
+  const expanded = box.dataset.expanded === undefined
+    ? !tabletLayout.matches : box.dataset.expanded === 'true';
+  const toggle = box.querySelector('.qtoggle');
+  box.classList.toggle('qopen', expanded);
+  toggle.setAttribute('aria-expanded', String(expanded));
+  toggle.textContent = (expanded ? '▴ 收起' : '▶ 開始') + toggle.dataset.title;
+}
+tabletLayout.addEventListener('change', () => $$('.quiz').forEach(syncQuiz));
 function makeQuiz(box,id,qs,title='✏️ 小測驗'){
   const outer=box;
   box.classList.add('quiz');
-  const wasOpen=box.classList.contains('qopen');
   box.innerHTML='';
-  const tg=el('button',{class:'btn qtoggle'});
-  const body=el('div',{class:'qbody'});
+  const tg=el('button',{class:'btn qtoggle','aria-controls':id+'-body'});
+  const body=el('div',{class:'qbody',id:id+'-body'});
   box.append(tg,body);
-  const syncT=()=>{tg.textContent=(outer.classList.contains('qopen')?'▴ 收起':'▶ 開始')+title.replace(/^✏️\s*/,'　')};
-  tg.onclick=()=>{outer.classList.toggle('qopen');syncT();};
-  if(wasOpen||!matchMedia('(max-width:1100px)').matches)outer.classList.add('qopen');
-  syncT();
+  tg.dataset.title=title.replace(/^✏️\s*/,'　');
+  tg.onclick=()=>{
+    outer.dataset.expanded=String(!outer.classList.contains('qopen'));
+    syncQuiz(outer);
+  };
+  syncQuiz(outer);
   box=body;
   QuizScore[id]={n:qs.length,ok:0,done:0};
   qs.forEach((q,qi)=>{

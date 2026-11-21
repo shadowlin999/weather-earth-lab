@@ -9,23 +9,40 @@ $$('#nav button').forEach(b=>b.onclick=()=>show(b.dataset.p));
 $$('#nav button').forEach(b=>{const t=b.textContent.trim();const sp=t.indexOf(' ');
   const mb=el('button',{'data-p':b.dataset.p});mb.innerHTML=`<span class="e">${t.slice(0,sp)}</span><span>${t.slice(sp+1)}</span>`;
   mb.onclick=()=>show(b.dataset.p);$('#menuList').appendChild(mb);});
-function openMenu(){$('#menuMask').classList.add('on');}
-function closeMenu(){$('#menuMask').classList.remove('on');}
+const menu = $('#menuMask');
+function openMenu(){
+  menu.showModal();
+  $('#menuList button.on').focus();
+}
+function closeMenu(){ if(menu.open) menu.close(); }
 $$('#menuList button').forEach(b=>b.classList.toggle('on',b.dataset.p===current));
 $('#menuBtn').onclick=openMenu;$('#menuClose').onclick=closeMenu;
 $('#menuMask').onclick=e=>{if(e.target.id==='menuMask')closeMenu();};
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu();});
+menu.addEventListener('close', () => {
+  (tabletLayout.matches ? $('#menuBtn') : $('#nav button.on')).focus({preventScroll:true});
+});
+tabletLayout.addEventListener('change', () => { if(!tabletLayout.matches) closeMenu(); });
 
 /* ---- 說明文字預設收合（平板）：點一下展開 ---- */
-const LEAN_IDS=['wInfo','cInfo','fInfo','tInfo','wtInfo','rCmp'];
-function leanPass(p){const sec=document.getElementById(p);if(!sec)return;
-  sec.querySelectorAll('.card').forEach(c=>{
-    if(c.classList.contains('lean')||c.dataset.nolean)return;
-    if(LEAN_IDS.includes(c.id)){c.classList.add('lean');return;}
-    if(c.querySelector('input,button,canvas,select,textarea,.chips'))return;
-    if(c.textContent.trim().length>80)c.classList.add('lean');});}
-document.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest('.card.lean');
-  if(c&&!e.target.closest('button,a,input,select'))c.classList.toggle('open');});
+function leanPass(p) {
+  const section = document.getElementById(p);
+  // 有 id 的卡片可能會載入表單、圖表或存檔資料，保留完整內容。
+  section.querySelectorAll('.card:not([id]):not(.lean):not([data-nolean])').forEach(card => {
+    if (card.querySelector('a,input,button,canvas,select,textarea,.chips')) return;
+    if (!card.hasAttribute('data-lean') && card.textContent.trim().length <= 80) return;
+    const content = el('div', {class:'lean-content'});
+    content.append(...card.childNodes);
+    const toggle = el('button', {type:'button',class:'lean-toggle','aria-expanded':'false'}, '展開說明');
+    card.append(content, toggle);
+    card.classList.add('lean');
+    card.addEventListener('click', event => {
+      if (!tabletLayout.matches || (event.target.closest('a,button,input,select,textarea') && event.target !== toggle)) return;
+      const expanded = card.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', String(expanded));
+      toggle.textContent = expanded ? '收合說明' : '展開說明';
+    });
+  });
+}
 $('#gCo2').onclick=()=>{show('s5');Subs.reveal($('#kCo2'),'center');};
 function updG(){$('#gCo2').textContent=`🏭 二氧化碳 ${Math.round(G.co2)} ppm`;$('#gTmp').textContent=`🌡️ 全球平均 ${G.temp.toFixed(1)}℃`;}
 G.on(updG);updG();
