@@ -128,7 +128,7 @@ function makeQuiz(box,id,qs,title='✏️ 小測驗'){
   box.appendChild(rs);
 }
 function updateScore(){let n=0,ok=0,d=0;for(const k in QuizScore){n+=QuizScore[k].n;ok+=QuizScore[k].ok;d+=QuizScore[k].done;}
-  const s=$('#scoreBadge');if(s)s.textContent=`測驗：答對 ${ok} ／ 已答 ${d} ／ 共 ${n} 題`;}
+  const s=$('#scoreBadge');if(s)s.textContent=`已開啟的測驗：答對 ${ok} ／ 已答 ${d} ／ ${n ? "共 "+n+" 題" : "尚未開啟"}`;}
 
 /* ===== 東亞地圖引擎（衛星雲圖／地面天氣圖） ===== */
 const EA_RINGS=decodeRings(GEO_EA,100);
