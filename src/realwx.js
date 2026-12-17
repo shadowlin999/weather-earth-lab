@@ -14,7 +14,7 @@ const RealWx=(()=>{
   async function loadArchive(){if(window.CWA_ARCHIVE){arch=window.CWA_ARCHIVE;return true;}const ok=await loadScript(AR+'index.js',5000);arch=ok&&window.CWA_ARCHIVE?window.CWA_ARCHIVE:null;return !!arch;}
   function archInfo(){if(!arch)return '本機還沒有存檔。';const n=arch.products.reduce((s,p)=>s+p.frames.length,0)+arch.sfc.length;const all=arch.products.flatMap(p=>p.frames.map(f=>f.t)).concat(arch.sfc.map(f=>f.t)).sort();return `本機存檔共 ${n} 張圖（${all.length?all[0].slice(0,10)+' ～ '+all[all.length-1].slice(0,10):''}），最後更新 ${arch.updated}。`;}
   function setMode(m){mode=m;$$('#rMode .chip').forEach(b=>b.classList.toggle('on',b.dataset.v===m));$('#rLiveOnly').style.display=m==='live'?'':'none';$('#rArchOnly').style.display=m==='arch'?'':'none';
-    $$('#rStep .chip[data-v="1"]').forEach(b=>b.style.display=m==='live'?'':'none');if(m==='arch'&&sat.step===1){sat.step=1;}
+    $$('#rStep .chip[data-v="1"]').forEach(b=>b.style.display=m==='live'?'':'none');if(m==='arch'&&sat.step===1){sat.step=6;$$('#rStep .chip').forEach(b=>b.classList.toggle('on',b.dataset.v==='6'));} // 存檔模式沒有每 10 分鐘，改回每 1 小時
     sat.cache={};sfc.cache={};
     if(m==='arch'){if(!arch){status('💾 本機還沒有存檔。請先在 <b>單元一</b> 資料夾按兩下「真實天氣_立即存檔.bat」（需要網路），之後沒網路也能看。','bad');sat.frames=[];sfc.frames=[];showSat();showSfc();buildTy(false);buildCmp();return;}
       status('💾 正在看<b>本機存檔</b>（不需要網路）。'+archInfo(),'ok');buildProdChips();buildSat();buildSfc();buildTy(true);buildCmp();}
@@ -84,8 +84,10 @@ const RealWx=(()=>{
     let names=[];try{names=Object.keys(TYPHOON||{});}catch(e){}
     if(!ok||!names.length){box.innerHTML='<h3>🌀 目前的颱風</h3><p>目前西北太平洋沒有中央氣象署發布消息的颱風。颱風季（夏、秋）時再回來看看！</p>';return;}
     let txt='';try{const doc=new DOMParser().parseFromString(TY_LIST_1['C'],'text/html');txt=[...doc.querySelectorAll('.panel')].map(p=>{const h=p.querySelector('.panel-title');const b=p.querySelector('.panel-body');return `<div class="tyc"><b>${esc(h?h.textContent.replace(/\s+/g,' ').trim():'')}</b><p>${esc(b?b.textContent.trim():'')}</p></div>`;}).join('');}catch(e){}
-    const imgs=names.map(n=>{const nm=esc((TYPHOON[n].Name&&TYPHOON[n].Name.C)||n);const u=`${BASE}/Data/${DataPath}PTA_${TY_DataTime}-96_${encodeURIComponent(n)}_zhtw.png`;return `<figure><img src="${u}" alt="${nm}颱風潛勢路徑圖" loading="lazy" onerror="this.parentElement.style.display='none'"><figcaption>${nm}颱風 路徑潛勢預測圖（白色圓圈越來越大，表示越久以後的位置越難預測）</figcaption></figure>`;}).join('');
-    box.innerHTML=`<h3>🌀 目前的颱風（中央氣象署 ${esc(TY_TIME&&TY_TIME.C||'')}）</h3>${txt}${imgs}<p class="src">試試看：對照課本「颱風行進路線圖」，這個颱風是往哪個方向走？強度是輕度、中度還是強烈？</p>`;}
+    // 氣象署網頁的變數名稱如果改版或不見，不要讓整頁出錯，改顯示提示文字
+    let dp,dt,tt;try{dp=DataPath;dt=TY_DataTime;tt=TY_TIME;}catch(e){box.innerHTML='<h3>🌀 目前的颱風</h3><p>暫時讀不到中央氣象署的颱風資料，請稍後再試，或直接到中央氣象署網站查看。</p>';return;}
+    const imgs=names.map(n=>{const nm=esc((TYPHOON[n].Name&&TYPHOON[n].Name.C)||n);const u=`${BASE}/Data/${dp}PTA_${dt}-96_${encodeURIComponent(n)}_zhtw.png`;return `<figure><img src="${u}" alt="${nm}颱風潛勢路徑圖" loading="lazy" onerror="this.parentElement.style.display='none'"><figcaption>${nm}颱風 路徑潛勢預測圖（白色圓圈越來越大，表示越久以後的位置越難預測）</figcaption></figure>`;}).join('');
+    box.innerHTML=`<h3>🌀 目前的颱風（中央氣象署 ${esc(tt&&tt.C||'')}）</h3>${txt}${imgs}<p class="src">試試看：對照課本「颱風行進路線圖」，這個颱風是往哪個方向走？強度是輕度、中度還是強烈？</p>`;}
   function buildCmp(){const box=$('#rCmp');if(!arch||!arch.fcst.length){box.innerHTML='<h3>🔮 預測對答案</h3><p>每天存檔後，這裡可以把「氣象署幾天前的預測圖」和「當天真正的分析圖」並排比較，看看預測準不準。現在本機存檔還不夠，請持續每天存檔。</p>';return;}
     const iss=arch.fcst.slice().reverse();const byT={};arch.sfc.forEach(s=>byT[s.t]=s);
     box.innerHTML=`<h3>🔮 預測對答案</h3><div class="ctl"><label>發布時間</label><select id="rCmpI" class="sel">${iss.map((x,i)=>`<option value="${i}">${x.issue} 發布</option>`).join('')}</select><span></span></div><div class="chips" id="rCmpD"></div><div class="two" style="margin-top:8px"><div><b>🔮 當時的預測</b><div class="rimg fcst"><img id="rCmpA" alt="預測圖"></div></div><div><b>📋 實際的分析圖</b><div class="rimg" id="rCmpBw"><img id="rCmpB" alt="分析圖"></div></div></div><p id="rCmpN" class="src"></p>`;

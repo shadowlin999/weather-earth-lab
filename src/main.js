@@ -1,7 +1,8 @@
 /* ===== 主程式：組裝各單元 ===== */
 let current='s0';
 const inited={};
-function show(p){current=p;$$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));$$('#menuList button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));$$('.page').forEach(s=>s.classList.toggle('on',s.id===p));
+function show(p){if(p!=='sg'&&inited.sg)World.stopTour(); // 離開全球氣候事件頁時停止自動導覽
+  current=p;$$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));$$('#menuList button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));$$('.page').forEach(s=>s.classList.toggle('on',s.id===p));
   closeMenu();const nb=$(`#nav button[data-p="${p}"]`);if(nb)$('#menuBtn').textContent='☰ '+nb.textContent.trim();initPage(p);leanPass(p);setTimeout(()=>{window.dispatchEvent(new Event('resize'));leanPass(p);},30);window.scrollTo({top:0});}
 $$('#nav button').forEach(b=>b.onclick=()=>show(b.dataset.p));
 
@@ -11,17 +12,17 @@ $$('#nav button').forEach(b=>{const t=b.textContent.trim();const sp=t.indexOf(' 
   mb.onclick=()=>show(b.dataset.p);$('#menuList').appendChild(mb);});
 const menu = $('#menuMask');
 function openMenu(){
-  menu.showModal();
+  if(menu.showModal) menu.showModal(); else menu.setAttribute('open',''); // 舊版瀏覽器沒有 showModal
   $('#menuList button.on').focus();
 }
-function closeMenu(){ if(menu.open) menu.close(); }
+function closeMenu(){ if(!menu.open && !menu.hasAttribute('open')) return; if(menu.close) menu.close(); else { menu.removeAttribute('open'); menu.dispatchEvent(new Event('close')); } }
 $$('#menuList button').forEach(b=>b.classList.toggle('on',b.dataset.p===current));
 $('#menuBtn').onclick=openMenu;$('#menuClose').onclick=closeMenu;
 $('#menuMask').onclick=e=>{if(e.target.id==='menuMask')closeMenu();};
 menu.addEventListener('close', () => {
   (tabletLayout.matches ? $('#menuBtn') : $('#nav button.on')).focus({preventScroll:true});
 });
-tabletLayout.addEventListener('change', () => { if(!tabletLayout.matches) closeMenu(); });
+onMedia(tabletLayout, () => { if(!tabletLayout.matches) closeMenu(); });
 
 /* ---- 說明文字預設收合（平板）：點一下展開 ---- */
 function leanPass(p) {
@@ -222,7 +223,7 @@ function loop(now){const dt=Math.min(0.05,(now-lastT)/1000);lastT=now;const t=no
 $$('.page').forEach(Subs.build);
 /* ---- 每頁開頭一句「這頁學什麼」、最後一句接到下一頁 ---- */
 $$('.page[data-intro]').forEach(sec=>{const nav=$(':scope>.subnav',sec);const p=el('p',{class:'pintro'},sec.dataset.intro);(nav||sec.firstElementChild).before(p);
-  const subs=$$(':scope>.sub',sec);let pg=subs.length?$('.subpager',subs.at(-1)):null;if(!pg){pg=el('div',{class:'subpager'});sec.appendChild(pg);}
+  const subs=$$(':scope>.sub',sec);let pg=subs.length?$('.subpager',subs[subs.length-1]):null;if(!pg){pg=el('div',{class:'subpager'});sec.appendChild(pg);}
   const nb=$(`#nav button[data-p="${sec.id}"]`).nextElementSibling,box=el('div',{class:'bridge'});box.appendChild(el('span',{},sec.dataset.bridge));
   if(nb&&nb.dataset.p!=='st')box.appendChild(el('button',{class:'btn alt',type:'button',onclick:()=>show(nb.dataset.p)},`下一頁：${nb.textContent.trim()} ▶`));
   pg.after(box);});

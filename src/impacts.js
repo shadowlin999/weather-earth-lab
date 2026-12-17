@@ -98,10 +98,11 @@ const Impacts=(()=>{
     if(endX<880){c.fillStyle='#fff';c.font='bold 14px sans-serif';c.fillText('融冰湖',Math.max(endX+30,660),lake-8);}
     c.fillStyle='rgba(255,255,255,.9)';c.font='13px sans-serif';c.fillText('冰河退去後留下碎石',Math.min(endX+40,560),gs(Math.min(endX+40,560))+34);
     return `冰河是山上長年不化的冰，像一條很慢很慢往下流的「冰的河」。暖化時，融掉的冰比山上新下的雪還多，冰河就<b>往後退、變薄</b>，前端留下融冰湖和碎石。課本中秘魯的冰河，從 1978 年到 2011 年退了很長一段。全世界的山岳冰河，到 2100 年大約會再失去 1/4 到 1/3 的冰，靠冰河融水生活的地方會缺水。`;}
-  function update(){W=G.temp-13.8;const fn=[arctic,sea,heat,rain,drought,ty];cvs().forEach((cv,i)=>{if(!cv)return;const c=prep(cv);const txt=fn[i](c);const p=$('#kT'+(i+1));if(p&&p.dataset.w!==W.toFixed(2)+i){p.innerHTML=txt;p.dataset.w=W.toFixed(2)+i;}});
-    const g=$('#kGlacier');if(g){const txt=glacier(g);const p=$('#kTG');if(p.dataset.w!==W.toFixed(2)){p.innerHTML=txt;p.dataset.w=W.toFixed(2);}}
-    const h=$('#kImpHead');if(h)h.innerHTML=`目前設定：二氧化碳 <b>${Math.round(G.co2)} ppm</b> → 全球平均比工業革命前升溫約 <b style="color:#d12a2a">${W.toFixed(1)}℃</b>（2024 年實際約 1.5℃，近十年平均約 1.2℃）。把上面的二氧化碳調高或調低，看看每一張圖怎麼變。`;}
-  function frame(dt){t+=dt;update();}
+  // vis＝true 時（每一格的動畫）只重畫在畫面上的圖；調整二氧化碳時全部重畫
+  function update(vis){W=G.temp-13.8;const fn=[arctic,sea,heat,rain,drought,ty];cvs().forEach((cv,i)=>{if(!cv||(vis===true&&!OnScreen(cv)))return;const c=prep(cv);const txt=fn[i](c);const p=$('#kT'+(i+1));if(p&&p.dataset.w!==W.toFixed(2)+i){p.innerHTML=txt;p.dataset.w=W.toFixed(2)+i;}});
+    const g=$('#kGlacier');if(g&&!(vis===true&&!OnScreen(g))){const txt=glacier(g);const p=$('#kTG');if(p.dataset.w!==W.toFixed(2)){p.innerHTML=txt;p.dataset.w=W.toFixed(2);}}
+    const h=$('#kImpHead');if(h&&h.dataset.w!==W.toFixed(2)){h.dataset.w=W.toFixed(2);h.innerHTML=`目前設定：二氧化碳 <b>${Math.round(G.co2)} ppm</b> → 全球平均比工業革命前升溫約 <b style="color:#d12a2a">${W.toFixed(1)}℃</b>（2024 年實際約 1.5℃，近十年平均約 1.2℃）。把上面的二氧化碳調高或調低，看看每一張圖怎麼變。`;}}
+  function frame(dt){t+=dt;update(true);}
   // ===== 雨量等級：生活化的比喻 =====
   let rv=120,rt=0;
   const CAT=v=>v>=500?['超大豪雨','#6a1b9a','大範圍淹水，山區可能發生土石流，一定要聽從撤離指示']:v>=350?['大豪雨','#c62828','低窪地區淹水，河水暴漲，不要靠近河邊和山坡']:v>=200?['豪雨','#ef6c00','路面積水、水溝滿出來，可能停班停課']:v>=80?['大雨','#f9a825','撐傘也會淋溼褲子和鞋子，路上有積水']:v>=10?['一般的雨','#43a047','撐傘就可以正常出門']:['毛毛雨或沒下雨','#78909c','幾乎不會影響生活'];
@@ -109,7 +110,7 @@ const Impacts=(()=>{
     $('#kRainv').innerHTML=`24 小時累積 <b>${v}</b> 毫米 → <b style="color:${col}">${c}</b>`;
     $('#kRainLife').innerHTML=`<b>如果雨水都不流走：</b>地上會積 <b>${(v/10).toFixed(1)} 公分</b>深的水（上圖以六年級學生約 150 公分的身高對照）。實際上雨水會流進水溝、河川或滲進地下，但下得太快、太多時就會淹水。<br><b>生活中會怎樣：</b>${life}`;
     $('#kRainBottle').innerHTML=`<b>一塊 1 公尺×1 公尺的地面</b>（大約兩張課桌大），24 小時會接到 <b>${L} 公升</b>的雨水，等於 <b>${Math.round(L/2)} 瓶</b> 2 公升的大寶特瓶！<br><b>整間教室</b>（約 8 公尺×9 公尺）會接到約 <b>${(L*72/1000).toFixed(1)} 公噸</b>的水，大約是 <b>${Math.round(L*72/200)} 個</b>裝滿水的浴缸。`;}
-  function drawRain(dt){rt+=dt;const cv=$('#kRainCv');if(!cv)return;fitCanvas(cv);const c=cv.getContext('2d');c.setTransform(cv.width/760,0,0,cv.height/330,0,0);c.clearRect(0,0,760,330);
+  function drawRain(dt){rt+=dt;const cv=$('#kRainCv');if(!cv||!OnScreen(cv))return;fitCanvas(cv);const c=cv.getContext('2d');c.setTransform(cv.width/760,0,0,cv.height/330,0,0);c.clearRect(0,0,760,330);
     const[cat,col]=CAT(rv);
     // 左：雨勢
     const sky=c.createLinearGradient(0,0,0,330);const d=clamp(rv/500,0,1);sky.addColorStop(0,`rgb(${Math.round(170-100*d)},${Math.round(200-110*d)},${Math.round(230-110*d)})`);sky.addColorStop(1,'#cfd8dc');c.fillStyle=sky;c.fillRect(0,0,760,330);

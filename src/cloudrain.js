@@ -29,7 +29,7 @@ const AirCup=(()=>{
     const s=SC[scen];$('#cdSee').innerHTML=`<b>${s.i} ${s.n}</b>：${s.see}`+(liq>0.05&&!s.w?'<br>👀 現在空氣裝不下了，多出來的水蒸氣變成<b>小水滴</b>（雲、霧或露）。':'');
     if(liq>0.05&&!shown){shown=true;chain.show([{i:'🌡️',t:'氣溫下降',d:'down'},{i:'🥛',t:'空氣能裝的水蒸氣變少',d:'down'},{i:'💧',t:'裝不下了，凝結成小水滴'},{i:s.i==='🧪'?'☁️':s.i,t:s.w||'雲、霧、露'}],'凝結了！');}
     if(liq<=0.05)shown=false;}
-  function frame(t,dt){if(!cv)return;fitCanvas(cv);const nar=cv.clientWidth<560;
+  function frame(t,dt){if(!cv||!OnScreen(cv))return;fitCanvas(cv);const nar=cv.clientWidth<560;
     if(goal!=null){if(wait>0)wait-=dt;else{const d=goal-T;T+=Math.sign(d)*Math.min(Math.abs(d),dt*3.2);if(Math.abs(goal-T)<0.01){T=goal;goal=null;}upd();}}
     const c=ctx;c.save();c.scale(cv.width/W,cv.height/H);
     const warm=clamp((T+5)/43,0,1);const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,`rgb(${lerp(70,240,warm)|0},${lerp(110,170,warm)|0},${lerp(170,120,warm)|0})`);g.addColorStop(1,'#0e1a2b');c.fillStyle=g;c.fillRect(0,0,W,H);
@@ -78,7 +78,7 @@ const Bottle=(()=>{
   function release(){if(open||pumps===0){say();return;}open=true;hiss=1;const drop=pumps*1.6;T=25+pumps*1.1-drop;Tg=25;fogG=smoke&&pumps>=3?clamp(pumps/5,0.6,1):pumps>=3?0.12:0.05;fog=fogG;pumps=0;say();}
   function toggleSmoke(){smoke=!smoke;say();}
   function reset(){pumps=0;open=false;T=Tg=25;fog=fogG=0;hiss=0;say();}
-  function frame(t,dt){if(!cv)return;fitCanvas(cv);const nar=cv.clientWidth<560;
+  function frame(t,dt){if(!cv||!OnScreen(cv))return;fitCanvas(cv);const nar=cv.clientWidth<560;
     T+=(Tg-T)*Math.min(1,dt*(open?0.35:2));if(open){fogG=Math.max(0,fogG-dt*0.06);}fog+=(fogG-fog)*Math.min(1,dt*3);if(hiss>0){hiss-=dt;if(hiss<=0)say();}
     if(open&&fog<0.4&&fogG<0.4&&msg.includes('變白'))say();
     const c=ctx;c.save();c.scale(cv.width/W,cv.height/H);c.fillStyle='#14263d';c.fillRect(0,0,W,H);c.fillStyle='#2b3f57';c.fillRect(0,H-30,W,30);
@@ -185,7 +185,7 @@ const Rain3=(()=>{
     crPill(c,nar?'暖溼空氣':'⬅ 暖溼空氣被抬上去',nar?690:670,GY-60,'#fff','rgba(200,90,20,.9)',nar?20:15);
     crPill(c,'鋒面',fx-60,GY-40,'#14304f','#d0e4ff',nar?20:15);
     if(!nar){c.fillStyle='#fff';c.font='bold 14px sans-serif';c.textAlign='center';c.fillText('沿著鋒面形成長長的雲帶，大範圍下雨',300,40);}}
-  function frame(tt,dt){if(!cv)return;fitCanvas(cv);t+=dt;const nar=cv.clientWidth<560;const c=ctx;c.save();c.scale(cv.width/W,cv.height/H);c.clearRect(0,0,W,H);
+  function frame(tt,dt){if(!cv||!OnScreen(cv))return;fitCanvas(cv);t+=dt;const nar=cv.clientWidth<560;const c=ctx;c.save();c.scale(cv.width/W,cv.height/H);c.clearRect(0,0,W,H);
     if(mode==='conv')conv(c,dt,nar);else if(mode==='oro')oro(c,dt,nar);else front(c,dt,nar);c.restore();}
   return {init,frame,set};
 })();

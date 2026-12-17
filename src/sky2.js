@@ -33,7 +33,7 @@ const CloudAtlas=(()=>{
     for(let i=0;i<amt;i++){const k=cells[i],x=20+(k%5)*76+rnd()*10,y=40+Math.floor(k/5)*58+rnd()*8;crPuff(c,x+30,y+20,26,'rgba(250,252,255,.97)');crPuff(c,x+10,y+36,22,'rgba(240,244,250,.97)');crPuff(c,x+52,y+36,22,'rgba(240,244,250,.97)');}
     c.restore();c.strokeStyle='#7aa';c.lineWidth=2;c.beginPath();c.moveTo(10,140);c.lineTo(390,140);c.stroke();c.restore();}
   function wisp(c,x,y,len,t){c.strokeStyle='rgba(255,255,255,.9)';c.lineWidth=2.5;c.lineCap='round';for(let i=0;i<5;i++){c.beginPath();c.moveTo(x+i*28,y+i*6);c.quadraticCurveTo(x+i*28+len*0.5,y+i*6-14,x+i*28+len,y+i*6-30+Math.sin(t+i)*2);c.stroke();}}
-  function frame(t,dt){if(!cv)return;fitCanvas(cv);const nar=cv.clientWidth<560;const c=ctx;c.save();c.scale(cv.width/W,cv.height/H);
+  function frame(t,dt){if(!cv||!OnScreen(cv))return;fitCanvas(cv);const nar=cv.clientWidth<560;const c=ctx;c.save();c.scale(cv.width/W,cv.height/H);
     const g=c.createLinearGradient(0,0,0,GY);g.addColorStop(0,'#1f5fa8');g.addColorStop(1,'#a9d4f5');c.fillStyle=g;c.fillRect(0,0,W,H);c.fillStyle='#5f9e48';c.fillRect(0,GY,W,H-GY);
     c.strokeStyle='rgba(255,255,255,.35)';c.setLineDash([6,6]);c.lineWidth=1;for(const k of [2,6]){c.beginPath();c.moveTo(0,Y(k));c.lineTo(W,Y(k));c.stroke();}c.setLineDash([]);
     c.fillStyle='rgba(255,255,255,.9)';c.font='bold 13px sans-serif';c.textAlign='left';if(!nar){c.fillText('高雲',6,Y(6)-8);c.fillText('中雲',6,Y(2)-8);c.fillText('低雲',6,GY-6);for(const k of [2,6,10])c.fillText(k+' 公里',6,Y(k)+16);}
@@ -93,7 +93,7 @@ const HiLo=(()=>{
     for(let i=0;i<4;i++)crPuff(c,560+i*28,130+(i%2)*40,22,'rgba(240,244,250,.6)');
     sys(200,170,true,'#90caf9','H',nar?'往外、順時鐘':'風往外吹、順時鐘轉');sys(600,170,false,'#ff8a80','L',nar?'往內、逆時鐘':'風往中心吹、逆時鐘轉');
   }
-  function frame(t,dt){if(!cv)return;fitCanvas(cv);const nar=cv.clientWidth<560;const c=ctx;c.save();c.scale(cv.width/W,cv.height/H);c.clearRect(0,0,W,H);
+  function frame(t,dt){if(!cv||!OnScreen(cv))return;fitCanvas(cv);const nar=cv.clientWidth<560;const c=ctx;c.save();c.scale(cv.width/W,cv.height/H);c.clearRect(0,0,W,H);
     if(view==='side')side(c,t,dt,nar);else top(c,t,dt,nar);c.restore();}
   return {init,frame,set};
 })();
@@ -108,7 +108,7 @@ const SeaLand=(()=>{
   function toggle(){play=!play;$('#slPlay').textContent=play?'⏸ 停止':'▶ 播放一整天';}
   function upd(){const d=sand(hr)-water(hr);$('#slH').value=Math.round(hr);$('#slHv').textContent=`${String(Math.floor(hr)).padStart(2,'0')}:00`;
     $('#slSay').innerHTML=`沙灘 <b>${sand(hr).toFixed(1)}℃</b>、海水 <b>${water(hr).toFixed(1)}℃</b>。`+(d>0.6?'陸地比較熱，陸地上的熱空氣上升，海上涼空氣吹過來補：吹<b>海風</b>（從海吹向陸地）。':d<-0.6?'陸地冷得比較快，換成海上比較暖、空氣上升，陸地的空氣吹過去補：吹<b>陸風</b>（從陸地吹向海）。':'陸地和海水溫度差不多，風很小（正在轉換風向）。');}
-  function frame(t,dt){if(!cv)return;fitCanvas(cv);const nar=cv.clientWidth<560;if(play){hr=(hr+dt*1.2)%24;upd();}
+  function frame(t,dt){if(!cv||!OnScreen(cv))return;fitCanvas(cv);const nar=cv.clientWidth<560;if(play){hr=(hr+dt*1.2)%24;upd();}
     const c=ctx;c.save();c.scale(cv.width/W,cv.height/H);const day=hr>6&&hr<18,d=sand(hr)-water(hr),k=clamp(Math.abs(d)/6,0,1),dir=d>0.6?1:d<-0.6?-1:0;
     const g=c.createLinearGradient(0,0,0,GY);g.addColorStop(0,day?'#4f9be0':'#0f1f3d');g.addColorStop(1,day?'#cfe9fb':'#33476b');c.fillStyle=g;c.fillRect(0,0,W,H);
     c.font='34px sans-serif';c.textAlign='center';c.fillText(day?'☀️':'🌙',W/2,46);

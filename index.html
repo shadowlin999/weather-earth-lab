@@ -252,8 +252,8 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
     <div class="chips" style="margin-top:8px"><button class="btn" id="gFly">🔍 飛到臺灣</button><button class="btn ghost" id="gReset">看整個地球</button></div>
    </div>
    <div class="card"><h3>操作地球</h3>
-    <div class="ctl"><label>自轉</label><span><input type="checkbox" id="gSpin" checked> 讓地球轉動</span><span></span></div>
-    <div class="ctl"><label>雲層</label><span><input type="checkbox" id="gCloud" checked> 顯示雲層</span><span></span></div>
+    <div class="ctl"><label for="gSpin">自轉</label><span><input type="checkbox" id="gSpin" checked> 讓地球轉動</span><span></span></div>
+    <div class="ctl"><label for="gCloud">雲層</label><span><input type="checkbox" id="gCloud" checked> 顯示雲層</span><span></span></div>
     <div class="ctl"><label>季節</label><span class="chips" id="gSeason"><button class="chip" data-s="-1">❄️ 冬天</button><button class="chip on" data-s="0">🌸 春秋</button><button class="chip" data-s="1">☀️ 夏天</button></span><span></span></div>
    </div>
    <div id="gChain"></div>
@@ -270,9 +270,9 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
   </div>
   <div class="panel">
    <div id="wChain"></div>   <div class="card"><h3>🎛️ 親手改變環境</h3>
-    <div class="ctl"><label>氣溫</label><input type="range" id="wT" min="-8" max="36" step="1" value="24"><output id="wTv"></output></div>
-    <div class="ctl"><label>陽光</label><input type="range" id="wSun" min="0.2" max="1.5" step="0.1" value="1"><output id="wSunv"></output></div>
-    <div class="ctl"><label>風</label><input type="range" id="wWind" min="0" max="3" step="0.5" value="1"><output id="wWindv"></output></div>
+    <div class="ctl"><label for="wT">氣溫</label><input type="range" id="wT" min="-8" max="36" step="1" value="24"><output id="wTv"></output></div>
+    <div class="ctl"><label for="wSun">陽光</label><input type="range" id="wSun" min="0.2" max="1.5" step="0.1" value="1"><output id="wSunv"></output></div>
+    <div class="ctl"><label for="wWind">風</label><input type="range" id="wWind" min="0" max="3" step="0.5" value="1"><output id="wWindv"></output></div>
    </div>
    <div class="card"><h3>☁️ 看看各種天氣現象</h3><div class="chips" id="wModes">
     <button class="chip" data-m="cloud">雲</button><button class="chip" data-m="fog">霧</button><button class="chip" data-m="dew">露</button><button class="chip" data-m="frost">霜</button><button class="chip" data-m="rain">雨</button><button class="chip" data-m="snow">雪</button><button class="chip" data-m="hail">雹</button></div>
@@ -286,8 +286,8 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
   <div class="panel">
    <div id="cdChain"></div>
    <div class="card"><h3>🥛 空氣的「水杯」</h3><p>空氣裡的水蒸氣看不見。<b>氣溫越低，空氣能裝的水蒸氣越少</b>（杯子變小）；裝不下的部分就凝結成小水滴，變成雲、霧或露。</p>
-    <div class="ctl"><label>氣溫</label><input type="range" id="cdT" min="-5" max="38" step="1" value="26"><output id="cdTv"></output></div>
-    <div class="ctl"><label>水蒸氣</label><input type="range" id="cdV" min="2" max="40" step="1" value="18"><output id="cdVv"></output></div>
+    <div class="ctl"><label for="cdT">氣溫</label><input type="range" id="cdT" min="-5" max="38" step="1" value="26"><output id="cdTv"></output></div>
+    <div class="ctl"><label for="cdV">水蒸氣</label><input type="range" id="cdV" min="2" max="40" step="1" value="18"><output id="cdVv"></output></div>
     <p style="margin-top:8px"><b>生活中的例子</b>（按下去，氣溫會慢慢下降）</p>
     <div class="chips" id="cdScen"><button class="chip" data-k="cup">🥤 冰飲料杯</button><button class="chip" data-k="dew">🌿 清晨的露水</button><button class="chip" data-k="fog">🌫️ 冬天清晨的霧</button><button class="chip" data-k="mirror">🪞 浴室鏡子起霧</button><button class="chip" data-k="mountain">⛰️ 空氣爬上山</button><button class="chip on" data-k="free">🧪 自由實驗</button></div>
     <div class="data" style="margin-top:8px"><div><span>這個溫度最多能裝</span><b id="cdCap"></b></div><div><span>相對溼度（裝了幾成滿）</span><b id="cdRH"></b></div><div><span>露點（冷到幾度會開始凝結）</span><b id="cdDP"></b></div><div><span>凝結成小水滴</span><b id="cdLiq"></b></div></div>
@@ -335,7 +335,7 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
    <div class="card" id="caInfo" data-nolean="1"></div>
    <div class="card"><h3>🎯 猜猜我是誰</h3><button class="btn" id="caPlay">▶ 開始</button><p id="caGame" style="margin-top:6px">圖上的名字會藏起來，依照題目點出正確的雲。</p></div>
    <div class="card"><h3>🌤️ 雲量：天空被雲遮住幾成？</h3><canvas id="caAmtCv"></canvas>
-    <div class="ctl"><label>雲量</label><input type="range" id="caAmt" min="0" max="10" step="1" value="4"><output id="caAmtv"></output></div><p id="caAmtSay"></p>
+    <div class="ctl"><label for="caAmt">雲量</label><input type="range" id="caAmt" min="0" max="10" step="1" value="4"><output id="caAmtv"></output></div><p id="caAmtSay"></p>
     <p class="src">把天空分成 10 份，看雲遮住幾份。這裡用日本氣象廳的分法：0～1 快晴、2～8 晴、9～10 陰。日本小學五年級的課本就是用雲量判斷天氣。</p></div>
   </div>
  </div>
@@ -396,8 +396,8 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
    <div id="cChain"></div>
    <div class="card"><h3>🧭 選擇活動</h3><div class="chips" id="cScen"><button class="chip" data-s="a">① 看雲圖猜天氣</button><button class="chip" data-s="b">② 兩種圖比一比</button><button class="chip" data-s="c">③ 預報員挑戰</button></div>
     <div class="chips" id="cView" style="margin-top:8px"><button class="chip" data-v="sat">🛰️ 衛星雲圖</button><button class="chip" data-v="chart">🗺️ 地面天氣圖</button><button class="chip" data-v="blend">🔀 疊在一起</button></div>
-    <div class="ctl" id="cBlendBox"><label>疊圖</label><input type="range" id="cBlend" min="0" max="1" step="0.05" value="0.5"><output>雲圖↔天氣圖</output></div>
-    <div class="ctl" id="cDayBox"><label>日期</label><input type="range" id="cDay" min="0" max="1" step="0.02" value="0"><output id="cDayv"></output></div>
+    <div class="ctl" id="cBlendBox"><label for="cBlend">疊圖</label><input type="range" id="cBlend" min="0" max="1" step="0.05" value="0.5"><output>雲圖↔天氣圖</output></div>
+    <div class="ctl" id="cDayBox"><label for="cDay">日期</label><input type="range" id="cDay" min="0" max="1" step="0.02" value="0"><output id="cDayv"></output></div>
     <div id="cGame" style="display:none"><div id="cGameQ"></div><div class="chips" style="margin-top:6px"><button class="btn alt" id="cReveal">公布答案</button><button class="btn ghost" id="cNew">換一題</button></div><div id="cGameR"></div></div>
    </div>
    <div class="card" data-lean><div id="cInfo"></div></div>
@@ -420,16 +420,16 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
   <div class="card"><h3>🛰️ 真實衛星雲圖（過去 2 天）</h3>
    <div id="rLiveOnly"><div class="chips" id="rProd"><button class="chip on" data-v="irgray">紅外線黑白</button><button class="chip" data-v="ircolor">紅外線彩色</button><button class="chip" data-v="true">真實色彩</button></div>
    <div class="chips" id="rArea" style="margin-top:6px"><button class="chip on" data-v="LCC">東亞</button><button class="chip" data-v="TWI">臺灣附近</button><button class="chip" data-v="FDK">整個地球（半邊）</button></div></div>
-   <div id="rArchOnly" style="display:none"><div class="chips" id="rArchProd"></div><div class="ctl"><label>日期</label><select id="rDate" class="sel"></select><span></span></div></div>
+   <div id="rArchOnly" style="display:none"><div class="chips" id="rArchProd"></div><div class="ctl"><label for="rDate">日期</label><select id="rDate" class="sel"></select><span></span></div></div>
    <p class="src" id="rSatProdNote"></p>
    <div class="rimg"><img id="rSatImg" alt="" style="display:none"></div>
-   <div class="ctl"><label>時間</label><input type="range" id="rSatT" min="0" max="0" value="0"><button class="btn small" id="rSatPlay">▶ 播放</button></div>
+   <div class="ctl"><label for="rSatT">時間</label><input type="range" id="rSatT" min="0" max="0" value="0"><button class="btn small" id="rSatPlay">▶ 播放</button></div>
    <div class="chips" id="rStep"><span class="src">間隔：</span><button class="chip on" data-v="6">每 1 小時</button><button class="chip" data-v="18">每 3 小時</button><button class="chip" data-v="1">每 10 分鐘</button></div>
    <p id="rSatInfo"></p></div>
   <div class="card"><h3>🗺️ 真實地面天氣圖（過去 3 天＋未來一週預測）</h3>
    <p class="src">過去的是「分析圖」：畫在衛星雲圖上，黃色線是等壓線。紫色框的是「預測圖」。</p>
    <div class="rimg"><img id="rSfcImg" alt="" style="display:none"></div>
-   <div class="ctl"><label>時間</label><input type="range" id="rSfcT" min="0" max="0" value="0"><button class="btn small" id="rSfcPlay">▶ 播放</button></div>
+   <div class="ctl"><label for="rSfcT">時間</label><input type="range" id="rSfcT" min="0" max="0" value="0"><button class="btn small" id="rSfcPlay">▶ 播放</button></div>
    <div class="tl" id="rSfcScale"></div>
    <p id="rSfcInfo"></p>
    <label><input type="checkbox" id="rSync" checked> 拖動衛星雲圖時，天氣圖自動跳到同一個時間</label></div>
@@ -463,7 +463,7 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
  </div></div><!--/sub-->
  <div class="sub" data-sub="💨 蒲福風級"><div class="card" id="bfCard"><h3>💨 蒲福風級：沒有風速計，看樹和旗子也能估計風</h3>
   <div class="two"><canvas id="bfCv"></canvas>
-   <div><div class="ctl"><label>風級</label><input type="range" id="bfLv" min="0" max="17" step="1" value="3"><output id="bfLvv"></output></div>
+   <div><div class="ctl"><label for="bfLv">風級</label><input type="range" id="bfLv" min="0" max="17" step="1" value="3"><output id="bfLvv"></output></div>
     <div class="data"><div><span>名稱</span><b id="bfName"></b></div><div><span>風速</span><b id="bfSpd"></b></div></div>
     <p class="src" id="bfKmh" style="margin:4px 0"></p><p id="bfSee"></p>
     <p class="src">1805 年英國海軍的蒲福（Beaufort）用船帆和海浪的樣子把風分成 13 級（0～12 級），後來改成看樹、煙和旗子，陸地上也能用。臺灣為了颱風，再加到 17 級。這裡的風會和上面的風速計連動。</p></div></div></div>
@@ -490,8 +490,8 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
    <div id="fChain"></div>
    <div class="card"><h3>🧭 情境</h3><div class="chips" id="fScen"><button class="chip" data-s="free">自由實驗</button><button class="chip" data-s="coldpass">冷鋒過境<small>（10～隔年4月）</small></button><button class="chip" data-s="meiyu">梅雨滯留鋒<small>（5～6月）</small></button><button class="chip" data-s="winter">冬季東北季風<small>（12～隔年2月）</small></button><button class="chip" data-s="summer">夏季太平洋高壓<small>（7～8月）</small></button><button class="chip" data-s="warmpass">暖鋒北上<small>（臺灣少見）</small></button></div></div>
    <div class="card"><h3>🎛️ 氣團勢力大比拚</h3>
-    <div class="ctl"><label>🥶 大陸冷氣團</label><input type="range" id="fCold" min="0" max="10" step="0.5" value="5"><output id="fColdv"></output></div>
-    <div class="ctl"><label>🥵 太平洋暖氣團</label><input type="range" id="fWarm" min="0" max="10" step="0.5" value="5"><output id="fWarmv"></output></div>
+    <div class="ctl"><label for="fCold">🥶 大陸冷氣團</label><input type="range" id="fCold" min="0" max="10" step="0.5" value="5"><output id="fColdv"></output></div>
+    <div class="ctl"><label for="fWarm">🥵 太平洋暖氣團</label><input type="range" id="fWarm" min="0" max="10" step="0.5" value="5"><output id="fWarmv"></output></div>
     <div class="chips"><button class="btn" id="fPlay">▶ 播放</button><button class="btn ghost" id="fReset">↺ 重置</button><button class="chip on" id="fView" data-v="chart">切換：地面天氣圖</button><label class="chip"><input type="checkbox" id="fMass" checked> 用顏色顯示氣團範圍</label></div>
     <p id="fType" style="margin:6px 0 0"></p><p class="src">藍色越深：冷氣團越強；橘色越深：暖氣團越強。兩種顏色交界的地方就是鋒面。</p>
     <p><b id="fTime"></b></p><div class="stns" id="fStations"></div></div>
@@ -513,13 +513,13 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
    <div id="tChain"></div>
    <div class="card"><div class="chips" id="tMode"><button class="chip" data-m="replay">📼 楊柳颱風重播</button><button class="chip" data-m="champi">🔄 薔琵颱風打轉</button><button class="chip" data-m="lab">🧪 颱風實驗室</button></div>
     <div class="chips" style="margin-top:8px"><button class="chip on" id="tView" data-v="sat">切換：地面天氣圖</button></div>
-    <div id="tReplay"><div class="ctl"><label>時間</label><input type="range" id="tIdx" min="0" max="96" value="0"><button class="btn small" id="tPlay">▶ 播放</button></div></div>
+    <div id="tReplay"><div class="ctl"><label for="tIdx">時間</label><input type="range" id="tIdx" min="0" max="96" value="0"><button class="btn small" id="tPlay">▶ 播放</button></div></div>
     <div id="tChampi" style="display:none"><div class="chips" id="tZoom"><button class="chip" data-z="ea">🗺️ 看全圖</button><button class="chip" data-z="tw">🔍 放大臺灣附近</button></div>
      <div class="chips"><label class="chip"><input type="checkbox" id="tShowYL"> 疊上楊柳颱風路徑（比一比）</label></div>
      <p class="src">白色箭頭＝太平洋高氣壓的<b>推力</b>，橘色箭頭＝背風低壓的<b>拉力</b>。箭頭越長，力量越大。颱風走得越慢，播放也越慢。</p></div>
     <div id="tLab" style="display:none">
-     <div class="ctl"><label>🌡️ 海水溫度</label><input type="range" id="tSST" min="25" max="31" step="0.5" value="29"><output id="tSSTv"></output></div>
-     <div class="ctl"><label>🅷 太平洋高氣壓</label><input type="range" id="tHigh" min="0" max="10" step="1" value="6"><output id="tHighv"></output></div>
+     <div class="ctl"><label for="tSST">🌡️ 海水溫度</label><input type="range" id="tSST" min="25" max="31" step="0.5" value="29"><output id="tSSTv"></output></div>
+     <div class="ctl"><label for="tHigh">🅷 太平洋高氣壓</label><input type="range" id="tHigh" min="0" max="10" step="1" value="6"><output id="tHighv"></output></div>
      <div class="chips"><label class="chip"><input type="checkbox" id="tShowSST" checked> 顯示海水溫度</label><label class="chip"><input type="checkbox" id="tShowHigh" checked> 顯示太平洋高氣壓與引導氣流</label></div><p class="src">白色箭頭是颱風會被推著走的方向（引導氣流），颱風常沿著太平洋高氣壓的邊緣移動。</p>
      <button class="btn alt" id="tQuick">🌀 在關島附近生成颱風</button><div id="tSum"></div></div>
     <div class="data" id="tData" style="margin-top:8px"></div></div>
@@ -562,7 +562,7 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
  <div class="goal"><span>季風的成因與影響</span><span>臺灣的地方風：九降風、落山風、焚風</span><span>熱對流、海陸風、山谷風</span><span>地形造成的天氣差異</span></div>
  <div class="sub" data-sub="🏖️ 海風和陸風"><div class="card" data-nolean="1"><h3>🏖️ 海風和陸風：沙子和水，誰比較快變熱？</h3>
   <div class="two"><canvas id="slCv"></canvas>
-   <div><div class="ctl"><label>時間</label><input type="range" id="slH" min="0" max="23" step="1" value="14"><output id="slHv"></output></div>
+   <div><div class="ctl"><label for="slH">時間</label><input type="range" id="slH" min="0" max="23" step="1" value="14"><output id="slHv"></output></div>
     <button class="btn small" id="slPlay">⏸ 停止</button><p id="slSay" style="margin-top:8px"></p>
     <p>這就是「💧 水循環」說的<b>海洋是地球的冷暖氣機</b>。把這個道理放大到一整年：冬天大陸冷得快、夏天大陸熱得快，就吹起<b>季風</b>，下一個小主題來看看。</p>
     <p class="src">韓國小學五年級的實驗：把沙子和水放在太陽下（或燈下），每隔一段時間量溫度。沙子熱得快、也冷得快；水熱得慢、冷得也慢。在透明箱子裡放線香，就能看到煙從涼的那邊流向熱的那邊。</p></div></div></div>
@@ -578,7 +578,7 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
    <div class="card"><h3>🧭 選擇主題</h3><div id="wtTopics"></div>
     <div id="wtSeasonBox" class="chips" style="margin-top:8px;display:none"><span id="wtSeason" class="chips"><button class="chip on" data-v="winter">❄️ 冬天</button><button class="chip" data-v="summer">☀️ 夏天</button></span></div>
     <div id="wtDN" class="chips" style="margin-top:8px;display:none"><button class="chip on" data-v="day">☀️ 白天</button><button class="chip" data-v="night">🌙 晚上</button></div>
-    <div id="wtTime" style="display:none"><div class="ctl"><label>時間</label><input type="range" id="wtHour" min="7" max="20" step="1" value="14"><output id="wtHourV"></output></div></div></div>
+    <div id="wtTime" style="display:none"><div class="ctl"><label for="wtHour">時間</label><input type="range" id="wtHour" min="7" max="20" step="1" value="14"><output id="wtHourV"></output></div></div></div>
    <div class="card" data-lean><div id="wtInfo"></div></div>
   </div>
  </div>
@@ -592,7 +592,7 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
 <section class="page" id="sd" data-intro="降雨機率怎麼看？打雷時怎麼躲？颱風來了怎麼準備？把天氣知識用在生活裡。" data-bridge="如果地球越來越熱，天氣會變得更極端嗎？下一頁看看氣候變遷。">
  <div class="goal"><span><b>延伸</b> 看懂降雨機率</span><span><b>延伸</b> 雷雨安全：閃電離我多遠</span><span><b>延伸</b> 防災設計</span><span><b>延伸</b> 空氣品質與風</span></div>
  <div class="sub" data-sub="☔ 降雨機率"><div class="card" data-nolean="1"><h3>☔ 降雨機率 70% 是什麼意思？</h3>
-  <div class="ctl"><label>降雨機率</label><input type="range" id="rpP" min="0" max="100" step="10" value="70"><output id="rpPv"></output></div>
+  <div class="ctl"><label for="rpP">降雨機率</label><input type="range" id="rpP" min="0" max="100" step="10" value="70"><output id="rpPv"></output></div>
   <button class="btn" id="rpGo">▶ 模擬 100 天</button><canvas id="rpCv" style="margin-top:8px"></canvas><p id="rpSay"></p>
   <p class="src">中央氣象署的降雨機率：未來 36 小時分成 3 個時段（每 12 小時一段），每一段裡下 0.1 毫米以上雨的機會。它<b>不是</b>「70% 的地方會下雨」，也<b>不是</b>「會下 70% 的時間」。美國的國中課程也強調：天氣預報是用機率表示的。</p></div>
 
@@ -637,7 +637,7 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
  <div class="sub" data-sub="📈 氣溫越來越高"><div class="card" style="margin-bottom:12px"><h3>🌡️ 地球的「暖化條紋」：一條代表一年</h3><canvas id="gsCv"></canvas>
   <p id="gsRead"></p>
   <p>藍色是比較涼的年，紅色是比較熱的年。越右邊越紅：<b>2024 年</b>是有紀錄以來全球最熱的一年，也是第一次整年比<button class="gterm" data-g="工業革命前">工業革命前</button>高出超過 <button class="gterm" data-g="1.5℃">1.5℃</button>；2023、2025 年也都是前三熱。<span class="m-only">把滑鼠移到條紋上</span><span class="t-only">用手指點條紋</span>看看每一年。</p>
-  <p class="src">資料：美國航太總署（全球年平均氣溫）；2024 年 1.55℃ 為世界氣象組織公布值。</p></div>
+  <p class="src">資料：美國航太總署（全球年平均氣溫）；2024 年 1.55℃ 為世界氣象組織公布值（以 1850～1900 年為起點、綜合多組資料，所以和這張圖用 1880～1900 年平均算出的數字差一點）。</p></div>
  <div class="card" style="margin-bottom:12px"><p class="bigq">天氣和氣候有什麼不同？</p><p><b>天氣</b>是短時間內大氣的變化（今天下雨、明天放晴）；<b>氣候</b>是很長一段時間天氣的<b>平均狀態和趨勢</b>（例如臺灣夏天通常又熱又潮溼）。</p></div>
  <div class="two">
   <div class="card"><h3>📈 臺灣的年平均氣溫越來越高</h3><canvas id="twCv" class="chartcv"></canvas>
@@ -660,12 +660,12 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
   <div class="panel">
    <div id="kChain"></div>
    <div class="card"><h3>🎛️ 親手改變二氧化碳濃度</h3>
-    <div class="ctl"><label>二氧化碳</label><input type="range" id="kCo2" min="280" max="800" step="5" value="420"><output id="kCo2v"></output></div>
-    <div class="data"><div><span>全球平均氣溫（簡化模型）</span><b id="kTv"></b></div><div><span>比工業革命前（約 1880 年）</span><b id="kWv"></b></div></div>
+    <div class="ctl"><label for="kCo2">二氧化碳</label><input type="range" id="kCo2" min="280" max="800" step="5" value="420"><output id="kCo2v"></output></div>
+    <div class="data"><div><span>全球平均氣溫（簡化模型）</span><b id="kTv"></b></div><div><span>比工業革命前（1850～1900 年）</span><b id="kWv"></b></div></div>
     <p style="margin-top:8px"><b>人類的選擇</b></p><div class="chips">
      <button class="chip" data-c="40" data-w="燃燒化石燃料">🏭 燃燒更多煤和石油</button><button class="chip" data-c="20" data-w="砍伐森林">🪓 砍伐森林</button><button class="chip" data-c="15" data-w="養更多牛羊">🐄 養更多牛羊</button>
      <button class="chip" data-c="-20" data-w="搭大眾運輸、節約用電">🚌 搭大眾運輸、節電</button><button class="chip" data-c="-20" data-w="種樹、買在地當季食物">🌳 種樹、吃在地當季食物</button>
-     <button class="chip" data-set="280">⏪ 回到 1880 年</button><button class="chip" data-set="420">📍 回到今天</button></div>
+     <button class="chip" data-set="280">⏪ 回到工業革命前</button><button class="chip" data-set="420">📍 回到今天</button></div>
     <p class="src" id="kLink"></p></div>
    <div class="card"><p>調好二氧化碳以後，到下一個小主題「<b>⚠️ 帶來的影響</b>」看看：每一張圖都會跟著你設定的濃度改變。</p><button class="btn small" data-subgo="next">⚠️ 看帶來的影響 ▶</button></div>
   </div>
@@ -673,7 +673,7 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
 
  </div><!--/sub-->
  <div class="sub" data-sub="⚠️ 帶來的影響"><h3 class="subh">⚠️ 氣候變遷帶來的影響</h3>
- <div class="card" style="margin-bottom:12px"><div class="ctl"><label>二氧化碳</label><input type="range" id="kCo2b" min="280" max="800" step="5" value="420"><output id="kCo2bv"></output></div><p id="kImpHead"></p></div>
+ <div class="card" style="margin-bottom:12px"><div class="ctl"><label for="kCo2b">二氧化碳</label><input type="range" id="kCo2b" min="280" max="800" step="5" value="420"><output id="kCo2bv"></output></div><p id="kImpHead"></p></div>
  <div class="impgrid">
   <div class="card"><h4>🧊 北極的海冰</h4><canvas id="kI1" class="impcv"></canvas><p id="kT1" class="impt"></p></div>
   <div class="card"><h4>🌊 海平面上升</h4><canvas id="kI2" class="impcv"></canvas><p id="kT2" class="impt"></p></div>
@@ -694,7 +694,7 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
    <div class="ev"><h4>降雨越來越不平均</h4><p>雨不是太多就是太少：雨太多會淹水、土石沖進水庫；雨太少會缺水。<b>珍惜水資源</b>很重要！</p></div>
   </div>
   <div class="card"><h3>☔ 雨量等級：到底有多大的雨？</h3>
-   <div class="ctl"><label>24 小時雨量</label><input type="range" id="kRain" min="0" max="600" step="10" value="120"><output id="kRainv2"></output></div>
+   <div class="ctl"><label for="kRain">24 小時雨量</label><input type="range" id="kRain" min="0" max="600" step="10" value="120"><output id="kRainv2"></output></div>
    <p id="kRainv"></p>
    <div class="chips"><button class="chip" data-r="40">一般的雨</button><button class="chip" data-r="80">大雨</button><button class="chip" data-r="200">豪雨</button><button class="chip" data-r="350">大豪雨</button><button class="chip" data-r="500">超大豪雨</button></div>
    <canvas id="kRainCv" style="width:100%;aspect-ratio:760/330;display:block;border-radius:10px;margin-top:8px"></canvas>
@@ -756,7 +756,7 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
    <div class="card" data-nolean="1"><h3>🤔 聖嬰是什麼？</h3><p>赤道附近一直吹著從東往西的<button class="gterm" data-g="信風">信風</button>（<button class="btn small ghost" data-twd="1">看信風動畫</button>），把太陽曬暖的海水推到西邊的印尼附近，那裡的海水最熱、雲最多、雨也最多；東邊的秘魯外海則有冰冷的深層海水湧上來（<button class="gterm" data-g="冷水上湧">冷水上湧</button>），帶來很多魚。</p>
     <p>當信風<b>變弱</b>，溫暖的海水就往東流回來，下雨的地方也跟著往東搬家，這就是<b>聖嬰現象</b>。信風<b>特別強</b>的時候則相反，叫做<button class="gterm" data-g="反聖嬰">反聖嬰</button>（拉尼娜）。</p></div>
    <div class="card"><h3>🎛️ 改變信風的強弱</h3>
-    <div class="ctl"><label>信風</label><input type="range" id="enWind" min="-20" max="180" step="5" value="100"><output id="enWindv"></output></div>
+    <div class="ctl"><label for="enWind">信風</label><input type="range" id="enWind" min="-20" max="180" step="5" value="100"><output id="enWindv"></output></div>
     <div class="chips" id="enPre"><button class="chip" data-v="1">😊 正常年</button><button class="chip" data-v="0.45">🔥 聖嬰</button><button class="chip" data-v="-0.2">🚨 2026 超強聖嬰</button><button class="chip" data-v="1.6">🧊 反聖嬰</button></div>
     <div class="data" style="margin-top:8px"><div><span>現在的狀態</span><b id="enState"></b></div><div><span>赤道東太平洋海水（和平常比）</span><b id="enSST"></b></div></div>
     <p id="enWho" style="margin-top:6px"></p></div>
@@ -855,6 +855,8 @@ const $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const lerp=(a,b,t)=>a+(b-a)*t;
 const smooth=t=>t*t*(3-2*t);
+// 把文字放進 innerHTML 前先跳脫，避免存檔或輸入內容被當成網頁標籤
+const escHTML=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function el(tag,attrs={},html=''){const e=document.createElement(tag);for(const k in attrs){if(k==='class')e.className=attrs[k];else if(k.startsWith('on'))e.addEventListener(k.slice(2),attrs[k]);else e.setAttribute(k,attrs[k]);}if(html)e.innerHTML=html;return e;}
 const TOUCH=matchMedia('(hover:none),(pointer:coarse)').matches;
 function fitCanvas(cv){const r=cv.getBoundingClientRect();const d=Math.min(window.devicePixelRatio||1,2);const w=Math.max(10,Math.round(r.width*d)),h=Math.max(10,Math.round(r.height*d));
@@ -905,8 +907,9 @@ const Noise=(()=>{const p=new Uint8Array(512);let s=1234567;const rnd=()=>{s=(s*
 
 /* ===== 全球狀態：二氧化碳濃度影響其他單元（連環影響） ===== */
 const G={co2:420,listeners:[],
- get temp(){return 13.8+2.0*Math.log2(this.co2/280);},          // 簡化模型：全球平均氣溫
- get dT(){return this.temp-(13.8+2.0*Math.log2(420/280));},       // 相對今天（420ppm）的變化
+ // 簡化模型：全球平均氣溫。係數 2.5 讓 420 ppm 約比工業革命前高 1.46℃，和旁邊的觀測圖表、2024 年約 1.5℃ 對得上
+ get temp(){return 13.8+2.5*Math.log2(this.co2/280);},
+ get dT(){return this.temp-(13.8+2.5*Math.log2(420/280));},       // 相對今天（420ppm）的變化
  set(v){this.co2=v;this.listeners.forEach(f=>f());},
  on(f){this.listeners.push(f);}};
 
@@ -938,7 +941,9 @@ function syncQuiz(box) {
   toggle.setAttribute('aria-expanded', String(expanded));
   toggle.textContent = (expanded ? '▴ 收起' : '▶ 開始') + toggle.dataset.title;
 }
-tabletLayout.addEventListener('change', () => $$('.quiz').forEach(syncQuiz));
+// 舊版 Safari（14 以前）的 MediaQueryList 沒有 addEventListener，改用舊的 addListener
+function onMedia(mq,fn){if(mq.addEventListener)mq.addEventListener('change',fn);else if(mq.addListener)mq.addListener(fn);}
+onMedia(tabletLayout, () => $$('.quiz').forEach(syncQuiz));
 function makeQuiz(box,id,qs,title='✏️ 小測驗'){
   const outer=box;
   box.classList.add('quiz');
@@ -1060,7 +1065,9 @@ class WeatherMap{
     c+=Math.max(0,Noise.fbm(lon*0.3+t*0.02+50,lat*0.3+10,4)-0.02)*3*(s.scatter??0.9);
     c*=0.7+0.6*(0.5+Noise.fbm(lon*1.6+t*0.03,lat*1.6,3));
     return clamp(c,0,1.2);}
-  renderClouds(t){const cw=this.cloudCv.width,ch=this.cloudCv.height;const c=this.cloudCv.getContext('2d');const img=c.createImageData(cw,ch);const D=img.data;
+  // 雲圖每個點都要算好幾層雜訊，很花時間：同一張地圖、相同狀態時最多每 0.1 秒重算一次，並重複使用同一塊影像資料
+  renderClouds(t){const cw=this.cloudCv.width,ch=this.cloudCv.height;if(this._cImg&&this._cImg.width===cw&&this._cImg.height===ch&&this._cSt===this.state&&t>=this._cT&&t-this._cT<0.1)return;
+    this._cT=t;this._cSt=this.state;const c=this.cloudCv.getContext('2d');if(!this._cImg||this._cImg.width!==cw||this._cImg.height!==ch)this._cImg=c.createImageData(cw,ch);const img=this._cImg;const D=img.data;
     for(let j=0;j<ch;j++){const lat=this.lat(j*4+2);for(let i=0;i<cw;i++){const lon=this.lon(i*4+2);const v=clamp(this.cloud(lon,lat,t),0,1);const k=(j*cw+i)*4;const a=smooth(clamp((v-0.12)/0.7,0,1));const b=235+20*v;D[k]=b;D[k+1]=b;D[k+2]=b;D[k+3]=a*255;}}
     c.putImageData(img,0,0);}
   drawSat(ctx,t){ctx.drawImage(this.baseSat,0,0);this.renderClouds(t);ctx.imageSmoothingEnabled=true;ctx.drawImage(this.cloudCv,0,0,this.W,this.H);}
@@ -1088,7 +1095,7 @@ class WeatherMap{
     for(const k of (this.cityList||['臺北','臺中','高雄'])){const[lo,la]=CITIES[k];const x=this.px(lo),y=this.py(la);ctx.fillStyle=light?'#fff':'#222';ctx.beginPath();ctx.arc(x,y,3,0,7);ctx.fill();
       ctx.save();if(light){ctx.shadowColor='rgba(0,0,0,.9)';ctx.shadowBlur=4;}ctx.fillStyle=light?'#fff':'#222';ctx.font=`bold ${Math.max(12,this.W/(this.box[1]-this.box[0]>20?75:55))}px sans-serif`;const dx=(k==='臺北'||k==='宜蘭'||k==='花蓮'||k==='臺東')?6:-6;ctx.textAlign=dx>0?'left':'right';ctx.fillText(k,x+dx,y+4);ctx.restore();}
     ctx.textAlign='left';}
-  draw(t){const ctx=this.ctx;this.t=t;
+  draw(t){if(!OnScreen(this.cv))return;const ctx=this.ctx;this.t=t;
     if(this.mode==='sat'){this.drawSat(ctx,t);this.drawCities(ctx,true);}
     else if(this.mode==='chart'){this.drawChart(ctx);this.drawCities(ctx,false);}
     else {this.drawSat(ctx,t);ctx.globalAlpha=this.blend;this.drawChart(ctx);ctx.globalAlpha=1;this.drawCities(ctx,this.blend<0.5);}
@@ -1188,6 +1195,8 @@ function lineChart(cv,cfg){fitCanvas(cv);const c=cv.getContext('2d');const W=cv.
 const Globe=(()=>{
   let renderer,scene,camera,earth,clouds,atmo,group,sun,texCv,texCtx,baseCv,cloudTex,earthTex,ok=false;
   let rotY=0,rotX=0.35,tRotY=null,tRotX=null,dist=3.2,tDist=3.2,spin=true,showClouds=true,season=0,marker,labelEl;
+  // dirty：畫面需要重畫；texDirty：地球貼圖要依二氧化碳重畫；poke：最後一次拖曳、縮放的時間；tmpCv：畫海冰用的暫存畫布（重複使用）
+  let dirty=true,texDirty=false,poke=0,lastR=0,tmpCv=null;
   const W_RINGS=decodeRings(GEO_WORLD,10);
   function lonlat2v(lon,lat,r=1){const phi=(lon+180)/180*Math.PI,la=lat*Math.PI/180;return new THREE.Vector3(-Math.cos(phi)*Math.cos(la)*r,Math.sin(la)*r,Math.sin(phi)*Math.cos(la)*r);}
   function buildBase(){
@@ -1219,7 +1228,9 @@ const Globe=(()=>{
     c.drawImage(l,0,0);
     baseCv._mask=m;
   }
-  function paintEarth(){paintInto(texCtx,G.dT);if(earthTex)earthTex.needsUpdate=true;}
+  function paintNow(){paintInto(texCtx,G.dT);if(earthTex)earthTex.needsUpdate=true;texDirty=false;dirty=true;}
+  // 二氧化碳滑桿每動一下只做記號，等地球真的要畫的那一格才重畫一次貼圖
+  function paintEarth(){texDirty=true;}
   function paintInto(c,dT){ // 依暖化幅度畫海冰（dT：相對今日）
     const W=2048,H=1024;c.drawImage(baseCv,0,0);
     const iceLat=clamp(72+dT*2.5,68,88); // 北極海冰邊界（示意）
@@ -1227,7 +1238,7 @@ const Globe=(()=>{
     const gi=c.createLinearGradient(0,0,0,Y(iceLat-3));gi.addColorStop(0,'rgba(240,248,255,.97)');gi.addColorStop(.85,'rgba(230,242,250,.9)');gi.addColorStop(1,'rgba(230,242,250,0)');
     c.save();c.globalCompositeOperation='source-over';
     // 只畫在海上：用遮罩反向
-    const tmp=document.createElement('canvas');tmp.width=W;tmp.height=H;const tc=tmp.getContext('2d');tc.fillStyle=gi;
+    if(!tmpCv){tmpCv=document.createElement('canvas');tmpCv.width=W;tmpCv.height=H;}const tmp=tmpCv,tc=tmp.getContext('2d');tc.globalCompositeOperation='source-over';tc.clearRect(0,0,W,H);tc.fillStyle=gi;
     for(let x=0;x<W;x+=8){const wob=Noise.fbm(x/120,3.3,3)*3;tc.fillRect(x,0,8,Y(iceLat-3+wob));}
     tc.globalCompositeOperation='destination-out';tc.drawImage(baseCv._mask,0,0);
     c.drawImage(tmp,0,0);
@@ -1251,7 +1262,7 @@ const Globe=(()=>{
     const sg=new THREE.BufferGeometry();const sp=[];for(let i=0;i<1500;i++){const v=new THREE.Vector3().randomDirection().multiplyScalar(40+Math.random()*10);sp.push(v.x,v.y,v.z);}sg.setAttribute('position',new THREE.Float32BufferAttribute(sp,3));scene.add(new THREE.Points(sg,new THREE.PointsMaterial({color:0xffffff,size:0.08,sizeAttenuation:true,transparent:true,opacity:.8})));
     group=new THREE.Group();scene.add(group);
     buildBase();texCv=document.createElement('canvas');texCv.width=2048;texCv.height=1024;texCtx=texCv.getContext('2d');
-    earthTex=new THREE.CanvasTexture(texCv);earthTex.colorSpace=THREE.SRGBColorSpace;earthTex.anisotropy=4;paintEarth();
+    earthTex=new THREE.CanvasTexture(texCv);earthTex.colorSpace=THREE.SRGBColorSpace;earthTex.anisotropy=4;paintNow();
     earth=new THREE.Mesh(new THREE.SphereGeometry(1,96,64),new THREE.MeshPhongMaterial({map:earthTex,shininess:18,specular:new THREE.Color(0x335577)}));group.add(earth);
     cloudTex=new THREE.CanvasTexture(buildClouds());
     clouds=new THREE.Mesh(new THREE.SphereGeometry(1.012,96,64),new THREE.MeshLambertMaterial({map:cloudTex,transparent:true,depthWrite:false}));group.add(clouds);
@@ -1266,23 +1277,28 @@ const Globe=(()=>{
     labelEl=el('div',{class:'globe-label'},'臺灣');host.appendChild(labelEl);
     // 拖曳旋轉
     let drag=null;const cvs=renderer.domElement;
-    const pinch=addPinch(cvs,k=>{tDist=clamp(tDist*k,1.5,5);});
-    cvs.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];cvs.setPointerCapture(e.pointerId);tRotY=tRotX=null;});
-    cvs.addEventListener('pointermove',e=>{if(!drag||pinch.active)return;rotY+=(e.clientX-drag[0])*0.006;rotX=clamp(rotX+(e.clientY-drag[1])*0.006,-1.3,1.3);drag=[e.clientX,e.clientY];});
+    const pinch=addPinch(cvs,k=>{tDist=clamp(tDist*k,1.5,5);poke=performance.now();});
+    cvs.addEventListener('pointerdown',e=>{poke=performance.now();drag=[e.clientX,e.clientY];cvs.setPointerCapture(e.pointerId);tRotY=tRotX=null;});
+    cvs.addEventListener('pointermove',e=>{if(!drag||pinch.active)return;poke=performance.now();rotY+=(e.clientX-drag[0])*0.006;rotX=clamp(rotX+(e.clientY-drag[1])*0.006,-1.3,1.3);drag=[e.clientX,e.clientY];});
     cvs.addEventListener('pointerup',()=>drag=null);
-    cvs.addEventListener('wheel',e=>{e.preventDefault();tDist=clamp(tDist+e.deltaY*0.002,1.5,5);},{passive:false});
+    cvs.addEventListener('wheel',e=>{e.preventDefault();poke=performance.now();tDist=clamp(tDist+e.deltaY*0.002,1.5,5);},{passive:false});
     G.on(paintEarth);
     ok=true;resize();
   }
-  function resize(){if(!ok)return;const h=renderer.domElement.parentElement;const w=h.clientWidth,hh=h.clientHeight;renderer.setSize(w,hh);camera.aspect=w/hh;camera.updateProjectionMatrix();}
+  function resize(){if(!ok)return;const h=renderer.domElement.parentElement;const w=h.clientWidth,hh=h.clientHeight;renderer.setSize(w,hh);camera.aspect=w/hh;camera.updateProjectionMatrix();dirty=true;}
   function flyTo(lon,lat,d=1.9){const v=lonlat2v(lon,lat);let ty=Math.atan2(-v.x,v.z);while(ty-rotY>Math.PI)ty-=2*Math.PI;while(ty-rotY<-Math.PI)ty+=2*Math.PI;tRotY=ty;tRotX=lat*Math.PI/180;tDist=d;spin=false;$('#gSpin').checked=false;}
   let last=0;
   function frame(t){if(!ok)return;const dt=Math.min(0.05,(t-last)/1000||0);last=t;
+    if(!OnScreen(renderer.domElement))return;
+    if(texDirty)paintNow();
+    // 沒有轉動、縮放、拖曳也沒有設定改變時不必每格重畫；只剩雲慢慢飄時，每 0.2 秒畫一次就夠
+    const moving=dirty||spin||tRotY!=null||Math.abs(tDist-dist)>1e-4||t-poke<400;
+    if(!moving&&!(showClouds&&t-lastR>200))return;dirty=false;lastR=t;
     const kk=1-Math.exp(-dt*3.5);if(tRotY!=null){rotY+=(tRotY-rotY)*kk;rotX+=(tRotX-rotX)*kk;if(Math.abs(tRotY-rotY)<1e-3)tRotY=tRotX=null;}
     else if(spin)rotY+=dt*0.12;
     dist+=(tDist-dist)*kk;camera.position.z=dist;
     group.rotation.set(rotX,rotY,0,'XYZ');
-    clouds.visible=showClouds;clouds.rotation.y+=dt*0.012;
+    clouds.visible=showClouds;clouds.rotation.y=t*0.000012; // 依時間算位置，少畫幾格也不會停住
     // 太陽方向：季節改變直射緯度
     const dec=season*23.4*Math.PI/180;sun.position.set(Math.cos(dec)*3*Math.sin(-0.9),Math.sin(dec)*3,Math.cos(dec)*3*Math.cos(-0.9));
     const sd=sun.position.clone().applyEuler(new THREE.Euler(rotX,0,0));sun.position.copy(sd);
@@ -1291,7 +1307,7 @@ const Globe=(()=>{
     const wp=marker.getWorldPosition(new THREE.Vector3());const facing=wp.clone().normalize().dot(camera.position.clone().sub(wp).normalize())>0.1;
     const sp=wp.project(camera);const hEl=renderer.domElement;labelEl.style.left=((sp.x+1)/2*hEl.clientWidth)+'px';labelEl.style.top=((1-sp.y)/2*hEl.clientHeight)+'px';labelEl.style.display=facing?'block':'none';
   }
-  return {init,frame,resize,flyTo,set spin(v){spin=v},set clouds(v){showClouds=v},set season(v){season=v},reset(){tRotY=0;tRotX=0.35;tDist=3.2;},
+  return {init,frame,resize,flyTo,set spin(v){spin=v;dirty=true},set clouds(v){showClouds=v;dirty=true},set season(v){season=v;dirty=true},reset(){tRotY=0;tRotX=0.35;tDist=3.2;},
     paintTexture(c){if(!baseCv)buildBase();paintInto(c,0);}}; // 給「全球氣候事件」頁的地球共用貼圖
 })();
 
@@ -1342,7 +1358,7 @@ const Water=(()=>{
           if(!(mode==='dew'||mode==='frost'||mode==='fog')){if(best&&bd<120)best.w+=0.35;else clouds.push({x:p.x,y:p.y,w:3});}p.dead=1;}}
       else if(p.k==='r'||p.k==='s'||p.k==='h'){p.x+=p.vx*dt+(p.k==='s'?Math.sin(p.y*0.05)*20*dt:0);p.y+=p.vy*dt;
         const gy=groundY(p.x);
-        if(p.k==='h'&&p.y>CLOUD_Y+40&&p.up!==1&&Math.random()<dt*hailK*0.8&&p.bounce<3){p.vy=-120;p.up=1;p.bounce=(p.bounce||0)+1;p.size=(p.size||2)+1;}
+        if(p.k==='h'&&p.y>CLOUD_Y+40&&p.up!==1&&Math.random()<dt*hailK*0.8&&(p.bounce||0)<3){p.vy=-120;p.up=1;p.bounce=(p.bounce||0)+1;p.size=(p.size||2)+1;}
         if(p.up===1&&p.y<CLOUD_Y+5){p.up=0;p.vy=160;}
         if(p.y>=gy){p.dead=1;if(p.x<380){}else if(p.k==='s'&&Ta(gy)<=0.5){snow+=1;}else{if(Math.random()<0.35)parts.push({k:'g',x:p.x,y:gy+20+Math.random()*60});else parts.push({k:'f',x:p.x,y:gy});land+=0.2;}}}
       else if(p.k==='f'){ // 地表逕流：沿坡往大海流
@@ -1412,7 +1428,10 @@ const Water=(()=>{
     // 水量統計
     const vap=parts.filter(p=>p.k==='v').length,cl=clouds.reduce((s,c)=>s+c.w,0),drop=parts.filter(p=>'rsh'.includes(p.k)).length;
     const gw=parts.filter(p=>p.k==='g'||p.k==='f').length;ground=gw;
-    const bars=$('#wBars');if(bars)bars.innerHTML=[['空氣中的水蒸氣',vap,60,'#9fd3ff'],['雲裡的小水滴、冰晶',cl,120,'#ffffff'],['正在降落的雨雪',drop,60,'#5fb0ff'],['地表水與地下水',gw+Math.round(snow),60,'#3d8fd6']].map(([n,v,m,c])=>`<div class="bar"><span>${n}</span><i style="width:${clamp(v/m*100,2,100)}%;background:${c}"></i><b>${Math.round(v)}</b></div>`).join('');
+    // 水量長條：第一次建立，之後每格只改寬度和數字，不再每格重建整段 HTML
+    const bars=$('#wBars');if(bars){const B=[['空氣中的水蒸氣',vap,60,'#9fd3ff'],['雲裡的小水滴、冰晶',cl,120,'#ffffff'],['正在降落的雨雪',drop,60,'#5fb0ff'],['地表水與地下水',gw+Math.round(snow),60,'#3d8fd6']];
+      if(bars.children.length!==B.length)bars.innerHTML=B.map(([n,v,m,c])=>`<div class="bar"><span>${n}</span><i style="background:${c}"></i><b></b></div>`).join('');
+      B.forEach(([n,v,m],k)=>{const row=bars.children[k],w=clamp(v/m*100,2,100).toFixed(1)+'%',t=String(Math.round(v));if(row.children[1].style.width!==w)row.children[1].style.width=w;if(row.children[2].textContent!==t)row.children[2].textContent=t;});}
   }
 
   // ===== 放大鏡：看水蒸氣怎麼變成露、霜、霧 =====
@@ -1666,7 +1685,8 @@ const Fronts=(()=>{
       for(const dir of [1,0]){let guard=0;while(guard++<5000){const end=dir?line[line.length-1]:line[0];const nb=(adj.get(key(end))||[]).find(n=>!used.has(n));if(nb==null)break;used.add(nb);const s=segs[nb];const nxt=key(s[0])===key(end)?s[1]:s[0];if(dir)line.push(nxt);else line.unshift(nxt);}}
       if(line.length>best.length)best=line;}
     // 平滑、抽稀
-    let pts=best.filter((p,i)=>i%2===0||i===best.length-1);for(let it=0;it<2;it++){const q=[pts[0]];for(let i=0;i<pts.length-1;i++){const[a,b]=[pts[i],pts[i+1]];q.push([a[0]*0.75+b[0]*0.25,a[1]*0.75+b[1]*0.25],[a[0]*0.25+b[0]*0.75,a[1]*0.25+b[1]*0.75]);}q.push(pts[pts.length-1]);pts=q;}
+    // 冷暖場整片同號時找不到鋒面線（best 少於 2 點），不畫鋒面，避免後面讀到 undefined 而當掉
+    let pts=best.length<2?[]:best.filter((p,i)=>i%2===0||i===best.length-1);for(let it=0;it<2&&pts.length>=2;it++){const q=[pts[0]];for(let i=0;i<pts.length-1;i++){const[a,b]=[pts[i],pts[i+1]];q.push([a[0]*0.75+b[0]*0.25,a[1]*0.75+b[1]*0.25],[a[0]*0.25+b[0]*0.75,a[1]*0.25+b[1]*0.75]);}q.push(pts[pts.length-1]);pts=q;}
     if(pts.length&&pts[0][0]>pts[pts.length-1][0])pts.reverse();
     front=pts.filter((p,i)=>i%3===0||i===pts.length-1);
     // 2) 鋒面種類
@@ -1763,7 +1783,8 @@ const tyHr=s=>{const m=s.match(/(\d+)\/(\d+) (\d+)時/);return Date.UTC(2026,+m[
 const tyFmt=h=>{const d=new Date(Math.round(h)*3600000);return `${d.getUTCMonth()+1}/${d.getUTCDate()} ${String(d.getUTCHours()).padStart(2,'0')}時`;};
 const CHAMPI_LEE=[121.75,23.35],CHAMPI_SPOTS={成功:[121.37,23.10],南方澳:[121.87,24.58]};
 function tyFeel(v){return v<10.8?'風不太大':v<17.2?'大樹搖晃，走路吃力':v<32.7?'像高速公路上汽車的速度，樹枝折斷':v<51?'比高速公路汽車還快，大樹倒、屋頂被掀':'比汽車快很多，非常危險';}
-function tyP(v){return Math.round(1008-0.034*v*v);}
+// 中心氣壓：風速越大氣壓越低，但設下限 880 百帕，不會低於有紀錄以來最低的約 870 百帕
+function tyP(v){return Math.round(Math.max(880,1008-0.034*v*v));}
 const Typhoon=(()=>{
   let map,mapEA,mapTW,zoomUser=null,showYL=false,chPhase=-1,chain,info,mode='replay',idx=0,play=false,sst=29,high=6,ty=null,track=[],running=false,acc=0,summary=null,lastSST=29,lastHigh=6;
   const STORM={replay:TY_PODUL,champi:TY_CHAMPI};
@@ -2045,17 +2066,18 @@ const SpinExplain=(()=>{
     if(view==='space'&&spinOn){const r=R+12,a0=-hemi*T*OMEGA;ctx.strokeStyle='#ffd54f';ctx.lineWidth=4;ctx.beginPath();ctx.arc(X,Y,r,a0-0.2,a0-hemi*1.6-0.2,hemi>0);ctx.stroke();const ae=a0-hemi*1.6-0.2;arrow(X+Math.cos(ae)*r,Y+Math.sin(ae)*r,ae-hemi*Math.PI/2,1,'#ffd54f',4);}}
   function stepA(dt){const{R,L,Rt}=dGeo();ctx.fillStyle='#14263d';ctx.fillRect(0,0,W,H);
     if(spinOn)disk.a+=hemi*OMEGA*dt;
-    disk.balls.forEach(b=>{if(!b.on)return;b.p[0]+=b.v[0]*dt;b.p[1]+=b.v[1]*dt;b.tr.push(rot(b.p,-disk.a));if(Math.hypot(...b.p)>1.02||b.tr.length>600)b.on=false;});
+    disk.balls.forEach(b=>{if(!b.on)return;b.p[0]+=b.v[0]*dt;b.p[1]+=b.v[1]*dt;b.tr.push(rot(b.p,-disk.a));b.ti.push([...b.p]);if(Math.hypot(...b.p)>1.02||b.tr.length>600)b.on=false;});
     drawDisk(L,R,disk.a,'space');drawDisk(Rt,R,0,'disk');
     const col=i=>['#ff4d4d','#ffffff','#1e3a8a','#ff9f1c','#2ec4b6','#e040fb','#222','#9be15d'][i%8];
     disk.balls.forEach((b,i)=>{ctx.lineWidth=4;ctx.strokeStyle=col(i);
-      ctx.beginPath();b.tr.forEach((q,j)=>{const p=rot(q,disk.a);const x=L[0]+p[0]*R,y=L[1]+p[1]*R;j?ctx.lineTo(x,y):ctx.moveTo(x,y);});ctx.stroke();
+      // 左圖（從太空看）畫球在太空中的真實位置，所以是一條直線；右圖畫球在圓盤上留下的痕跡
+      ctx.beginPath();b.ti.forEach((p,j)=>{const x=L[0]+p[0]*R,y=L[1]+p[1]*R;j?ctx.lineTo(x,y):ctx.moveTo(x,y);});ctx.stroke();
       ctx.beginPath();b.tr.forEach((q,j)=>{const x=Rt[0]+q[0]*R,y=Rt[1]+q[1]*R;j?ctx.lineTo(x,y):ctx.moveTo(x,y);});ctx.stroke();
       if(b.on){const q=rot(b.p,-disk.a);[[L[0]+b.p[0]*R,L[1]+b.p[1]*R],[Rt[0]+q[0]*R,Rt[1]+q[1]*R]].forEach(([x,y])=>{ctx.fillStyle=col(i);ctx.beginPath();ctx.arc(x,y,8,0,7);ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();});}});
     if(press&&press.cur){const[x0,y0]=press.scr,[x1,y1]=press.cur;if(Math.hypot(x1-x0,y1-y0)>10)arrow(x0,y0,Math.atan2(y1-y0,x1-x0),Math.hypot(x1-x0,y1-y0),'rgba(255,255,255,.8)',3);}
     label(L[0],24,'🛰️ 從太空看：球直直飛','#10324f',14);label(Rt[0],24,`🧍 站在圓盤上看：球往${spinOn?(hemi>0?'右':'左'):'前直直'}${spinOn?'彎':'走'}`,'#b24a00',14);
     if(!disk.balls.length)label(W/2,H-12,TOUCH?'👆 點一下圓盤丟球':'🖱️ 點一下圓盤丟球','#10324f',14);}
-  function throwBall(p,v){const n=Math.hypot(...v)||1;disk.balls.push({p:[...p],v:[v[0]/n*BALL_V,v[1]/n*BALL_V],tr:[],on:true});if(disk.balls.length>8)disk.balls.shift();}
+  function throwBall(p,v){const n=Math.hypot(...v)||1;disk.balls.push({p:[...p],v:[v[0]/n*BALL_V,v[1]/n*BALL_V],tr:[],ti:[],on:true});if(disk.balls.length>8)disk.balls.shift();}
   function four(){for(let k=0;k<4;k++){const q=[Math.cos(k*Math.PI/2+0.3)*0.95,Math.sin(k*Math.PI/2+0.3)*0.95],p=rot(q,disk.a);throwBall(p,[-p[0],-p[1]]);}}
   // ---- C：拖動颱風 ----
   let LON0=114,LONS=16;const LATC=23.7,TWC=[120.95,23.7];
@@ -2271,10 +2293,11 @@ const Impacts=(()=>{
     if(endX<880){c.fillStyle='#fff';c.font='bold 14px sans-serif';c.fillText('融冰湖',Math.max(endX+30,660),lake-8);}
     c.fillStyle='rgba(255,255,255,.9)';c.font='13px sans-serif';c.fillText('冰河退去後留下碎石',Math.min(endX+40,560),gs(Math.min(endX+40,560))+34);
     return `冰河是山上長年不化的冰，像一條很慢很慢往下流的「冰的河」。暖化時，融掉的冰比山上新下的雪還多，冰河就<b>往後退、變薄</b>，前端留下融冰湖和碎石。課本中秘魯的冰河，從 1978 年到 2011 年退了很長一段。全世界的山岳冰河，到 2100 年大約會再失去 1/4 到 1/3 的冰，靠冰河融水生活的地方會缺水。`;}
-  function update(){W=G.temp-13.8;const fn=[arctic,sea,heat,rain,drought,ty];cvs().forEach((cv,i)=>{if(!cv)return;const c=prep(cv);const txt=fn[i](c);const p=$('#kT'+(i+1));if(p&&p.dataset.w!==W.toFixed(2)+i){p.innerHTML=txt;p.dataset.w=W.toFixed(2)+i;}});
-    const g=$('#kGlacier');if(g){const txt=glacier(g);const p=$('#kTG');if(p.dataset.w!==W.toFixed(2)){p.innerHTML=txt;p.dataset.w=W.toFixed(2);}}
-    const h=$('#kImpHead');if(h)h.innerHTML=`目前設定：二氧化碳 <b>${Math.round(G.co2)} ppm</b> → 全球平均比工業革命前升溫約 <b style="color:#d12a2a">${W.toFixed(1)}℃</b>（2024 年實際約 1.5℃，近十年平均約 1.2℃）。把上面的二氧化碳調高或調低，看看每一張圖怎麼變。`;}
-  function frame(dt){t+=dt;update();}
+  // vis＝true 時（每一格的動畫）只重畫在畫面上的圖；調整二氧化碳時全部重畫
+  function update(vis){W=G.temp-13.8;const fn=[arctic,sea,heat,rain,drought,ty];cvs().forEach((cv,i)=>{if(!cv||(vis===true&&!OnScreen(cv)))return;const c=prep(cv);const txt=fn[i](c);const p=$('#kT'+(i+1));if(p&&p.dataset.w!==W.toFixed(2)+i){p.innerHTML=txt;p.dataset.w=W.toFixed(2)+i;}});
+    const g=$('#kGlacier');if(g&&!(vis===true&&!OnScreen(g))){const txt=glacier(g);const p=$('#kTG');if(p.dataset.w!==W.toFixed(2)){p.innerHTML=txt;p.dataset.w=W.toFixed(2);}}
+    const h=$('#kImpHead');if(h&&h.dataset.w!==W.toFixed(2)){h.dataset.w=W.toFixed(2);h.innerHTML=`目前設定：二氧化碳 <b>${Math.round(G.co2)} ppm</b> → 全球平均比工業革命前升溫約 <b style="color:#d12a2a">${W.toFixed(1)}℃</b>（2024 年實際約 1.5℃，近十年平均約 1.2℃）。把上面的二氧化碳調高或調低，看看每一張圖怎麼變。`;}}
+  function frame(dt){t+=dt;update(true);}
   // ===== 雨量等級：生活化的比喻 =====
   let rv=120,rt=0;
   const CAT=v=>v>=500?['超大豪雨','#6a1b9a','大範圍淹水，山區可能發生土石流，一定要聽從撤離指示']:v>=350?['大豪雨','#c62828','低窪地區淹水，河水暴漲，不要靠近河邊和山坡']:v>=200?['豪雨','#ef6c00','路面積水、水溝滿出來，可能停班停課']:v>=80?['大雨','#f9a825','撐傘也會淋溼褲子和鞋子，路上有積水']:v>=10?['一般的雨','#43a047','撐傘就可以正常出門']:['毛毛雨或沒下雨','#78909c','幾乎不會影響生活'];
@@ -2282,7 +2305,7 @@ const Impacts=(()=>{
     $('#kRainv').innerHTML=`24 小時累積 <b>${v}</b> 毫米 → <b style="color:${col}">${c}</b>`;
     $('#kRainLife').innerHTML=`<b>如果雨水都不流走：</b>地上會積 <b>${(v/10).toFixed(1)} 公分</b>深的水（上圖以六年級學生約 150 公分的身高對照）。實際上雨水會流進水溝、河川或滲進地下，但下得太快、太多時就會淹水。<br><b>生活中會怎樣：</b>${life}`;
     $('#kRainBottle').innerHTML=`<b>一塊 1 公尺×1 公尺的地面</b>（大約兩張課桌大），24 小時會接到 <b>${L} 公升</b>的雨水，等於 <b>${Math.round(L/2)} 瓶</b> 2 公升的大寶特瓶！<br><b>整間教室</b>（約 8 公尺×9 公尺）會接到約 <b>${(L*72/1000).toFixed(1)} 公噸</b>的水，大約是 <b>${Math.round(L*72/200)} 個</b>裝滿水的浴缸。`;}
-  function drawRain(dt){rt+=dt;const cv=$('#kRainCv');if(!cv)return;fitCanvas(cv);const c=cv.getContext('2d');c.setTransform(cv.width/760,0,0,cv.height/330,0,0);c.clearRect(0,0,760,330);
+  function drawRain(dt){rt+=dt;const cv=$('#kRainCv');if(!cv||!OnScreen(cv))return;fitCanvas(cv);const c=cv.getContext('2d');c.setTransform(cv.width/760,0,0,cv.height/330,0,0);c.clearRect(0,0,760,330);
     const[cat,col]=CAT(rv);
     // 左：雨勢
     const sky=c.createLinearGradient(0,0,0,330);const d=clamp(rv/500,0,1);sky.addColorStop(0,`rgb(${Math.round(170-100*d)},${Math.round(200-110*d)},${Math.round(230-110*d)})`);sky.addColorStop(1,'#cfd8dc');c.fillStyle=sky;c.fillRect(0,0,760,330);
@@ -2329,7 +2352,7 @@ const RealWx=(()=>{
   async function loadArchive(){if(window.CWA_ARCHIVE){arch=window.CWA_ARCHIVE;return true;}const ok=await loadScript(AR+'index.js',5000);arch=ok&&window.CWA_ARCHIVE?window.CWA_ARCHIVE:null;return !!arch;}
   function archInfo(){if(!arch)return '本機還沒有存檔。';const n=arch.products.reduce((s,p)=>s+p.frames.length,0)+arch.sfc.length;const all=arch.products.flatMap(p=>p.frames.map(f=>f.t)).concat(arch.sfc.map(f=>f.t)).sort();return `本機存檔共 ${n} 張圖（${all.length?all[0].slice(0,10)+' ～ '+all[all.length-1].slice(0,10):''}），最後更新 ${arch.updated}。`;}
   function setMode(m){mode=m;$$('#rMode .chip').forEach(b=>b.classList.toggle('on',b.dataset.v===m));$('#rLiveOnly').style.display=m==='live'?'':'none';$('#rArchOnly').style.display=m==='arch'?'':'none';
-    $$('#rStep .chip[data-v="1"]').forEach(b=>b.style.display=m==='live'?'':'none');if(m==='arch'&&sat.step===1){sat.step=1;}
+    $$('#rStep .chip[data-v="1"]').forEach(b=>b.style.display=m==='live'?'':'none');if(m==='arch'&&sat.step===1){sat.step=6;$$('#rStep .chip').forEach(b=>b.classList.toggle('on',b.dataset.v==='6'));} // 存檔模式沒有每 10 分鐘，改回每 1 小時
     sat.cache={};sfc.cache={};
     if(m==='arch'){if(!arch){status('💾 本機還沒有存檔。請先在 <b>單元一</b> 資料夾按兩下「真實天氣_立即存檔.bat」（需要網路），之後沒網路也能看。','bad');sat.frames=[];sfc.frames=[];showSat();showSfc();buildTy(false);buildCmp();return;}
       status('💾 正在看<b>本機存檔</b>（不需要網路）。'+archInfo(),'ok');buildProdChips();buildSat();buildSfc();buildTy(true);buildCmp();}
@@ -2399,8 +2422,10 @@ const RealWx=(()=>{
     let names=[];try{names=Object.keys(TYPHOON||{});}catch(e){}
     if(!ok||!names.length){box.innerHTML='<h3>🌀 目前的颱風</h3><p>目前西北太平洋沒有中央氣象署發布消息的颱風。颱風季（夏、秋）時再回來看看！</p>';return;}
     let txt='';try{const doc=new DOMParser().parseFromString(TY_LIST_1['C'],'text/html');txt=[...doc.querySelectorAll('.panel')].map(p=>{const h=p.querySelector('.panel-title');const b=p.querySelector('.panel-body');return `<div class="tyc"><b>${esc(h?h.textContent.replace(/\s+/g,' ').trim():'')}</b><p>${esc(b?b.textContent.trim():'')}</p></div>`;}).join('');}catch(e){}
-    const imgs=names.map(n=>{const nm=esc((TYPHOON[n].Name&&TYPHOON[n].Name.C)||n);const u=`${BASE}/Data/${DataPath}PTA_${TY_DataTime}-96_${encodeURIComponent(n)}_zhtw.png`;return `<figure><img src="${u}" alt="${nm}颱風潛勢路徑圖" loading="lazy" onerror="this.parentElement.style.display='none'"><figcaption>${nm}颱風 路徑潛勢預測圖（白色圓圈越來越大，表示越久以後的位置越難預測）</figcaption></figure>`;}).join('');
-    box.innerHTML=`<h3>🌀 目前的颱風（中央氣象署 ${esc(TY_TIME&&TY_TIME.C||'')}）</h3>${txt}${imgs}<p class="src">試試看：對照課本「颱風行進路線圖」，這個颱風是往哪個方向走？強度是輕度、中度還是強烈？</p>`;}
+    // 氣象署網頁的變數名稱如果改版或不見，不要讓整頁出錯，改顯示提示文字
+    let dp,dt,tt;try{dp=DataPath;dt=TY_DataTime;tt=TY_TIME;}catch(e){box.innerHTML='<h3>🌀 目前的颱風</h3><p>暫時讀不到中央氣象署的颱風資料，請稍後再試，或直接到中央氣象署網站查看。</p>';return;}
+    const imgs=names.map(n=>{const nm=esc((TYPHOON[n].Name&&TYPHOON[n].Name.C)||n);const u=`${BASE}/Data/${dp}PTA_${dt}-96_${encodeURIComponent(n)}_zhtw.png`;return `<figure><img src="${u}" alt="${nm}颱風潛勢路徑圖" loading="lazy" onerror="this.parentElement.style.display='none'"><figcaption>${nm}颱風 路徑潛勢預測圖（白色圓圈越來越大，表示越久以後的位置越難預測）</figcaption></figure>`;}).join('');
+    box.innerHTML=`<h3>🌀 目前的颱風（中央氣象署 ${esc(tt&&tt.C||'')}）</h3>${txt}${imgs}<p class="src">試試看：對照課本「颱風行進路線圖」，這個颱風是往哪個方向走？強度是輕度、中度還是強烈？</p>`;}
   function buildCmp(){const box=$('#rCmp');if(!arch||!arch.fcst.length){box.innerHTML='<h3>🔮 預測對答案</h3><p>每天存檔後，這裡可以把「氣象署幾天前的預測圖」和「當天真正的分析圖」並排比較，看看預測準不準。現在本機存檔還不夠，請持續每天存檔。</p>';return;}
     const iss=arch.fcst.slice().reverse();const byT={};arch.sfc.forEach(s=>byT[s.t]=s);
     box.innerHTML=`<h3>🔮 預測對答案</h3><div class="ctl"><label>發布時間</label><select id="rCmpI" class="sel">${iss.map((x,i)=>`<option value="${i}">${x.issue} 發布</option>`).join('')}</select><span></span></div><div class="chips" id="rCmpD"></div><div class="two" style="margin-top:8px"><div><b>🔮 當時的預測</b><div class="rimg fcst"><img id="rCmpA" alt="預測圖"></div></div><div><b>📋 實際的分析圖</b><div class="rimg" id="rCmpBw"><img id="rCmpB" alt="分析圖"></div></div></div><p id="rCmpN" class="src"></p>`;
@@ -2490,11 +2515,13 @@ const WindTW=(()=>{
     partGeo.attributes.position.needsUpdate=true;partGeo.attributes.color.needsUpdate=true;headGeo.attributes.position.needsUpdate=true;headGeo.attributes.color.needsUpdate=true;}
   // ---- 雲與雨 ----
   let clouds=[];
-  function setClouds(list){while(cloudGrp.children.length)cloudGrp.remove(cloudGrp.children[0]);clouds=[];
+  // 移除雲、霧的 sprite 時一併釋放材質（貼圖是共用的，不釋放），切換很多次也不會越用越多記憶體
+  function clearGrp(g){while(g.children.length){const o=g.children[0];g.remove(o);if(o.material)o.material.dispose();}}
+  function setClouds(list){clearGrp(cloudGrp);clouds=[];
     for(const c of list){const n=c.n||6;for(let k=0;k<n;k++){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:c.dark?texD:texW,transparent:true,depthWrite:false,opacity:c.op??0.95}));
       const lon=c.lon+(Math.random()-.5)*c.r*2,lat=c.lat+(Math.random()-.5)*c.r*1.4;const sz=(c.size||40)*(0.7+Math.random()*0.6);s.scale.set(sz,sz*(c.tall?1.4:0.6),1);
       s.position.set(X(lon),(Math.max(0,elev(lon,lat))*VE)+(c.alt||14)+Math.random()*4,Z(lat));cloudGrp.add(s);clouds.push({s,rain:c.rain,lon,lat});}}}
-  function setGlow(list){for(const g of [hazeGrp,glowGrp])while(g.children.length)g.remove(g.children[0]);
+  function setGlow(list){for(const g of [hazeGrp,glowGrp])clearGrp(g);
     for(const h of list){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:h.kind==='haze'?texHaze:texGlow,transparent:true,depthWrite:false,opacity:h.op||0.7}));s.scale.set(h.size,h.size*(h.flat||0.45),1);s.position.set(X(h.lon),(Math.max(0,elev(h.lon,h.lat))*VE)+(h.alt||4),Z(h.lat));(h.kind==='haze'?hazeGrp:glowGrp).add(s);}}
   let drops=[];
   function stepRain(dt){const rc=clouds.filter(c=>c.rain);if(!rc.length){if(drops.length){drops=[];rainPos.fill(0);rainGeo.attributes.position.needsUpdate=true;}return;}
@@ -2659,6 +2686,7 @@ const WindTW=(()=>{
     c.fillStyle='rgba(0,0,0,.55)';roundRect(c,16,506,768,40,10);c.fill();c.fillStyle='#fff';c.font='bold 18px sans-serif';c.fillText(win?'冬天：空氣從冷的大陸（高氣壓）吹向較暖的海洋 → 臺灣吹東北季風':'夏天：空氣從涼的海洋（高氣壓）吹向炎熱的大陸 → 臺灣吹西南季風',400,532);
     c.restore();}
   function frame(t,dt){clockT+=dt;if(!ok)return;if(topic&&topic.cause){drawCause(dt);return;}
+    if(!OnScreen(host))return; // 子分頁沒顯示或捲到畫面外時，不模擬粒子也不渲染 3D
     const k=1-Math.exp(-dt*2.5);if(tAz!=null){az+=(tAz-az)*k;cel+=(tEl-cel)*k;dist+=(tDist-dist)*k;tgt.lerp(tTgt,k);if(Math.abs(tAz-az)<0.002&&Math.abs(tDist-dist)<0.5)tAz=tEl=tDist=tTgt=null;}
     camera.position.set(tgt.x+dist*Math.cos(cel)*Math.sin(az),tgt.y+dist*Math.sin(cel),tgt.z+dist*Math.cos(cel)*Math.cos(az));camera.lookAt(tgt);
     stepParts(Math.min(dt,0.05));stepRain(Math.min(dt,0.05));renderer.render(scene,camera);
@@ -2816,8 +2844,9 @@ const Stripes=(()=>{
     const mk=(y,t)=>{const x=(y-y0+0.5)*sw;c.strokeStyle='#ffd54f';c.lineWidth=2*d;c.strokeRect(x-sw/2,top,sw,H-axis-top);c.fillStyle='#c62828';c.font=`bold ${13*d}px sans-serif`;c.textAlign='right';c.fillText(t,x+sw/2,top-7*d);};
     mk(2024,'2024 年 最熱 ▾');
     if(hover!=null){const x=(hover-y0+0.5)*sw;c.strokeStyle='#111';c.lineWidth=2*d;c.strokeRect(x-sw/2,top,sw,H-axis-top);}
-    const i=(hover??2024)-y0,a=T[i]-13.8;
-    $('#gsRead').innerHTML=`西元 <b>${y0+i}</b> 年：全球平均氣溫約 <b>${T[i].toFixed(2)}℃</b>，比工業革命前（約 1880 年）${a>=0?'高':'低'} <b style="color:${a>0.5?'#c62828':'#1e5bd6'}">${Math.abs(a).toFixed(2)}℃</b>`;}
+    // 起點用資料最早的 1880～1900 年平均（最接近工業革命前、這份資料有的年份）
+    const base=T.slice(0,21).reduce((s,v)=>s+v,0)/21,i=(hover??2024)-y0,a=T[i]-base;
+    $('#gsRead').innerHTML=`西元 <b>${y0+i}</b> 年：全球平均氣溫約 <b>${T[i].toFixed(2)}℃</b>，比 1880～1900 年平均${a>=0?'高':'低'} <b style="color:${a>0.5?'#c62828':'#1e5bd6'}">${Math.abs(a).toFixed(2)}℃</b>`;}
   function init(c){cv=c;const at=e=>{const r=cv.getBoundingClientRect();const n=DATA_GLOBAL.temp.length;hover=clamp(DATA_GLOBAL.y0+Math.floor((e.clientX-r.left)/r.width*n),DATA_GLOBAL.y0,DATA_GLOBAL.y0+n-1);draw();};
     cv.addEventListener('pointermove',at);cv.addEventListener('pointerdown',at);cv.addEventListener('mouseleave',()=>{hover=null;draw();});draw();}
   return {init,draw};
@@ -3101,7 +3130,7 @@ const World=(()=>{
     $('#enWind').oninput=e=>Enso.set(+e.target.value/100);$$('#enPre .chip').forEach(b=>b.onclick=()=>Enso.set(+b.dataset.v));}
   function frame(t,dt){WorldGlobe.frame();Enso.frame(t,dt);TradeWind.frame(t,dt);}
   function resize(){WorldGlobe.resize();BeforeAfter.redraw();Enso.drawMap();}
-  return {init,frame,resize};
+  return {init,frame,resize,stopTour};
 })();
 
 /* ===== 雲和雨：空氣的水杯、寶特瓶做雲、臺灣的三種雨 ===== */
@@ -3135,7 +3164,7 @@ const AirCup=(()=>{
     const s=SC[scen];$('#cdSee').innerHTML=`<b>${s.i} ${s.n}</b>：${s.see}`+(liq>0.05&&!s.w?'<br>👀 現在空氣裝不下了，多出來的水蒸氣變成<b>小水滴</b>（雲、霧或露）。':'');
     if(liq>0.05&&!shown){shown=true;chain.show([{i:'🌡️',t:'氣溫下降',d:'down'},{i:'🥛',t:'空氣能裝的水蒸氣變少',d:'down'},{i:'💧',t:'裝不下了，凝結成小水滴'},{i:s.i==='🧪'?'☁️':s.i,t:s.w||'雲、霧、露'}],'凝結了！');}
     if(liq<=0.05)shown=false;}
-  function frame(t,dt){if(!cv)return;fitCanvas(cv);const nar=cv.clientWidth<560;
+  function frame(t,dt){if(!cv||!OnScreen(cv))return;fitCanvas(cv);const nar=cv.clientWidth<560;
     if(goal!=null){if(wait>0)wait-=dt;else{const d=goal-T;T+=Math.sign(d)*Math.min(Math.abs(d),dt*3.2);if(Math.abs(goal-T)<0.01){T=goal;goal=null;}upd();}}
     const c=ctx;c.save();c.scale(cv.width/W,cv.height/H);
     const warm=clamp((T+5)/43,0,1);const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,`rgb(${lerp(70,240,warm)|0},${lerp(110,170,warm)|0},${lerp(170,120,warm)|0})`);g.addColorStop(1,'#0e1a2b');c.fillStyle=g;c.fillRect(0,0,W,H);
@@ -3184,7 +3213,7 @@ const Bottle=(()=>{
   function release(){if(open||pumps===0){say();return;}open=true;hiss=1;const drop=pumps*1.6;T=25+pumps*1.1-drop;Tg=25;fogG=smoke&&pumps>=3?clamp(pumps/5,0.6,1):pumps>=3?0.12:0.05;fog=fogG;pumps=0;say();}
   function toggleSmoke(){smoke=!smoke;say();}
   function reset(){pumps=0;open=false;T=Tg=25;fog=fogG=0;hiss=0;say();}
-  function frame(t,dt){if(!cv)return;fitCanvas(cv);const nar=cv.clientWidth<560;
+  function frame(t,dt){if(!cv||!OnScreen(cv))return;fitCanvas(cv);const nar=cv.clientWidth<560;
     T+=(Tg-T)*Math.min(1,dt*(open?0.35:2));if(open){fogG=Math.max(0,fogG-dt*0.06);}fog+=(fogG-fog)*Math.min(1,dt*3);if(hiss>0){hiss-=dt;if(hiss<=0)say();}
     if(open&&fog<0.4&&fogG<0.4&&msg.includes('變白'))say();
     const c=ctx;c.save();c.scale(cv.width/W,cv.height/H);c.fillStyle='#14263d';c.fillRect(0,0,W,H);c.fillStyle='#2b3f57';c.fillRect(0,H-30,W,30);
@@ -3291,7 +3320,7 @@ const Rain3=(()=>{
     crPill(c,nar?'暖溼空氣':'⬅ 暖溼空氣被抬上去',nar?690:670,GY-60,'#fff','rgba(200,90,20,.9)',nar?20:15);
     crPill(c,'鋒面',fx-60,GY-40,'#14304f','#d0e4ff',nar?20:15);
     if(!nar){c.fillStyle='#fff';c.font='bold 14px sans-serif';c.textAlign='center';c.fillText('沿著鋒面形成長長的雲帶，大範圍下雨',300,40);}}
-  function frame(tt,dt){if(!cv)return;fitCanvas(cv);t+=dt;const nar=cv.clientWidth<560;const c=ctx;c.save();c.scale(cv.width/W,cv.height/H);c.clearRect(0,0,W,H);
+  function frame(tt,dt){if(!cv||!OnScreen(cv))return;fitCanvas(cv);t+=dt;const nar=cv.clientWidth<560;const c=ctx;c.save();c.scale(cv.width/W,cv.height/H);c.clearRect(0,0,W,H);
     if(mode==='conv')conv(c,dt,nar);else if(mode==='oro')oro(c,dt,nar);else front(c,dt,nar);c.restore();}
   return {init,frame,set};
 })();
@@ -3348,7 +3377,7 @@ const Station=(()=>{
   function therm(c,x,y,h,v,lab,wetBulb){c.fillStyle='#fff';roundRect(c,x-5,y,10,h,5);c.fill();c.beginPath();c.arc(x,y+h,8,0,7);c.fill();const lv=clamp(v/40,0,1)*(h-10);
     c.fillStyle='#e53935';c.fillRect(x-2.5,y+h-lv,5,lv);c.beginPath();c.arc(x,y+h,5.5,0,7);c.fill();if(wetBulb){c.fillStyle='rgba(120,190,255,.9)';c.beginPath();c.arc(x,y+h,9,0,7);c.fill();}
     if(lab&&!cv._nar){c.fillStyle='#14304f';c.font='bold 12px sans-serif';c.textAlign='center';c.fillText(lab,x,y-6);}}
-  function frame(t,dt){if(!cv)return;fitCanvas(cv);const nar=cv._nar=cv.clientWidth<560;const c=ctx;c.save();c.scale(cv.width/W,cv.height/H);
+  function frame(t,dt){if(!cv||!OnScreen(cv))return;fitCanvas(cv);const nar=cv._nar=cv.clientWidth<560;const c=ctx;c.save();c.scale(cv.width/W,cv.height/H);
     const b=BF[Wx.lv],v=(b[1]+b[2])/2,ang=WX8[Wx.dir][1]*Math.PI/180;doorA+=((open?1:0)-doorA)*Math.min(1,dt*5);spin+=dt*v*0.9;shownMM+=(rainMM-shownMM)*Math.min(1,dt*4);
     const g=c.createLinearGradient(0,0,0,GY);g.addColorStop(0,'#5aa7e6');g.addColorStop(1,'#cfe9fb');c.fillStyle=g;c.fillRect(0,0,W,GY);c.fillStyle='#6fae4f';c.fillRect(0,GY,W,H-GY);
     // 風的線條（往風吹去的方向）
@@ -3393,7 +3422,7 @@ const Beaufort=(()=>{
     $('#bfName').textContent=`${L} 級 ${b[0]}`;$('#bfSpd').textContent=`${b[1]}～${b[2]} 公尺／秒`;$('#bfKmh').textContent=`約 ${Math.round(b[1]*3.6)}～${Math.round(b[2]*3.6)} 公里／小時`;
     const ty=b[1]>=51?['強烈颱風','#d32f2f']:b[1]>=32.7?['中度颱風','#1b9e3e']:b[1]>=17.2?['輕度颱風','#1e5bd6']:null;
     $('#bfSee').innerHTML=`👀 ${b[3]}。`+(ty?`<br>🌀 颱風近中心的風達到這個強度，就是<b style="color:${ty[1]}">${ty[0]}</b>（8 級以上的風才算颱風）。`:L>=6?'<br>⚠️ 6、7 級的風：熱帶性低氣壓也可能帶來這麼強的風。':'');}
-  function frame(t,dt){if(!cv)return;fitCanvas(cv);const nar=cv.clientWidth<560;const c=ctx;c.save();c.scale(cv.width/W,cv.height/H);
+  function frame(t,dt){if(!cv||!OnScreen(cv))return;fitCanvas(cv);const nar=cv.clientWidth<560;const c=ctx;c.save();c.scale(cv.width/W,cv.height/H);
     const L=Wx.lv,b=BF[L],v=(b[1]+b[2])/2,k=clamp(v/30,0,1),dark=clamp((L-7)/8,0,0.6);
     const g=c.createLinearGradient(0,0,0,GY);g.addColorStop(0,`rgb(${lerp(90,70,dark)|0},${lerp(160,85,dark)|0},${lerp(225,110,dark)|0})`);g.addColorStop(1,`rgb(${lerp(200,120,dark)|0},${lerp(230,135,dark)|0},${lerp(250,150,dark)|0})`);c.fillStyle=g;c.fillRect(0,0,W,GY);
     c.fillStyle='#6fae4f';c.fillRect(0,GY,520,H-GY);
@@ -3429,7 +3458,15 @@ const Diary=(()=>{
   const SAMPLE=[[0,29,0,'S',2],[1,30,0,'SW',2],[2,28,2,'W',3],[3,22,18,'NE',4],[2,21,6,'NE',4],[1,23,0,'NE',3],[0,25,0,'E',2]];
   let rows=[],cv,ctx;
   function blank(){return Array.from({length:N},(_,i)=>({d:`第 ${i+1} 天`,w:0,t:'',r:'',wd:'',wl:''}));}
-  function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(s)&&s.length===N)return s;}catch(e){}return blank();}
+  // 讀存檔時逐列檢查，壞掉或被改過的列換成空白列，頁面才不會因為一筆壞資料而打不開
+  function fixRow(r,i){const b=blank()[i];if(!r||typeof r!=='object')return b;
+    const w=Number.isInteger(r.w)&&r.w>=0&&r.w<IC.length?r.w:0;
+    const d=typeof r.d==='string'||typeof r.d==='number'?String(r.d).slice(0,8):b.d;
+    const nv=v=>typeof v==='number'&&isFinite(v)?v:typeof v==='string'&&v.length<=12?v:'';
+    const wd=r.wd==='0'||(typeof r.wd==='string'&&WX8[r.wd])?r.wd:'';
+    const wl=r.wl!==''&&r.wl!=null&&/^[0-8]$/.test(String(r.wl))?String(r.wl):'';
+    return {d,w,t:nv(r.t),r:nv(r.r),wd,wl};}
+  function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(s)&&s.length===N)return s.map(fixRow);}catch(e){}return blank();}
   function save(){try{localStorage.setItem(KEY,JSON.stringify(rows));}catch(e){}}
   function init(tbl,c){cv=c;ctx=c.getContext('2d');rows=load();build(tbl);
     $('#dySample').onclick=()=>{rows=SAMPLE.map((s,i)=>({d:['週一','週二','週三','週四','週五','週六','週日'][i],w:s[0],t:s[1],r:s[2],wd:s[3],wl:s[4]}));build(tbl);changed();};
@@ -3438,16 +3475,18 @@ const Diary=(()=>{
     changed();}
   function build(tbl){const dirOpt=v=>`<option value="">－</option><option value="0"${v==='0'?' selected':''}>無風</option>`+Object.entries(WX8).map(([k,[n]])=>`<option value="${k}"${v===k?' selected':''}>${n}</option>`).join('');
     const lvOpt=v=>`<option value="">－</option>`+[...Array(9).keys()].map(i=>`<option value="${i}"${String(v)===String(i)?' selected':''}>${i}</option>`).join('');
-    tbl.innerHTML=`<tr><th>日期</th><th>天氣</th><th>氣溫 ℃</th><th>雨量 mm</th><th>風向</th><th>風級</th></tr>`+rows.map((r,i)=>`<tr data-i="${i}"><td><input class="dyIn" data-f="d" value="${String(r.d).replace(/"/g,'&quot;')}" maxlength="8"></td><td><button class="chip dyW" title="點一下換天氣">${IC[r.w][0]} ${IC[r.w][1]}</button></td>
-      <td><input class="dyIn" data-f="t" type="number" min="-5" max="40" step="0.5" value="${r.t}"></td><td><input class="dyIn" data-f="r" type="number" min="0" max="999" step="0.5" value="${r.r}"></td><td><select data-f="wd">${dirOpt(r.wd)}</select></td><td><select data-f="wl">${lvOpt(r.wl)}</select></td></tr>`).join('');
+    tbl.innerHTML=`<tr><th>日期</th><th>天氣</th><th>氣溫 ℃</th><th>雨量 mm</th><th>風向</th><th>風級</th></tr>`+rows.map((r,i)=>`<tr data-i="${i}"><td><input class="dyIn" data-f="d" value="${escHTML(r.d)}" maxlength="8"></td><td><button class="chip dyW" title="點一下換天氣">${IC[r.w][0]} ${IC[r.w][1]}</button></td>
+      <td><input class="dyIn" data-f="t" type="number" min="-5" max="40" step="0.5" value="${escHTML(r.t)}"></td><td><input class="dyIn" data-f="r" type="number" min="0" max="999" step="0.5" value="${escHTML(r.r)}"></td><td><select data-f="wd">${dirOpt(r.wd)}</select></td><td><select data-f="wl">${lvOpt(r.wl)}</select></td></tr>`).join('');
     $$('tr[data-i]',tbl).forEach(tr=>{const r=rows[+tr.dataset.i];$('.dyW',tr).onclick=e=>{r.w=(r.w+1)%IC.length;e.target.textContent=`${IC[r.w][0]} ${IC[r.w][1]}`;changed();};
       $$('[data-f]',tr).forEach(inp=>inp.oninput=inp.onchange=()=>{r[inp.dataset.f]=inp.value;changed();});});}
   function changed(){save();draw();observe();}
-  function num(v){return v===''||v==null||isNaN(+v)?null:+v;}
+  // 數值限制在合理範圍：手動打進 1e9 這種數字時，畫刻度的迴圈才不會跑上億次而卡死
+  const T_RANGE=[-50,60],R_RANGE=[0,2000];
+  function num(v,[lo,hi]){if(v===''||v==null)return null;const x=+v;return isFinite(x)?clamp(x,lo,hi):null;}
   function draw(forSave){if(!cv)return;fitCanvas(cv);const c=ctx,W=800,H=380,nar=!forSave&&cv.clientWidth<560;c.save();c.scale(cv.width/W,cv.height/H);
     const dark=!forSave&&matchMedia('(prefers-color-scheme: dark)').matches&&document.documentElement.dataset.theme!=='light';const ink=dark?'#e6edf5':'#1c2733',sub=dark?'#a5b3c2':'#51606f';
     c.fillStyle=dark?'#18212c':'#fff';c.fillRect(0,0,W,H);
-    const L=nar?84:60,R=nar?720:740,T=86,B=280,X=i=>L+(i+0.5)*(R-L)/N,ts=rows.map(r=>num(r.t)),rs=rows.map(r=>num(r.r));
+    const L=nar?84:60,R=nar?720:740,T=86,B=280,X=i=>L+(i+0.5)*(R-L)/N,ts=rows.map(r=>num(r.t,T_RANGE)),rs=rows.map(r=>num(r.r,R_RANGE));
     const tv=ts.filter(v=>v!=null),tmin=Math.floor(Math.min(15,...tv)/5)*5,tmax=Math.ceil(Math.max(30,...tv)/5)*5,rmax=Math.max(20,...rs.filter(v=>v!=null))*1.1;
     const YT=v=>B-(v-tmin)/(tmax-tmin)*(B-T),YR=v=>B-v/rmax*(B-T);
     c.strokeStyle='rgba(128,128,128,.25)';c.lineWidth=1;c.font='13px sans-serif';c.fillStyle='#e8590c';c.textAlign='right';for(let v=tmin;v<=tmax;v+=5){c.beginPath();c.moveTo(L,YT(v));c.lineTo(R,YT(v));c.stroke();c.fillText(v+'℃',L-6,YT(v)+4);}
@@ -3459,13 +3498,13 @@ const Diary=(()=>{
       if(r.wd&&r.wd!=='0'&&WX8[r.wd]){const a=WX8[r.wd][1]*Math.PI/180,x=X(i),y=B+48,dx=-Math.sin(a)*14,dy=Math.cos(a)*14;crArrow(c,x-dx,y-dy,x+dx,y+dy,'#2e7d32',3);}
       c.fillStyle=sub;c.font='12px sans-serif';const ws=r.wd==='0'?'無風':r.wd&&WX8[r.wd]?`${WX8[r.wd][0]}${r.wl!==''?' '+r.wl+'級':''}`:'';if(ws&&!nar)c.fillText(ws,X(i),B+80);});
     if(!nar){c.fillStyle=sub;c.font='12px sans-serif';c.textAlign='left';c.fillText('橘線：氣溫　藍柱：雨量　綠箭頭：風吹去的方向',L,H-6);}c.restore();}
-  function observe(){const ts=rows.map(r=>num(r.t)),rs=rows.map(r=>num(r.r)),out=[];const tv=ts.filter(v=>v!=null);
+  function observe(){const ts=rows.map(r=>num(r.t,T_RANGE)),rs=rows.map(r=>num(r.r,R_RANGE)),out=[];const tv=ts.filter(v=>v!=null);
     if(tv.length<2){$('#dyObs').innerHTML='<p>填入至少兩天的氣溫，這裡會幫你找出天氣的變化。</p>';return;}
-    const mx=Math.max(...tv),mn=Math.min(...tv);out.push(`🌡️ 最高 <b>${mx}℃</b>（${rows[ts.indexOf(mx)].d}），最低 <b>${mn}℃</b>（${rows[ts.indexOf(mn)].d}），相差 ${+(mx-mn).toFixed(1)}℃。`);
+    const mx=Math.max(...tv),mn=Math.min(...tv);out.push(`🌡️ 最高 <b>${mx}℃</b>（${escHTML(rows[ts.indexOf(mx)].d)}），最低 <b>${mn}℃</b>（${escHTML(rows[ts.indexOf(mn)].d)}），相差 ${+(mx-mn).toFixed(1)}℃。`);
     const rt=rs.reduce((a,v)=>a+(v||0),0),rd=rs.filter(v=>v>0).length;out.push(rd?`🌧️ 一共有 ${rd} 天下雨，累積 <b>${+rt.toFixed(1)} 毫米</b>。`:'☀️ 這幾天都沒有下雨。');
     for(let i=1;i<N;i++){const a=ts[i-1],b=ts[i];if(a==null||b==null)continue;const wd=rows[i].wd;const north=['N','NE','NW'].includes(wd);
-      if(a-b>=4)out.push(`❄️ ${rows[i].d}比前一天<b>降了 ${+(a-b).toFixed(1)}℃</b>${north?`，又吹${WX8[wd][0]}風`:''}${(rs[i]||0)>0?'，還下了雨':''}。${north?'很可能是<b>冷鋒通過</b>或<b>東北季風</b>增強！到「氣團與鋒面」頁看看冷鋒過境。':'想一想：是什麼讓氣溫突然下降？'}`);
-      if(b-a>=4)out.push(`🔥 ${rows[i].d}比前一天<b>升高 ${+(b-a).toFixed(1)}℃</b>。`);}
+      if(a-b>=4)out.push(`❄️ ${escHTML(rows[i].d)}比前一天<b>降了 ${+(a-b).toFixed(1)}℃</b>${north?`，又吹${WX8[wd][0]}風`:''}${(rs[i]||0)>0?'，還下了雨':''}。${north?'很可能是<b>冷鋒通過</b>或<b>東北季風</b>增強！到「氣團與鋒面」頁看看冷鋒過境。':'想一想：是什麼讓氣溫突然下降？'}`);
+      if(b-a>=4)out.push(`🔥 ${escHTML(rows[i].d)}比前一天<b>升高 ${+(b-a).toFixed(1)}℃</b>。`);}
     $('#dyObs').innerHTML=out.map(s=>`<p>${s}</p>`).join('');}
   return {init,draw};
 })();
@@ -3505,7 +3544,7 @@ const CloudAtlas=(()=>{
     for(let i=0;i<amt;i++){const k=cells[i],x=20+(k%5)*76+rnd()*10,y=40+Math.floor(k/5)*58+rnd()*8;crPuff(c,x+30,y+20,26,'rgba(250,252,255,.97)');crPuff(c,x+10,y+36,22,'rgba(240,244,250,.97)');crPuff(c,x+52,y+36,22,'rgba(240,244,250,.97)');}
     c.restore();c.strokeStyle='#7aa';c.lineWidth=2;c.beginPath();c.moveTo(10,140);c.lineTo(390,140);c.stroke();c.restore();}
   function wisp(c,x,y,len,t){c.strokeStyle='rgba(255,255,255,.9)';c.lineWidth=2.5;c.lineCap='round';for(let i=0;i<5;i++){c.beginPath();c.moveTo(x+i*28,y+i*6);c.quadraticCurveTo(x+i*28+len*0.5,y+i*6-14,x+i*28+len,y+i*6-30+Math.sin(t+i)*2);c.stroke();}}
-  function frame(t,dt){if(!cv)return;fitCanvas(cv);const nar=cv.clientWidth<560;const c=ctx;c.save();c.scale(cv.width/W,cv.height/H);
+  function frame(t,dt){if(!cv||!OnScreen(cv))return;fitCanvas(cv);const nar=cv.clientWidth<560;const c=ctx;c.save();c.scale(cv.width/W,cv.height/H);
     const g=c.createLinearGradient(0,0,0,GY);g.addColorStop(0,'#1f5fa8');g.addColorStop(1,'#a9d4f5');c.fillStyle=g;c.fillRect(0,0,W,H);c.fillStyle='#5f9e48';c.fillRect(0,GY,W,H-GY);
     c.strokeStyle='rgba(255,255,255,.35)';c.setLineDash([6,6]);c.lineWidth=1;for(const k of [2,6]){c.beginPath();c.moveTo(0,Y(k));c.lineTo(W,Y(k));c.stroke();}c.setLineDash([]);
     c.fillStyle='rgba(255,255,255,.9)';c.font='bold 13px sans-serif';c.textAlign='left';if(!nar){c.fillText('高雲',6,Y(6)-8);c.fillText('中雲',6,Y(2)-8);c.fillText('低雲',6,GY-6);for(const k of [2,6,10])c.fillText(k+' 公里',6,Y(k)+16);}
@@ -3565,7 +3604,7 @@ const HiLo=(()=>{
     for(let i=0;i<4;i++)crPuff(c,560+i*28,130+(i%2)*40,22,'rgba(240,244,250,.6)');
     sys(200,170,true,'#90caf9','H',nar?'往外、順時鐘':'風往外吹、順時鐘轉');sys(600,170,false,'#ff8a80','L',nar?'往內、逆時鐘':'風往中心吹、逆時鐘轉');
   }
-  function frame(t,dt){if(!cv)return;fitCanvas(cv);const nar=cv.clientWidth<560;const c=ctx;c.save();c.scale(cv.width/W,cv.height/H);c.clearRect(0,0,W,H);
+  function frame(t,dt){if(!cv||!OnScreen(cv))return;fitCanvas(cv);const nar=cv.clientWidth<560;const c=ctx;c.save();c.scale(cv.width/W,cv.height/H);c.clearRect(0,0,W,H);
     if(view==='side')side(c,t,dt,nar);else top(c,t,dt,nar);c.restore();}
   return {init,frame,set};
 })();
@@ -3580,7 +3619,7 @@ const SeaLand=(()=>{
   function toggle(){play=!play;$('#slPlay').textContent=play?'⏸ 停止':'▶ 播放一整天';}
   function upd(){const d=sand(hr)-water(hr);$('#slH').value=Math.round(hr);$('#slHv').textContent=`${String(Math.floor(hr)).padStart(2,'0')}:00`;
     $('#slSay').innerHTML=`沙灘 <b>${sand(hr).toFixed(1)}℃</b>、海水 <b>${water(hr).toFixed(1)}℃</b>。`+(d>0.6?'陸地比較熱，陸地上的熱空氣上升，海上涼空氣吹過來補：吹<b>海風</b>（從海吹向陸地）。':d<-0.6?'陸地冷得比較快，換成海上比較暖、空氣上升，陸地的空氣吹過去補：吹<b>陸風</b>（從陸地吹向海）。':'陸地和海水溫度差不多，風很小（正在轉換風向）。');}
-  function frame(t,dt){if(!cv)return;fitCanvas(cv);const nar=cv.clientWidth<560;if(play){hr=(hr+dt*1.2)%24;upd();}
+  function frame(t,dt){if(!cv||!OnScreen(cv))return;fitCanvas(cv);const nar=cv.clientWidth<560;if(play){hr=(hr+dt*1.2)%24;upd();}
     const c=ctx;c.save();c.scale(cv.width/W,cv.height/H);const day=hr>6&&hr<18,d=sand(hr)-water(hr),k=clamp(Math.abs(d)/6,0,1),dir=d>0.6?1:d<-0.6?-1:0;
     const g=c.createLinearGradient(0,0,0,GY);g.addColorStop(0,day?'#4f9be0':'#0f1f3d');g.addColorStop(1,day?'#cfe9fb':'#33476b');c.fillStyle=g;c.fillRect(0,0,W,H);
     c.font='34px sans-serif';c.textAlign='center';c.fillText(day?'☀️':'🌙',W/2,46);
@@ -3669,7 +3708,7 @@ const RainProb=(()=>{
     cells=Array.from({length:100},()=>Math.random()*100<p);shown=0;run=true;acc=0;say();}
   function say(){const r=cells.slice(0,shown).filter(x=>x).length;$('#rpSay').innerHTML=!cells.length?`意思是：<b>和今天很像的天氣，如果出現 100 次，大約有 ${p} 次會下雨</b>（在預報的 12 小時裡，下了 0.1 毫米以上）。按「模擬 100 天」看看。`
       :`已經過了 ${shown} 天：下雨 <b>${r}</b> 天、沒下雨 <b>${shown-r}</b> 天。`+(shown===100?` 和預報的 ${p}% 很接近，但不會剛好一樣；就算是 ${p}%，也${p>=50?'有幾天不會下雨':'還是有幾天會下雨'}。`:'');}
-  function frame(t,dt){if(!cv)return;fitCanvas(cv);if(run){acc+=dt;while(acc>0.035&&shown<100){acc-=0.035;shown++;}if(shown>=100)run=false;say();}
+  function frame(t,dt){if(!cv||!OnScreen(cv))return;fitCanvas(cv);if(run){acc+=dt;while(acc>0.035&&shown<100){acc-=0.035;shown++;}if(shown>=100)run=false;say();}
     const c=ctx;c.save();c.scale(cv.width/W,cv.height/H);c.clearRect(0,0,W,H);const cw=W/20,ch=H/5;
     for(let i=0;i<100;i++){const x=(i%20)*cw,y=Math.floor(i/20)*ch;c.fillStyle=i<shown?(cells[i]?'#1e88e5':'#ffca28'):'rgba(128,128,128,.15)';roundRect(c,x+3,y+3,cw-6,ch-6,8);c.fill();
       if(i<shown){c.font='22px sans-serif';c.textAlign='center';c.fillText(cells[i]?'🌧️':'☀️',x+cw/2,y+ch/2+8);}}
@@ -3692,8 +3731,9 @@ const Thunder=(()=>{
     else if(st==='wait')b.innerHTML='👀 注意看遠方的雲…';
     else if(st==='count'||st==='boom')b.innerHTML='⏱️ 看到閃電了！開始數：1、2、3…';
     else{const real=d/0.34,est=mine*0.34;b.innerHTML=`你數了 <b>${mine.toFixed(1)} 秒</b> → 閃電大約在 ${mine.toFixed(1)} × 340 公尺 ≈ <b>${est.toFixed(1)} 公里</b>外（實際 ${d} 公里，聲音要走 ${real.toFixed(1)} 秒）。<br>`+
-      (real<30?'⚠️ <b>不到 30 秒就聽到雷聲：雷雨很近，馬上進到室內！</b>':'雷雨還在 10 公里外，但雷雨移動很快，要注意天氣變化。');}}
-  function frame(t,dt){if(!cv)return;fitCanvas(cv);const nar=cv.clientWidth<560,n=now();
+      // 依學生自己數到的秒數提醒；只要聽得到雷聲，就都要進室內
+      (mine<30?'⚠️ <b>不到 30 秒就聽到雷聲：雷雨很近，馬上進到室內！</b>':'⚠️ <b>聽得到雷聲，就表示你在閃電打得到的範圍內，要馬上進到室內。</b>')+'最後一次雷聲過後 30 分鐘再出來。';}}
+  function frame(t,dt){if(!cv||!OnScreen(cv))return;fitCanvas(cv);const nar=cv.clientWidth<560,n=now();
     if(st==='wait'&&n>=tw){st='count';tf=n;flash=1;}
     if(st==='count'&&n>=tf+d/0.34){st='boom';boom=1;rumble();}
     if(st==='boom'&&n>=tf+d/0.34+4){mine=d/0.34;st='done';say();}
@@ -3720,7 +3760,7 @@ const Shield=(()=>{
   function result(){const fl=flood(),r=[[on.rod,'⚡ 閃電','打在避雷針上，電流導進地下，房子沒事','打到屋頂，可能引起火災或電器損壞'],[on.roof,'💨 強風','屋頂和盆栽、招牌都固定好了','屋瓦、盆栽、招牌被吹飛，可能打傷人'],
       [on.gate||fl<30,'🏠 屋子淹水',on.gate?'防水閘門和沙包把水擋在外面':'街上的水不深，沒有淹進屋子','水從門口淹進屋子，家具都泡水了'],[fl<30,'🛣️ 街道積水','水溝和滯洪池讓街上的積水很快退掉',`街上積水約 ${Math.round(fl/2)} 公分，很難走路、車子拋錨`]];
     const ok=r.filter(x=>x[0]).length;$('#shSay').innerHTML=`<b>保護了 ${ok}／4 種危險</b><ul>${r.map(([g,n,a,b])=>`<li>${g?'✅':'❌'} <b>${n}</b>：${g?a:b}</li>`).join('')}</ul>${ok===4?'🎉 全部擋住了！想一想：哪一個設計花的錢最少、最有用？':'試試再加上別的設計，比較看看哪一個最有用。'}`;}
-  function frame(tt,dt){if(!cv)return;fitCanvas(cv);const nar=cv.clientWidth<560;if(t>=0&&!done){t+=dt;if(t>6){done=true;result();}}
+  function frame(tt,dt){if(!cv||!OnScreen(cv))return;fitCanvas(cv);const nar=cv.clientWidth<560;if(t>=0&&!done){t+=dt;if(t>6){done=true;result();}}
     const T=t<0?0:Math.min(t,6),storm=t<0?0:clamp(T/1.5,0,1)*(done?0.6:1);const c=ctx;c.save();c.scale(cv.width/W,cv.height/H);
     c.fillStyle=`rgb(${lerp(110,50,storm)|0},${lerp(170,60,storm)|0},${lerp(225,80,storm)|0})`;c.fillRect(0,0,W,H);c.fillStyle='#777';c.fillRect(0,GY,W,H-GY);
     if(on.pond){c.fillStyle='#4a8a3a';c.fillRect(30,GY,180,H-GY);c.fillStyle='#3f7fc0';c.fillRect(50,GY+12,140,36+storm*14);if(!nar){c.fillStyle='#fff';c.font='bold 13px sans-serif';c.textAlign='center';c.fillText('滯洪池',120,GY+70);}}
@@ -3759,7 +3799,7 @@ const AirQ=(()=>{
     $('#aqLegend').innerHTML=AQ_LV.map(([m,n,col],i)=>`<span class="lg"><i style="background:${col};width:18px;height:18px;border-radius:4px"></i>${i?AQ_LV[i-1][0]+1:0}～${m} ${n}</span>`).join('');set('ne');}
   function set(k){sc=k;parts.length=0;$$('#aqScen .chip').forEach(b=>b.classList.toggle('on',b.dataset.k===k));const S=SC[k];
     $('#aqSay').innerHTML=`<p>${S.say}</p><div class="data">${Object.entries(S.aq).map(([r,v])=>{const L=aqLv(v);return `<div><span>${r}</span><b style="color:${L[2]}">${v} ${L[1]}</b></div>`;}).join('')}</div>`;}
-  function frame(t,dt){if(!cv)return;fitCanvas(cv);const nar=cv.clientWidth<560;const S=SC[sc];const c=ctx;c.save();c.scale(cv.width/W,cv.height/H);
+  function frame(t,dt){if(!cv||!OnScreen(cv))return;fitCanvas(cv);const nar=cv.clientWidth<560;const S=SC[sc];const c=ctx;c.save();c.scale(cv.width/W,cv.height/H);
     c.fillStyle='#9cc8ea';c.fillRect(0,0,W,H);c.beginPath();for(const r of EA_RINGS){r.forEach(([x,y],i)=>i?c.lineTo(X(x),Y(y)):c.moveTo(X(x),Y(y)));c.closePath();}c.fillStyle='#d9d2b8';c.fill('evenodd');
     // 粒子
     const spawn=()=>{const k=S.src.length?S.src[Math.floor(Math.random()*S.src.length)]:'clean';
@@ -3782,7 +3822,8 @@ const AirQ=(()=>{
 /* ===== 主程式：組裝各單元 ===== */
 let current='s0';
 const inited={};
-function show(p){current=p;$$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));$$('#menuList button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));$$('.page').forEach(s=>s.classList.toggle('on',s.id===p));
+function show(p){if(p!=='sg'&&inited.sg)World.stopTour(); // 離開全球氣候事件頁時停止自動導覽
+  current=p;$$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));$$('#menuList button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));$$('.page').forEach(s=>s.classList.toggle('on',s.id===p));
   closeMenu();const nb=$(`#nav button[data-p="${p}"]`);if(nb)$('#menuBtn').textContent='☰ '+nb.textContent.trim();initPage(p);leanPass(p);setTimeout(()=>{window.dispatchEvent(new Event('resize'));leanPass(p);},30);window.scrollTo({top:0});}
 $$('#nav button').forEach(b=>b.onclick=()=>show(b.dataset.p));
 
@@ -3792,17 +3833,17 @@ $$('#nav button').forEach(b=>{const t=b.textContent.trim();const sp=t.indexOf(' 
   mb.onclick=()=>show(b.dataset.p);$('#menuList').appendChild(mb);});
 const menu = $('#menuMask');
 function openMenu(){
-  menu.showModal();
+  if(menu.showModal) menu.showModal(); else menu.setAttribute('open',''); // 舊版瀏覽器沒有 showModal
   $('#menuList button.on').focus();
 }
-function closeMenu(){ if(menu.open) menu.close(); }
+function closeMenu(){ if(!menu.open && !menu.hasAttribute('open')) return; if(menu.close) menu.close(); else { menu.removeAttribute('open'); menu.dispatchEvent(new Event('close')); } }
 $$('#menuList button').forEach(b=>b.classList.toggle('on',b.dataset.p===current));
 $('#menuBtn').onclick=openMenu;$('#menuClose').onclick=closeMenu;
 $('#menuMask').onclick=e=>{if(e.target.id==='menuMask')closeMenu();};
 menu.addEventListener('close', () => {
   (tabletLayout.matches ? $('#menuBtn') : $('#nav button.on')).focus({preventScroll:true});
 });
-tabletLayout.addEventListener('change', () => { if(!tabletLayout.matches) closeMenu(); });
+onMedia(tabletLayout, () => { if(!tabletLayout.matches) closeMenu(); });
 
 /* ---- 說明文字預設收合（平板）：點一下展開 ---- */
 function leanPass(p) {
@@ -4003,7 +4044,7 @@ function loop(now){const dt=Math.min(0.05,(now-lastT)/1000);lastT=now;const t=no
 $$('.page').forEach(Subs.build);
 /* ---- 每頁開頭一句「這頁學什麼」、最後一句接到下一頁 ---- */
 $$('.page[data-intro]').forEach(sec=>{const nav=$(':scope>.subnav',sec);const p=el('p',{class:'pintro'},sec.dataset.intro);(nav||sec.firstElementChild).before(p);
-  const subs=$$(':scope>.sub',sec);let pg=subs.length?$('.subpager',subs.at(-1)):null;if(!pg){pg=el('div',{class:'subpager'});sec.appendChild(pg);}
+  const subs=$$(':scope>.sub',sec);let pg=subs.length?$('.subpager',subs[subs.length-1]):null;if(!pg){pg=el('div',{class:'subpager'});sec.appendChild(pg);}
   const nb=$(`#nav button[data-p="${sec.id}"]`).nextElementSibling,box=el('div',{class:'bridge'});box.appendChild(el('span',{},sec.dataset.bridge));
   if(nb&&nb.dataset.p!=='st')box.appendChild(el('button',{class:'btn alt',type:'button',onclick:()=>show(nb.dataset.p)},`下一頁：${nb.textContent.trim()} ▶`));
   pg.after(box);});
