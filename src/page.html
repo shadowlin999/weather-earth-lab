@@ -415,18 +415,25 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
 <section class="page" id="sr" data-intro="用中央氣象署真的衛星雲圖和天氣圖，找找看學過的符號、鋒面和颱風。" data-bridge="看得懂預報以後，下一頁學會用預報保護自己。">
  <div class="goal"><span><b>B</b> 真的衛星雲圖與地面天氣圖</span><span><b>C</b> 用雲層變化預測天氣</span><span><b>D、E</b> 在真實天氣圖上找符號和鋒面</span><span><b>I、J</b> 目前的颱風</span></div>
  <div class="chips" id="rMode" style="margin-bottom:8px"><button class="chip on" data-v="live">🌐 即時（需要網路）</button><button class="chip" data-v="arch">💾 本機存檔（不需網路）</button></div>
- <div id="rStatus" class="rstatus"></div>
- <div class="sub" data-sub="🛰️ 真實雲圖與天氣圖"><div class="two">
-  <div class="card"><h3>🛰️ 真實衛星雲圖（過去 2 天）</h3>
-   <div id="rLiveOnly"><div class="chips" id="rProd"><button class="chip on" data-v="irgray">紅外線黑白</button><button class="chip" data-v="ircolor">紅外線彩色</button><button class="chip" data-v="true">真實色彩</button></div>
-   <div class="chips" id="rArea" style="margin-top:6px"><button class="chip on" data-v="LCC">東亞</button><button class="chip" data-v="TWI">臺灣附近</button><button class="chip" data-v="FDK">整個地球（半邊）</button></div></div>
-   <div id="rArchOnly" style="display:none"><div class="chips" id="rArchProd"></div><div class="ctl"><label>日期</label><select id="rDate" class="sel"></select><span></span></div></div>
+ <div id="rStatus" class="rstatus" role="status"></div>
+ <div class="sub" data-sub="🛰️ 真實雲圖與天氣圖">
+ <div class="card" id="rOfficial"><h3>到中央氣象署看即時資料</h3>
+ <p>在官方頁面看圖上的觀測或預報時間，本教材不代判目前有無颱風。</p>
+ <div class="chips">
+ <a class="btn ghost" href="https://www.cwa.gov.tw/V8/C/W/OBS_Sat.html" target="_blank" rel="noopener">衛星雲圖（氣象署）</a>
+ <a class="btn ghost" href="https://wede.cwa.gov.tw/map" target="_blank" rel="noopener">地面天氣分析（氣象署）</a>
+ <a class="btn ghost" href="https://www.cwa.gov.tw/V8/C/P/Typhoon/TY_NEWS.html" target="_blank" rel="noopener">颱風消息（氣象署）</a>
+ <button class="btn" type="button" data-goto="s2">改用模擬圖練習</button>
+ </div></div>
+ <div class="two" id="rArchiveViews" style="display:none">
+  <div class="card"><h3>🛰️ 已存的衛星雲圖</h3>
+   <div id="rArchOnly"><div class="chips" id="rArchProd"></div><div class="ctl"><label for="rDate">日期</label><select id="rDate" class="sel"></select><span></span></div></div>
    <p class="src" id="rSatProdNote"></p>
    <div class="rimg"><img id="rSatImg" alt="" style="display:none"></div>
    <div class="ctl"><label>時間</label><input type="range" id="rSatT" min="0" max="0" value="0"><button class="btn small" id="rSatPlay">▶ 播放</button></div>
    <div class="chips" id="rStep"><span class="src">間隔：</span><button class="chip on" data-v="6">每 1 小時</button><button class="chip" data-v="18">每 3 小時</button><button class="chip" data-v="1">每 10 分鐘</button></div>
    <p id="rSatInfo"></p></div>
-  <div class="card"><h3>🗺️ 真實地面天氣圖（過去 3 天＋未來一週預測）</h3>
+  <div class="card"><h3>🗺️ 已存的地面分析與預測圖</h3>
    <p class="src">過去的是「分析圖」：畫在衛星雲圖上，黃色線是等壓線。紫色框的是「預測圖」。</p>
    <div class="rimg"><img id="rSfcImg" alt="" style="display:none"></div>
    <div class="ctl"><label>時間</label><input type="range" id="rSfcT" min="0" max="0" value="0"><button class="btn small" id="rSfcPlay">▶ 播放</button></div>
@@ -442,16 +449,16 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
     <li>在最新的天氣圖上，找出 <b>H</b> 和 <b>L</b> 各一個，說說它們在哪裡。</li>
     <li>現在臺灣上空雲多還是雲少？你猜今天會下雨嗎？</li>
     <li>天氣圖上有鋒面嗎？是冷鋒、暖鋒還是滯留鋒？它在衛星雲圖上的位置是不是雲比較多？</li>
-    <li>播放過去 2 天的衛星雲圖，雲是往哪個方向移動的？</li>
-    <li>看明天的預測圖，寫下你的預測。<b>明天再打開這一頁</b>，對照新的分析圖，看看預測準不準！</li></ol></div>
-   <div class="chips"><button class="btn" id="rReload">🔄 重新整理（下載最新圖片）</button><a class="btn ghost" href="https://www.cwa.gov.tw/V8/C/W/analysis.html" target="_blank" rel="noopener">開啟氣象署天氣圖網頁</a><a class="btn ghost" href="https://www.cwa.gov.tw/V8/C/W/OBS_Sat.html" target="_blank" rel="noopener">開啟氣象署衛星雲圖網頁</a></div>
+    <li>播放幾張不同時間的衛星雲圖，雲是往哪個方向移動的？</li>
+    <li>看明天的預測圖，寫下你的預測。<b>隔天回到氣象署的圖資頁</b>，對照新的分析圖，看看預測準不準！</li></ol></div>
+   <div class="chips"><button class="btn" id="rReload" hidden>🔄 重讀本機存檔</button><a class="btn ghost" href="https://wede.cwa.gov.tw/map" target="_blank" rel="noopener">開啟氣象署天氣圖網頁</a><a class="btn ghost" href="https://www.cwa.gov.tw/V8/C/W/OBS_Sat.html" target="_blank" rel="noopener">開啟氣象署衛星雲圖網頁</a></div>
   </div>
  </div>
  </div><!--/sub-->
  <div class="sub" data-sub="🔮 預測對答案"><div class="card" id="rCmp"></div></div><!--/sub-->
  <div class="sub" data-sub="🌀 目前的颱風"><div class="card" id="rTy"></div></div><!--/sub-->
- <p class="src">💾 老師：把真實天氣圖存到電腦、設定每天自動存檔的說明，請看「👩‍🏫 老師看這裡」頁。</p>
- <p class="src">資料來源：交通部中央氣象署全球資訊網（衛星雲圖、地面天氣圖、一週天氣預測圖、颱風消息）。本頁每次開啟時從氣象署網站讀取最新圖片，需要網路。</p>
+ <p class="src">💾 老師：本機存檔與課堂備案請看「👩‍🏫 老師看這裡」頁。</p>
+ <p class="src">資料來源：交通部中央氣象署全球資訊網（衛星雲圖、地面天氣圖、一週天氣預測圖、颱風消息）。官方即時圖資需網路；沒有網路時可用本機存檔或教學示例。</p>
 </section>
 
 <!-- ===== 小小氣象站 ===== -->
@@ -601,7 +608,7 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
   <div class="two"><canvas id="thCv"></canvas>
    <div><div class="chips"><button class="btn" id="thGo">⚡ 開始</button><button class="btn alt" id="thHeard">🔊 聽到雷聲了</button></div><p id="thSay" style="margin-top:8px"></p>
     <p>光一下子就到，聲音每秒大約走 <b>340 公尺</b>。從看到閃電數到聽見雷聲，<b>秒數 × 340</b> 就是距離（公尺）。</p>
-    <ul><li>看到閃電後 <b>30 秒內</b>聽到雷聲，就要馬上進到建築物或汽車裡。</li><li>不要躲在大樹下、不要站在空曠的操場或山頂、離開水邊。</li><li>最後一聲雷之後，再等 <b>30 分鐘</b>才出來。</li></ul>
+    <ul><li><b>一聽到雷聲，就立刻進入堅固的建築物。</b>附近沒有合適的建築物時，可進入關好車窗的金屬硬頂汽車。數秒只能估算距離，不用等倒數才避雷。</li><li>不要躲在大樹下、不要站在空曠的操場或山頂、離開水邊。</li><li>最後一聲雷之後，再等 <b>30 分鐘</b>才出來。</li></ul>
     <p class="src">電腦有開聲音時會聽到雷聲；沒有聲音也會看到「轟隆隆」。</p></div></div></div>
 
  </div><!--/sub-->
@@ -788,7 +795,7 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
  <tr><td>C 用雲層分布與變化預測天氣</td><td>🛰️ 活動①、③</td><td>拖動日期滑桿（2/27→2/28）；「預報員挑戰」改用臺灣附近的地圖，共 7 種臺灣常見天氣（東北季風、冷鋒、梅雨、颱風兩種位置、西南氣流、太平洋高壓），判斷 6 個城市，可分組比賽。</td></tr>
  <tr><td>D 用兩種圖認識天氣現象與鋒面</td><td>🛰️ 活動②</td><td>疊圖滑桿：鋒面位置＝雲帶位置。</td></tr>
  <tr><td>E 天氣圖符號</td><td>🛰️ 天氣符號圖鑑、天氣符號小測驗</td><td>逐一點選 H、L、等壓線、冷鋒、暖鋒、滯留鋒、囚錮鋒、颱風，地圖會閃爍標示；「天氣符號小測驗」12 題涵蓋全部天氣圖符號與 4 種颱風強度符號。</td></tr>
- <tr><td>B～E、I～J 真實資料</td><td>📡 真實天氣</td><td>需要網路。播放過去 2 天真實衛星雲圖、過去 3 天地面天氣圖與未來一週預測圖；依「觀察任務」讓學生先預測、隔天驗證；有颱風時顯示颱風消息與路徑潛勢圖。可用 單元一 資料夾的「真實天氣_立即存檔.bat」「真實天氣_設定每天自動存檔.bat」把圖存到電腦，之後切換「本機存檔」離線播放，並用「預測對答案」比較幾天前的預測與實際分析圖。</td></tr>
+ <tr><td>B～E、I～J 真實資料</td><td>📡 真實天氣</td><td>有網路時開啟氣象署官方圖資；離線可用已有的本機存檔，或用「預測對答案」的教學示例練習。</td></tr>
  <tr><td>F 冷、暖氣團與鋒面種類</td><td>🌬️ 氣團與鋒面</td><td>「自由實驗」拉動兩個氣團滑桿、拖曳地圖上的 H 和 L，觀察藍色（冷氣團）與橘色（暖氣團）範圍改變，鋒面就在兩色交界；按「重置」回到初始位置。</td></tr>
  <tr><td>G 冷鋒過境</td><td>🌬️ 情境「冷鋒過境」</td><td>播放後比較測站氣溫；對照課本第 29 頁表格。</td></tr>
  <tr><td>H 滯留鋒徘徊</td><td>🌬️ 情境「梅雨滯留鋒」</td><td>播放 3 天，觀察累積雨量。</td></tr>
@@ -817,11 +824,10 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
   <li>「看雲圖猜天氣」「兩種圖比一比」「冷鋒過境」「梅雨」依課本情境重新模擬繪製，不是當天的真實雲圖；上課時建議搭配課本圖片或中央氣象署網站的真實圖資。</li>
   <li>楊柳颱風路徑依公開報導整理為簡化示意；精確資料請查中央氣象署颱風資料庫（編號 202511）。</li>
   <li>全球氣溫與二氧化碳為真實觀測資料（年平均）。臺灣年均溫曲線為趨勢示意，僅 2020、2024 兩點與百年平均為氣象署公布數值。</li>
-  <li>整個網頁是單一檔案，除了「📡 真實天氣」頁以外都不需網路；建議使用 Chrome 或 Edge。</li><li>「📡 真實天氣」頁會從中央氣象署網站讀取圖片清單與圖片（衛星雲圖保留約 2 天、地面天氣圖約 3 天、一週預測 8 張）。若學校網路擋住氣象署網站或氣象署改版，頁面會顯示提示，其他頁面不受影響。</li></ul></div>
- <div class="card" style="margin-top:12px"><h3>💾 把真實天氣圖存到電腦（老師用）</h3>
-  <p>氣象署網站只保留最近 2～3 天的圖。<b>單元一</b> 資料夾裡有三個檔案，按兩下就能執行（需要網路）：</p>
-  <table class="mini"><tr><th>檔案</th><th>作用</th></tr><tr><td>真實天氣_立即存檔.bat</td><td>馬上下載氣象署目前保留的圖，已存過的不會重複下載</td></tr><tr><td>真實天氣_設定每天自動存檔.bat</td><td>設定電腦每天 12:30 自動存一次（當時沒開機，下次開機會補做），並先存一次</td></tr><tr><td>真實天氣_取消自動存檔.bat</td><td>取消每天自動存檔</td></tr></table>
-  <p class="src">圖片存在「單元一\真實天氣存檔」資料夾，約每天 15 MB。存好後，回到「📡 真實天氣」頁，切換到「💾 本機存檔」就能離線播放以前的天氣圖，並用「預測對答案」比較預測和實際。</p></div>
+  <li>整個網頁是單一檔案，除了「📡 真實天氣」頁以外都不需網路；建議使用 Chrome 或 Edge。</li><li>「📡 真實天氣」提供官方圖資連結；沒網路時可以看教學示例或自備的本機存檔。</li></ul></div>
+ <div class="card" style="margin-top:12px"><h3>💾 本機存檔與課堂備案</h3>
+ <p>此版本不附 Windows 存檔工具或歷史照片。已有相容且可信的存檔時，將「真實天氣存檔」資料夾放在 <code>index.html</code> 旁邊，切換到「本機存檔」。</p>
+ <p>沒有存檔時，直接用「預測對答案」的教學示例，或在可連網時先把氣象署官方圖開好。</p></div>
  <div class="card" style="margin-top:12px"><h3>📚 資料來源</h3><ul class="src">
   <li>康軒版 115 學年度 國小自然 六上 第一單元 教師手冊（教學篇）、活動架構圖、重點整理</li>
   <li>中央氣象署：颱風資料庫、雨量分級定義、2024 年氣候新聞稿</li>
