@@ -4,6 +4,8 @@ const $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const lerp=(a,b,t)=>a+(b-a)*t;
 const smooth=t=>t*t*(3-2*t);
+// 把文字放進 innerHTML 前先跳脫，避免存檔或輸入內容被當成網頁標籤
+const escHTML=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function el(tag,attrs={},html=''){const e=document.createElement(tag);for(const k in attrs){if(k==='class')e.className=attrs[k];else if(k.startsWith('on'))e.addEventListener(k.slice(2),attrs[k]);else e.setAttribute(k,attrs[k]);}if(html)e.innerHTML=html;return e;}
 const TOUCH=matchMedia('(hover:none),(pointer:coarse)').matches;
 function fitCanvas(cv){const r=cv.getBoundingClientRect();const d=Math.min(window.devicePixelRatio||1,2);const w=Math.max(10,Math.round(r.width*d)),h=Math.max(10,Math.round(r.height*d));
@@ -54,8 +56,9 @@ const Noise=(()=>{const p=new Uint8Array(512);let s=1234567;const rnd=()=>{s=(s*
 
 /* ===== 全球狀態：二氧化碳濃度影響其他單元（連環影響） ===== */
 const G={co2:420,listeners:[],
- get temp(){return 13.8+2.0*Math.log2(this.co2/280);},          // 簡化模型：全球平均氣溫
- get dT(){return this.temp-(13.8+2.0*Math.log2(420/280));},       // 相對今天（420ppm）的變化
+ // 簡化模型：全球平均氣溫。係數 2.5 讓 420 ppm 約比工業革命前高 1.46℃，和旁邊的觀測圖表、2024 年約 1.5℃ 對得上
+ get temp(){return 13.8+2.5*Math.log2(this.co2/280);},
+ get dT(){return this.temp-(13.8+2.5*Math.log2(420/280));},       // 相對今天（420ppm）的變化
  set(v){this.co2=v;this.listeners.forEach(f=>f());},
  on(f){this.listeners.push(f);}};
 
@@ -87,7 +90,9 @@ function syncQuiz(box) {
   toggle.setAttribute('aria-expanded', String(expanded));
   toggle.textContent = (expanded ? '▴ 收起' : '▶ 開始') + toggle.dataset.title;
 }
-tabletLayout.addEventListener('change', () => $$('.quiz').forEach(syncQuiz));
+// 舊版 Safari（14 以前）的 MediaQueryList 沒有 addEventListener，改用舊的 addListener
+function onMedia(mq,fn){if(mq.addEventListener)mq.addEventListener('change',fn);else if(mq.addListener)mq.addListener(fn);}
+onMedia(tabletLayout, () => $$('.quiz').forEach(syncQuiz));
 function makeQuiz(box,id,qs,title='✏️ 小測驗'){
   const outer=box;
   box.classList.add('quiz');
@@ -128,7 +133,7 @@ function makeQuiz(box,id,qs,title='✏️ 小測驗'){
   box.appendChild(rs);
 }
 function updateScore(){let n=0,ok=0,d=0;for(const k in QuizScore){n+=QuizScore[k].n;ok+=QuizScore[k].ok;d+=QuizScore[k].done;}
-  const s=$('#scoreBadge');if(s)s.textContent=`測驗：答對 ${ok} ／ 已答 ${d} ／ 共 ${n} 題`;}
+  const s=$('#scoreBadge');if(s)s.textContent=`已開啟的測驗：答對 ${ok} ／ 已答 ${d} ／ ${n ? "共 "+n+" 題" : "尚未開啟"}`;}
 
 /* ===== 東亞地圖引擎（衛星雲圖／地面天氣圖） ===== */
 const EA_RINGS=decodeRings(GEO_EA,100);
@@ -209,7 +214,9 @@ class WeatherMap{
     c+=Math.max(0,Noise.fbm(lon*0.3+t*0.02+50,lat*0.3+10,4)-0.02)*3*(s.scatter??0.9);
     c*=0.7+0.6*(0.5+Noise.fbm(lon*1.6+t*0.03,lat*1.6,3));
     return clamp(c,0,1.2);}
-  renderClouds(t){const cw=this.cloudCv.width,ch=this.cloudCv.height;const c=this.cloudCv.getContext('2d');const img=c.createImageData(cw,ch);const D=img.data;
+  // 雲圖每個點都要算好幾層雜訊，很花時間：同一張地圖、相同狀態時最多每 0.1 秒重算一次，並重複使用同一塊影像資料
+  renderClouds(t){const cw=this.cloudCv.width,ch=this.cloudCv.height;if(this._cImg&&this._cImg.width===cw&&this._cImg.height===ch&&this._cSt===this.state&&t>=this._cT&&t-this._cT<0.1)return;
+    this._cT=t;this._cSt=this.state;const c=this.cloudCv.getContext('2d');if(!this._cImg||this._cImg.width!==cw||this._cImg.height!==ch)this._cImg=c.createImageData(cw,ch);const img=this._cImg;const D=img.data;
     for(let j=0;j<ch;j++){const lat=this.lat(j*4+2);for(let i=0;i<cw;i++){const lon=this.lon(i*4+2);const v=clamp(this.cloud(lon,lat,t),0,1);const k=(j*cw+i)*4;const a=smooth(clamp((v-0.12)/0.7,0,1));const b=235+20*v;D[k]=b;D[k+1]=b;D[k+2]=b;D[k+3]=a*255;}}
     c.putImageData(img,0,0);}
   drawSat(ctx,t){ctx.drawImage(this.baseSat,0,0);this.renderClouds(t);ctx.imageSmoothingEnabled=true;ctx.drawImage(this.cloudCv,0,0,this.W,this.H);}
@@ -237,7 +244,7 @@ class WeatherMap{
     for(const k of (this.cityList||['臺北','臺中','高雄'])){const[lo,la]=CITIES[k];const x=this.px(lo),y=this.py(la);ctx.fillStyle=light?'#fff':'#222';ctx.beginPath();ctx.arc(x,y,3,0,7);ctx.fill();
       ctx.save();if(light){ctx.shadowColor='rgba(0,0,0,.9)';ctx.shadowBlur=4;}ctx.fillStyle=light?'#fff':'#222';ctx.font=`bold ${Math.max(12,this.W/(this.box[1]-this.box[0]>20?75:55))}px sans-serif`;const dx=(k==='臺北'||k==='宜蘭'||k==='花蓮'||k==='臺東')?6:-6;ctx.textAlign=dx>0?'left':'right';ctx.fillText(k,x+dx,y+4);ctx.restore();}
     ctx.textAlign='left';}
-  draw(t){const ctx=this.ctx;this.t=t;
+  draw(t){if(!OnScreen(this.cv))return;const ctx=this.ctx;this.t=t;
     if(this.mode==='sat'){this.drawSat(ctx,t);this.drawCities(ctx,true);}
     else if(this.mode==='chart'){this.drawChart(ctx);this.drawCities(ctx,false);}
     else {this.drawSat(ctx,t);ctx.globalAlpha=this.blend;this.drawChart(ctx);ctx.globalAlpha=1;this.drawCities(ctx,this.blend<0.5);}

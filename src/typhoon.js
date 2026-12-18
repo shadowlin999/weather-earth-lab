@@ -15,7 +15,8 @@ const tyHr=s=>{const m=s.match(/(\d+)\/(\d+) (\d+)時/);return Date.UTC(2026,+m[
 const tyFmt=h=>{const d=new Date(Math.round(h)*3600000);return `${d.getUTCMonth()+1}/${d.getUTCDate()} ${String(d.getUTCHours()).padStart(2,'0')}時`;};
 const CHAMPI_LEE=[121.75,23.35],CHAMPI_SPOTS={成功:[121.37,23.10],南方澳:[121.87,24.58]};
 function tyFeel(v){return v<10.8?'風不太大':v<17.2?'大樹搖晃，走路吃力':v<32.7?'像高速公路上汽車的速度，樹枝折斷':v<51?'比高速公路汽車還快，大樹倒、屋頂被掀':'比汽車快很多，非常危險';}
-function tyP(v){return Math.round(1008-0.034*v*v);}
+// 中心氣壓：風速越大氣壓越低，但設下限 880 百帕，不會低於有紀錄以來最低的約 870 百帕
+function tyP(v){return Math.round(Math.max(880,1008-0.034*v*v));}
 const Typhoon=(()=>{
   let map,mapEA,mapTW,zoomUser=null,showYL=false,chPhase=-1,chain,info,mode='replay',idx=0,play=false,sst=29,high=6,ty=null,track=[],running=false,acc=0,summary=null,lastSST=29,lastHigh=6;
   const STORM={replay:TY_PODUL,champi:TY_CHAMPI};
@@ -297,17 +298,18 @@ const SpinExplain=(()=>{
     if(view==='space'&&spinOn){const r=R+12,a0=-hemi*T*OMEGA;ctx.strokeStyle='#ffd54f';ctx.lineWidth=4;ctx.beginPath();ctx.arc(X,Y,r,a0-0.2,a0-hemi*1.6-0.2,hemi>0);ctx.stroke();const ae=a0-hemi*1.6-0.2;arrow(X+Math.cos(ae)*r,Y+Math.sin(ae)*r,ae-hemi*Math.PI/2,1,'#ffd54f',4);}}
   function stepA(dt){const{R,L,Rt}=dGeo();ctx.fillStyle='#14263d';ctx.fillRect(0,0,W,H);
     if(spinOn)disk.a+=hemi*OMEGA*dt;
-    disk.balls.forEach(b=>{if(!b.on)return;b.p[0]+=b.v[0]*dt;b.p[1]+=b.v[1]*dt;b.tr.push(rot(b.p,-disk.a));if(Math.hypot(...b.p)>1.02||b.tr.length>600)b.on=false;});
+    disk.balls.forEach(b=>{if(!b.on)return;b.p[0]+=b.v[0]*dt;b.p[1]+=b.v[1]*dt;b.tr.push(rot(b.p,-disk.a));b.ti.push([...b.p]);if(Math.hypot(...b.p)>1.02||b.tr.length>600)b.on=false;});
     drawDisk(L,R,disk.a,'space');drawDisk(Rt,R,0,'disk');
     const col=i=>['#ff4d4d','#ffffff','#1e3a8a','#ff9f1c','#2ec4b6','#e040fb','#222','#9be15d'][i%8];
     disk.balls.forEach((b,i)=>{ctx.lineWidth=4;ctx.strokeStyle=col(i);
-      ctx.beginPath();b.tr.forEach((q,j)=>{const p=rot(q,disk.a);const x=L[0]+p[0]*R,y=L[1]+p[1]*R;j?ctx.lineTo(x,y):ctx.moveTo(x,y);});ctx.stroke();
+      // 左圖（從太空看）畫球在太空中的真實位置，所以是一條直線；右圖畫球在圓盤上留下的痕跡
+      ctx.beginPath();b.ti.forEach((p,j)=>{const x=L[0]+p[0]*R,y=L[1]+p[1]*R;j?ctx.lineTo(x,y):ctx.moveTo(x,y);});ctx.stroke();
       ctx.beginPath();b.tr.forEach((q,j)=>{const x=Rt[0]+q[0]*R,y=Rt[1]+q[1]*R;j?ctx.lineTo(x,y):ctx.moveTo(x,y);});ctx.stroke();
       if(b.on){const q=rot(b.p,-disk.a);[[L[0]+b.p[0]*R,L[1]+b.p[1]*R],[Rt[0]+q[0]*R,Rt[1]+q[1]*R]].forEach(([x,y])=>{ctx.fillStyle=col(i);ctx.beginPath();ctx.arc(x,y,8,0,7);ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();});}});
     if(press&&press.cur){const[x0,y0]=press.scr,[x1,y1]=press.cur;if(Math.hypot(x1-x0,y1-y0)>10)arrow(x0,y0,Math.atan2(y1-y0,x1-x0),Math.hypot(x1-x0,y1-y0),'rgba(255,255,255,.8)',3);}
     label(L[0],24,'🛰️ 從太空看：球直直飛','#10324f',14);label(Rt[0],24,`🧍 站在圓盤上看：球往${spinOn?(hemi>0?'右':'左'):'前直直'}${spinOn?'彎':'走'}`,'#b24a00',14);
     if(!disk.balls.length)label(W/2,H-12,TOUCH?'👆 點一下圓盤丟球':'🖱️ 點一下圓盤丟球','#10324f',14);}
-  function throwBall(p,v){const n=Math.hypot(...v)||1;disk.balls.push({p:[...p],v:[v[0]/n*BALL_V,v[1]/n*BALL_V],tr:[],on:true});if(disk.balls.length>8)disk.balls.shift();}
+  function throwBall(p,v){const n=Math.hypot(...v)||1;disk.balls.push({p:[...p],v:[v[0]/n*BALL_V,v[1]/n*BALL_V],tr:[],ti:[],on:true});if(disk.balls.length>8)disk.balls.shift();}
   function four(){for(let k=0;k<4;k++){const q=[Math.cos(k*Math.PI/2+0.3)*0.95,Math.sin(k*Math.PI/2+0.3)*0.95],p=rot(q,disk.a);throwBall(p,[-p[0],-p[1]]);}}
   // ---- C：拖動颱風 ----
   let LON0=114,LONS=16;const LATC=23.7,TWC=[120.95,23.7];

@@ -151,7 +151,8 @@ const Fronts=(()=>{
       for(const dir of [1,0]){let guard=0;while(guard++<5000){const end=dir?line[line.length-1]:line[0];const nb=(adj.get(key(end))||[]).find(n=>!used.has(n));if(nb==null)break;used.add(nb);const s=segs[nb];const nxt=key(s[0])===key(end)?s[1]:s[0];if(dir)line.push(nxt);else line.unshift(nxt);}}
       if(line.length>best.length)best=line;}
     // 平滑、抽稀
-    let pts=best.filter((p,i)=>i%2===0||i===best.length-1);for(let it=0;it<2;it++){const q=[pts[0]];for(let i=0;i<pts.length-1;i++){const[a,b]=[pts[i],pts[i+1]];q.push([a[0]*0.75+b[0]*0.25,a[1]*0.75+b[1]*0.25],[a[0]*0.25+b[0]*0.75,a[1]*0.25+b[1]*0.75]);}q.push(pts[pts.length-1]);pts=q;}
+    // 冷暖場整片同號時找不到鋒面線（best 少於 2 點），不畫鋒面，避免後面讀到 undefined 而當掉
+    let pts=best.length<2?[]:best.filter((p,i)=>i%2===0||i===best.length-1);for(let it=0;it<2&&pts.length>=2;it++){const q=[pts[0]];for(let i=0;i<pts.length-1;i++){const[a,b]=[pts[i],pts[i+1]];q.push([a[0]*0.75+b[0]*0.25,a[1]*0.75+b[1]*0.25],[a[0]*0.25+b[0]*0.75,a[1]*0.25+b[1]*0.75]);}q.push(pts[pts.length-1]);pts=q;}
     if(pts.length&&pts[0][0]>pts[pts.length-1][0])pts.reverse();
     front=pts.filter((p,i)=>i%3===0||i===pts.length-1);
     // 2) 鋒面種類

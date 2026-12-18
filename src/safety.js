@@ -9,7 +9,7 @@ const RainProb=(()=>{
     cells=Array.from({length:100},()=>Math.random()*100<p);shown=0;run=true;acc=0;say();}
   function say(){const r=cells.slice(0,shown).filter(x=>x).length;$('#rpSay').innerHTML=!cells.length?`意思是：<b>和今天很像的天氣，如果出現 100 次，大約有 ${p} 次會下雨</b>（在預報的 12 小時裡，下了 0.1 毫米以上）。按「模擬 100 天」看看。`
       :`已經過了 ${shown} 天：下雨 <b>${r}</b> 天、沒下雨 <b>${shown-r}</b> 天。`+(shown===100?` 和預報的 ${p}% 很接近，但不會剛好一樣；就算是 ${p}%，也${p>=50?'有幾天不會下雨':'還是有幾天會下雨'}。`:'');}
-  function frame(t,dt){if(!cv)return;fitCanvas(cv);if(run){acc+=dt;while(acc>0.035&&shown<100){acc-=0.035;shown++;}if(shown>=100)run=false;say();}
+  function frame(t,dt){if(!cv||!OnScreen(cv))return;fitCanvas(cv);if(run){acc+=dt;while(acc>0.035&&shown<100){acc-=0.035;shown++;}if(shown>=100)run=false;say();}
     const c=ctx;c.save();c.scale(cv.width/W,cv.height/H);c.clearRect(0,0,W,H);const cw=W/20,ch=H/5;
     for(let i=0;i<100;i++){const x=(i%20)*cw,y=Math.floor(i/20)*ch;c.fillStyle=i<shown?(cells[i]?'#1e88e5':'#ffca28'):'rgba(128,128,128,.15)';roundRect(c,x+3,y+3,cw-6,ch-6,8);c.fill();
       if(i<shown){c.font='22px sans-serif';c.textAlign='center';c.fillText(cells[i]?'🌧️':'☀️',x+cw/2,y+ch/2+8);}}
@@ -32,8 +32,9 @@ const Thunder=(()=>{
     else if(st==='wait')b.innerHTML='👀 注意看遠方的雲…';
     else if(st==='count'||st==='boom')b.innerHTML='⏱️ 看到閃電了！開始數：1、2、3…';
     else{const real=d/0.34,est=mine*0.34;b.innerHTML=`你數了 <b>${mine.toFixed(1)} 秒</b> → 閃電大約在 ${mine.toFixed(1)} × 340 公尺 ≈ <b>${est.toFixed(1)} 公里</b>外（實際 ${d} 公里，聲音要走 ${real.toFixed(1)} 秒）。<br>`+
-      (real<30?'⚠️ <b>不到 30 秒就聽到雷聲：雷雨很近，馬上進到室內！</b>':'雷雨還在 10 公里外，但雷雨移動很快，要注意天氣變化。');}}
-  function frame(t,dt){if(!cv)return;fitCanvas(cv);const nar=cv.clientWidth<560,n=now();
+      // 和防災課的說法一致：一聽到雷聲就避難，數秒只用來估算距離
+      '⚠️ <b>一聽到雷聲，就立刻進入堅固的建築物。</b>數秒只用來估算距離，不用等倒數。最後一次雷聲過後 30 分鐘再出來。';}}
+  function frame(t,dt){if(!cv||!OnScreen(cv))return;fitCanvas(cv);const nar=cv.clientWidth<560,n=now();
     if(st==='wait'&&n>=tw){st='count';tf=n;flash=1;}
     if(st==='count'&&n>=tf+d/0.34){st='boom';boom=1;rumble();}
     if(st==='boom'&&n>=tf+d/0.34+4){mine=d/0.34;st='done';say();}
@@ -60,7 +61,7 @@ const Shield=(()=>{
   function result(){const fl=flood(),r=[[on.rod,'⚡ 閃電','打在避雷針上，電流導進地下，房子沒事','打到屋頂，可能引起火災或電器損壞'],[on.roof,'💨 強風','屋頂和盆栽、招牌都固定好了','屋瓦、盆栽、招牌被吹飛，可能打傷人'],
       [on.gate||fl<30,'🏠 屋子淹水',on.gate?'防水閘門和沙包把水擋在外面':'街上的水不深，沒有淹進屋子','水從門口淹進屋子，家具都泡水了'],[fl<30,'🛣️ 街道積水','水溝和滯洪池讓街上的積水很快退掉',`街上積水約 ${Math.round(fl/2)} 公分，很難走路、車子拋錨`]];
     const ok=r.filter(x=>x[0]).length;$('#shSay').innerHTML=`<b>保護了 ${ok}／4 種危險</b><ul>${r.map(([g,n,a,b])=>`<li>${g?'✅':'❌'} <b>${n}</b>：${g?a:b}</li>`).join('')}</ul>${ok===4?'🎉 全部擋住了！想一想：哪一個設計花的錢最少、最有用？':'試試再加上別的設計，比較看看哪一個最有用。'}`;}
-  function frame(tt,dt){if(!cv)return;fitCanvas(cv);const nar=cv.clientWidth<560;if(t>=0&&!done){t+=dt;if(t>6){done=true;result();}}
+  function frame(tt,dt){if(!cv||!OnScreen(cv))return;fitCanvas(cv);const nar=cv.clientWidth<560;if(t>=0&&!done){t+=dt;if(t>6){done=true;result();}}
     const T=t<0?0:Math.min(t,6),storm=t<0?0:clamp(T/1.5,0,1)*(done?0.6:1);const c=ctx;c.save();c.scale(cv.width/W,cv.height/H);
     c.fillStyle=`rgb(${lerp(110,50,storm)|0},${lerp(170,60,storm)|0},${lerp(225,80,storm)|0})`;c.fillRect(0,0,W,H);c.fillStyle='#777';c.fillRect(0,GY,W,H-GY);
     if(on.pond){c.fillStyle='#4a8a3a';c.fillRect(30,GY,180,H-GY);c.fillStyle='#3f7fc0';c.fillRect(50,GY+12,140,36+storm*14);if(!nar){c.fillStyle='#fff';c.font='bold 13px sans-serif';c.textAlign='center';c.fillText('滯洪池',120,GY+70);}}
@@ -99,7 +100,7 @@ const AirQ=(()=>{
     $('#aqLegend').innerHTML=AQ_LV.map(([m,n,col],i)=>`<span class="lg"><i style="background:${col};width:18px;height:18px;border-radius:4px"></i>${i?AQ_LV[i-1][0]+1:0}～${m} ${n}</span>`).join('');set('ne');}
   function set(k){sc=k;parts.length=0;$$('#aqScen .chip').forEach(b=>b.classList.toggle('on',b.dataset.k===k));const S=SC[k];
     $('#aqSay').innerHTML=`<p>${S.say}</p><div class="data">${Object.entries(S.aq).map(([r,v])=>{const L=aqLv(v);return `<div><span>${r}</span><b style="color:${L[2]}">${v} ${L[1]}</b></div>`;}).join('')}</div>`;}
-  function frame(t,dt){if(!cv)return;fitCanvas(cv);const nar=cv.clientWidth<560;const S=SC[sc];const c=ctx;c.save();c.scale(cv.width/W,cv.height/H);
+  function frame(t,dt){if(!cv||!OnScreen(cv))return;fitCanvas(cv);const nar=cv.clientWidth<560;const S=SC[sc];const c=ctx;c.save();c.scale(cv.width/W,cv.height/H);
     c.fillStyle='#9cc8ea';c.fillRect(0,0,W,H);c.beginPath();for(const r of EA_RINGS){r.forEach(([x,y],i)=>i?c.lineTo(X(x),Y(y)):c.moveTo(X(x),Y(y)));c.closePath();}c.fillStyle='#d9d2b8';c.fill('evenodd');
     // 粒子
     const spawn=()=>{const k=S.src.length?S.src[Math.floor(Math.random()*S.src.length)]:'clean';

@@ -2,6 +2,8 @@
 const Globe=(()=>{
   let renderer,scene,camera,earth,clouds,atmo,group,sun,texCv,texCtx,baseCv,cloudTex,earthTex,ok=false;
   let rotY=0,rotX=0.35,tRotY=null,tRotX=null,dist=3.2,tDist=3.2,spin=true,showClouds=true,season=0,marker,labelEl;
+  // dirty：畫面需要重畫；texDirty：地球貼圖要依二氧化碳重畫；poke：最後一次拖曳、縮放的時間；tmpCv：畫海冰用的暫存畫布（重複使用）
+  let dirty=true,texDirty=false,poke=0,lastR=0,tmpCv=null;
   const W_RINGS=decodeRings(GEO_WORLD,10);
   function lonlat2v(lon,lat,r=1){const phi=(lon+180)/180*Math.PI,la=lat*Math.PI/180;return new THREE.Vector3(-Math.cos(phi)*Math.cos(la)*r,Math.sin(la)*r,Math.sin(phi)*Math.cos(la)*r);}
   function buildBase(){
@@ -33,7 +35,9 @@ const Globe=(()=>{
     c.drawImage(l,0,0);
     baseCv._mask=m;
   }
-  function paintEarth(){paintInto(texCtx,G.dT);if(earthTex)earthTex.needsUpdate=true;}
+  function paintNow(){paintInto(texCtx,G.dT);if(earthTex)earthTex.needsUpdate=true;texDirty=false;dirty=true;}
+  // 二氧化碳滑桿每動一下只做記號，等地球真的要畫的那一格才重畫一次貼圖
+  function paintEarth(){texDirty=true;}
   function paintInto(c,dT){ // 依暖化幅度畫海冰（dT：相對今日）
     const W=2048,H=1024;c.drawImage(baseCv,0,0);
     const iceLat=clamp(72+dT*2.5,68,88); // 北極海冰邊界（示意）
@@ -41,7 +45,7 @@ const Globe=(()=>{
     const gi=c.createLinearGradient(0,0,0,Y(iceLat-3));gi.addColorStop(0,'rgba(240,248,255,.97)');gi.addColorStop(.85,'rgba(230,242,250,.9)');gi.addColorStop(1,'rgba(230,242,250,0)');
     c.save();c.globalCompositeOperation='source-over';
     // 只畫在海上：用遮罩反向
-    const tmp=document.createElement('canvas');tmp.width=W;tmp.height=H;const tc=tmp.getContext('2d');tc.fillStyle=gi;
+    if(!tmpCv){tmpCv=document.createElement('canvas');tmpCv.width=W;tmpCv.height=H;}const tmp=tmpCv,tc=tmp.getContext('2d');tc.globalCompositeOperation='source-over';tc.clearRect(0,0,W,H);tc.fillStyle=gi;
     for(let x=0;x<W;x+=8){const wob=Noise.fbm(x/120,3.3,3)*3;tc.fillRect(x,0,8,Y(iceLat-3+wob));}
     tc.globalCompositeOperation='destination-out';tc.drawImage(baseCv._mask,0,0);
     c.drawImage(tmp,0,0);
@@ -56,16 +60,36 @@ const Globe=(()=>{
         let n=Noise.fbm(nx+ y/60,nz+y/45,5)+0.5*Noise.fbm(nx*2.2+7,y/25+nz,3);
         const v=clamp((n*1.3+band-0.45)*1.8,0,1);const k=(y*W+x)*4;D[k]=D[k+1]=D[k+2]=255;D[k+3]=v*235;}}
     c.putImageData(id,0,0);return cv;}
+  function flatMap(host){
+    const project=([lon,lat])=>[(lon-105)*11,(42-lat)*11];
+    const coast=EA_RINGS.map(r=>r.map((pt,i)=>(i?'L':'M')+project(pt).map(n=>n.toFixed(1)).join(' ')).join('')+'Z').join('');
+    const [x,y]=project([121,23.7]);
+    host.innerHTML=`<div style="position:relative;margin:auto;max-width:530px;padding:12px;color:#fff">
+      <p>東亞平面地圖：在亞洲大陸和太平洋之間找臺灣。</p>
+      <div style="position:relative;line-height:0">
+        <svg role="img" aria-label="東亞地圖：臺灣在亞洲大陸和太平洋之間" viewBox="0 0 440 352" style="width:100%;background:#ddebff;border-radius:8px">
+          <path d="${coast}" fill="#b8dba6" stroke="#4c6d4d" stroke-width="0.7"/>
+          <text x="30" y="85" fill="#243b2a" font-size="16">亞洲大陸</text>
+          <text x="278" y="245" fill="#18427a" font-size="16">太平洋</text>
+        </svg>
+        <button type="button" id="gTaiwan2D" aria-label="找臺灣" style="position:absolute;left:${x/4.4}%;top:${y/3.52}%;transform:translate(-50%,-50%);background:transparent;border:0;min-width:44px;min-height:44px;font-size:22px;cursor:pointer">📍</button>
+      </div>
+      <p role="status" id="gTaiwanLabel">點一下地圖上的紅色標記。</p>
+    </div>`;
+    $('#gTaiwan2D').onclick=()=>{$('#gTaiwanLabel').textContent='找到了！臺灣在亞洲大陸的東南方、太平洋的西側。';};
+    for(const id of ['gReset','gSpin','gCloud'])$('#'+id).disabled=true;
+    $('#gFly').textContent='🔍 在平面地圖找臺灣';
+  }
   function init(host){
-    if(typeof THREE==='undefined'){host.innerHTML='<p style="padding:2em">此瀏覽器無法載入 3D 地球。</p>';return;}
-    try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(e){host.innerHTML='<p style="padding:2em;color:#fff">這台電腦不支援 3D 繪圖（WebGL），請改用其他單元。</p>';return;}
+    if(typeof THREE==='undefined'){flatMap(host);return;}
+    try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(e){flatMap(host);return;}
     renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));host.appendChild(renderer.domElement);
     scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(40,1,0.1,100);camera.position.set(0,0,dist);
     // 星空
     const sg=new THREE.BufferGeometry();const sp=[];for(let i=0;i<1500;i++){const v=new THREE.Vector3().randomDirection().multiplyScalar(40+Math.random()*10);sp.push(v.x,v.y,v.z);}sg.setAttribute('position',new THREE.Float32BufferAttribute(sp,3));scene.add(new THREE.Points(sg,new THREE.PointsMaterial({color:0xffffff,size:0.08,sizeAttenuation:true,transparent:true,opacity:.8})));
     group=new THREE.Group();scene.add(group);
     buildBase();texCv=document.createElement('canvas');texCv.width=2048;texCv.height=1024;texCtx=texCv.getContext('2d');
-    earthTex=new THREE.CanvasTexture(texCv);earthTex.colorSpace=THREE.SRGBColorSpace;earthTex.anisotropy=4;paintEarth();
+    earthTex=new THREE.CanvasTexture(texCv);earthTex.colorSpace=THREE.SRGBColorSpace;earthTex.anisotropy=4;paintNow();
     earth=new THREE.Mesh(new THREE.SphereGeometry(1,96,64),new THREE.MeshPhongMaterial({map:earthTex,shininess:18,specular:new THREE.Color(0x335577)}));group.add(earth);
     cloudTex=new THREE.CanvasTexture(buildClouds());
     clouds=new THREE.Mesh(new THREE.SphereGeometry(1.012,96,64),new THREE.MeshLambertMaterial({map:cloudTex,transparent:true,depthWrite:false}));group.add(clouds);
@@ -80,23 +104,28 @@ const Globe=(()=>{
     labelEl=el('div',{class:'globe-label'},'臺灣');host.appendChild(labelEl);
     // 拖曳旋轉
     let drag=null;const cvs=renderer.domElement;
-    const pinch=addPinch(cvs,k=>{tDist=clamp(tDist*k,1.5,5);});
-    cvs.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];cvs.setPointerCapture(e.pointerId);tRotY=tRotX=null;});
-    cvs.addEventListener('pointermove',e=>{if(!drag||pinch.active)return;rotY+=(e.clientX-drag[0])*0.006;rotX=clamp(rotX+(e.clientY-drag[1])*0.006,-1.3,1.3);drag=[e.clientX,e.clientY];});
+    const pinch=addPinch(cvs,k=>{tDist=clamp(tDist*k,1.5,5);poke=performance.now();});
+    cvs.addEventListener('pointerdown',e=>{poke=performance.now();drag=[e.clientX,e.clientY];cvs.setPointerCapture(e.pointerId);tRotY=tRotX=null;});
+    cvs.addEventListener('pointermove',e=>{if(!drag||pinch.active)return;poke=performance.now();rotY+=(e.clientX-drag[0])*0.006;rotX=clamp(rotX+(e.clientY-drag[1])*0.006,-1.3,1.3);drag=[e.clientX,e.clientY];});
     cvs.addEventListener('pointerup',()=>drag=null);
-    cvs.addEventListener('wheel',e=>{e.preventDefault();tDist=clamp(tDist+e.deltaY*0.002,1.5,5);},{passive:false});
+    cvs.addEventListener('wheel',e=>{e.preventDefault();poke=performance.now();tDist=clamp(tDist+e.deltaY*0.002,1.5,5);},{passive:false});
     G.on(paintEarth);
     ok=true;resize();
   }
-  function resize(){if(!ok)return;const h=renderer.domElement.parentElement;const w=h.clientWidth,hh=h.clientHeight;renderer.setSize(w,hh);camera.aspect=w/hh;camera.updateProjectionMatrix();}
+  function resize(){if(!ok)return;const h=renderer.domElement.parentElement;const w=h.clientWidth,hh=h.clientHeight;renderer.setSize(w,hh);camera.aspect=w/hh;camera.updateProjectionMatrix();dirty=true;}
   function flyTo(lon,lat,d=1.9){const v=lonlat2v(lon,lat);let ty=Math.atan2(-v.x,v.z);while(ty-rotY>Math.PI)ty-=2*Math.PI;while(ty-rotY<-Math.PI)ty+=2*Math.PI;tRotY=ty;tRotX=lat*Math.PI/180;tDist=d;spin=false;$('#gSpin').checked=false;}
   let last=0;
   function frame(t){if(!ok)return;const dt=Math.min(0.05,(t-last)/1000||0);last=t;
+    if(!OnScreen(renderer.domElement))return;
+    if(texDirty)paintNow();
+    // 沒有轉動、縮放、拖曳也沒有設定改變時不必每格重畫；只剩雲慢慢飄時，每 0.2 秒畫一次就夠
+    const moving=dirty||spin||tRotY!=null||Math.abs(tDist-dist)>1e-4||t-poke<400;
+    if(!moving&&!(showClouds&&t-lastR>200))return;dirty=false;lastR=t;
     const kk=1-Math.exp(-dt*3.5);if(tRotY!=null){rotY+=(tRotY-rotY)*kk;rotX+=(tRotX-rotX)*kk;if(Math.abs(tRotY-rotY)<1e-3)tRotY=tRotX=null;}
     else if(spin)rotY+=dt*0.12;
     dist+=(tDist-dist)*kk;camera.position.z=dist;
     group.rotation.set(rotX,rotY,0,'XYZ');
-    clouds.visible=showClouds;clouds.rotation.y+=dt*0.012;
+    clouds.visible=showClouds;clouds.rotation.y=t*0.000012; // 依時間算位置，少畫幾格也不會停住
     // 太陽方向：季節改變直射緯度
     const dec=season*23.4*Math.PI/180;sun.position.set(Math.cos(dec)*3*Math.sin(-0.9),Math.sin(dec)*3,Math.cos(dec)*3*Math.cos(-0.9));
     const sd=sun.position.clone().applyEuler(new THREE.Euler(rotX,0,0));sun.position.copy(sd);
@@ -105,6 +134,6 @@ const Globe=(()=>{
     const wp=marker.getWorldPosition(new THREE.Vector3());const facing=wp.clone().normalize().dot(camera.position.clone().sub(wp).normalize())>0.1;
     const sp=wp.project(camera);const hEl=renderer.domElement;labelEl.style.left=((sp.x+1)/2*hEl.clientWidth)+'px';labelEl.style.top=((1-sp.y)/2*hEl.clientHeight)+'px';labelEl.style.display=facing?'block':'none';
   }
-  return {init,frame,resize,flyTo,set spin(v){spin=v},set clouds(v){showClouds=v},set season(v){season=v},reset(){tRotY=0;tRotX=0.35;tDist=3.2;},
+  return {init,frame,resize,flyTo,set spin(v){spin=v;dirty=true},set clouds(v){showClouds=v;dirty=true},set season(v){season=v;dirty=true},reset(){tRotY=0;tRotX=0.35;tDist=3.2;},
     paintTexture(c){if(!baseCv)buildBase();paintInto(c,0);}}; // 給「全球氣候事件」頁的地球共用貼圖
 })();

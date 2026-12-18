@@ -49,11 +49,13 @@ const WindTW=(()=>{
     partGeo.attributes.position.needsUpdate=true;partGeo.attributes.color.needsUpdate=true;headGeo.attributes.position.needsUpdate=true;headGeo.attributes.color.needsUpdate=true;}
   // ---- 雲與雨 ----
   let clouds=[];
-  function setClouds(list){while(cloudGrp.children.length)cloudGrp.remove(cloudGrp.children[0]);clouds=[];
+  // 移除雲、霧的 sprite 時一併釋放材質（貼圖是共用的，不釋放），切換很多次也不會越用越多記憶體
+  function clearGrp(g){while(g.children.length){const o=g.children[0];g.remove(o);if(o.material)o.material.dispose();}}
+  function setClouds(list){clearGrp(cloudGrp);clouds=[];
     for(const c of list){const n=c.n||6;for(let k=0;k<n;k++){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:c.dark?texD:texW,transparent:true,depthWrite:false,opacity:c.op??0.95}));
       const lon=c.lon+(Math.random()-.5)*c.r*2,lat=c.lat+(Math.random()-.5)*c.r*1.4;const sz=(c.size||40)*(0.7+Math.random()*0.6);s.scale.set(sz,sz*(c.tall?1.4:0.6),1);
       s.position.set(X(lon),(Math.max(0,elev(lon,lat))*VE)+(c.alt||14)+Math.random()*4,Z(lat));cloudGrp.add(s);clouds.push({s,rain:c.rain,lon,lat});}}}
-  function setGlow(list){for(const g of [hazeGrp,glowGrp])while(g.children.length)g.remove(g.children[0]);
+  function setGlow(list){for(const g of [hazeGrp,glowGrp])clearGrp(g);
     for(const h of list){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:h.kind==='haze'?texHaze:texGlow,transparent:true,depthWrite:false,opacity:h.op||0.7}));s.scale.set(h.size,h.size*(h.flat||0.45),1);s.position.set(X(h.lon),(Math.max(0,elev(h.lon,h.lat))*VE)+(h.alt||4),Z(h.lat));(h.kind==='haze'?hazeGrp:glowGrp).add(s);}}
   let drops=[];
   function stepRain(dt){const rc=clouds.filter(c=>c.rain);if(!rc.length){if(drops.length){drops=[];rainPos.fill(0);rainGeo.attributes.position.needsUpdate=true;}return;}
@@ -218,6 +220,7 @@ const WindTW=(()=>{
     c.fillStyle='rgba(0,0,0,.55)';roundRect(c,16,506,768,40,10);c.fill();c.fillStyle='#fff';c.font='bold 18px sans-serif';c.fillText(win?'冬天：空氣從冷的大陸（高氣壓）吹向較暖的海洋 → 臺灣吹東北季風':'夏天：空氣從涼的海洋（高氣壓）吹向炎熱的大陸 → 臺灣吹西南季風',400,532);
     c.restore();}
   function frame(t,dt){clockT+=dt;if(!ok)return;if(topic&&topic.cause){drawCause(dt);return;}
+    if(!OnScreen(host))return; // 子分頁沒顯示或捲到畫面外時，不模擬粒子也不渲染 3D
     const k=1-Math.exp(-dt*2.5);if(tAz!=null){az+=(tAz-az)*k;cel+=(tEl-cel)*k;dist+=(tDist-dist)*k;tgt.lerp(tTgt,k);if(Math.abs(tAz-az)<0.002&&Math.abs(tDist-dist)<0.5)tAz=tEl=tDist=tTgt=null;}
     camera.position.set(tgt.x+dist*Math.cos(cel)*Math.sin(az),tgt.y+dist*Math.sin(cel),tgt.z+dist*Math.cos(cel)*Math.cos(az));camera.lookAt(tgt);
     stepParts(Math.min(dt,0.05));stepRain(Math.min(dt,0.05));renderer.render(scene,camera);

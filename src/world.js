@@ -22,7 +22,7 @@ const EV_LIST=[
   big:'一天下了約 160 毫米',cmp:'杜拜平常<b>一整年</b>只下約 100 毫米，等於一天下了一年半的雨；附近有地方超過 250 毫米，是 1949 年有紀錄以來最多',
   what:'機場跑道變成河，汽車泡在水裡，學校停課、航班取消。',
   why:'一個移動很慢的低氣壓帶來大量水氣。空氣越暖，能裝的水蒸氣越多，下起雨來就越猛烈。',
-  tw:'160 毫米在臺灣只是「大雨」等級，還不到豪雨。杜拜的排水系統是為了很少下雨而設計的，所以淹得特別嚴重。',go:['s5','用雨量等級計比一比']},
+  tw:'按 24 小時總量，160 毫米已達臺灣的大雨門檻；若 3 小時下到 100 毫米，仍達豪雨門檻。杜拜的排水系統是為了很少下雨而設計的，所以淹得特別嚴重。',go:['s5','用雨量等級計比一比']},
  {id:'mecca',y:2024,m:6,when:'2024 年 6 月 17 日',place:'沙烏地阿拉伯・麥加',lon:39.8,lat:21.4,k:'heat',i:'🌡️',t:'麥加熱到 51.8℃',
   big:'51.8℃',cmp:'比臺北有紀錄以來最熱的 39.7℃（2020 年）還高 <b>12℃</b>',
   what:'上百萬人到麥加朝聖時遇上熱浪，在大太陽下走路、排隊，很多人中暑。',
@@ -143,8 +143,9 @@ const Stripes=(()=>{
     const mk=(y,t)=>{const x=(y-y0+0.5)*sw;c.strokeStyle='#ffd54f';c.lineWidth=2*d;c.strokeRect(x-sw/2,top,sw,H-axis-top);c.fillStyle='#c62828';c.font=`bold ${13*d}px sans-serif`;c.textAlign='right';c.fillText(t,x+sw/2,top-7*d);};
     mk(2024,'2024 年 最熱 ▾');
     if(hover!=null){const x=(hover-y0+0.5)*sw;c.strokeStyle='#111';c.lineWidth=2*d;c.strokeRect(x-sw/2,top,sw,H-axis-top);}
-    const i=(hover??2024)-y0,a=T[i]-13.8;
-    $('#gsRead').innerHTML=`西元 <b>${y0+i}</b> 年：全球平均氣溫約 <b>${T[i].toFixed(2)}℃</b>，比工業革命前（約 1880 年）${a>=0?'高':'低'} <b style="color:${a>0.5?'#c62828':'#1e5bd6'}">${Math.abs(a).toFixed(2)}℃</b>`;}
+    // 起點用資料最早的 1880～1900 年平均（最接近工業革命前、這份資料有的年份）
+    const base=T.slice(0,21).reduce((s,v)=>s+v,0)/21,i=(hover??2024)-y0,a=T[i]-base;
+    $('#gsRead').innerHTML=`西元 <b>${y0+i}</b> 年：全球平均氣溫約 <b>${T[i].toFixed(2)}℃</b>，比 1880～1900 年平均${a>=0?'高':'低'} <b style="color:${a>0.5?'#c62828':'#1e5bd6'}">${Math.abs(a).toFixed(2)}℃</b>`;}
   function init(c){cv=c;const at=e=>{const r=cv.getBoundingClientRect();const n=DATA_GLOBAL.temp.length;hover=clamp(DATA_GLOBAL.y0+Math.floor((e.clientX-r.left)/r.width*n),DATA_GLOBAL.y0,DATA_GLOBAL.y0+n-1);draw();};
     cv.addEventListener('pointermove',at);cv.addEventListener('pointerdown',at);cv.addEventListener('mouseleave',()=>{hover=null;draw();});draw();}
   return {init,draw};
@@ -428,5 +429,5 @@ const World=(()=>{
     $('#enWind').oninput=e=>Enso.set(+e.target.value/100);$$('#enPre .chip').forEach(b=>b.onclick=()=>Enso.set(+b.dataset.v));}
   function frame(t,dt){WorldGlobe.frame();Enso.frame(t,dt);TradeWind.frame(t,dt);}
   function resize(){WorldGlobe.resize();BeforeAfter.redraw();Enso.drawMap();}
-  return {init,frame,resize};
+  return {init,frame,resize,stopTour};
 })();

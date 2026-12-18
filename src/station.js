@@ -50,7 +50,7 @@ const Station=(()=>{
   function therm(c,x,y,h,v,lab,wetBulb){c.fillStyle='#fff';roundRect(c,x-5,y,10,h,5);c.fill();c.beginPath();c.arc(x,y+h,8,0,7);c.fill();const lv=clamp(v/40,0,1)*(h-10);
     c.fillStyle='#e53935';c.fillRect(x-2.5,y+h-lv,5,lv);c.beginPath();c.arc(x,y+h,5.5,0,7);c.fill();if(wetBulb){c.fillStyle='rgba(120,190,255,.9)';c.beginPath();c.arc(x,y+h,9,0,7);c.fill();}
     if(lab&&!cv._nar){c.fillStyle='#14304f';c.font='bold 12px sans-serif';c.textAlign='center';c.fillText(lab,x,y-6);}}
-  function frame(t,dt){if(!cv)return;fitCanvas(cv);const nar=cv._nar=cv.clientWidth<560;const c=ctx;c.save();c.scale(cv.width/W,cv.height/H);
+  function frame(t,dt){if(!cv||!OnScreen(cv))return;fitCanvas(cv);const nar=cv._nar=cv.clientWidth<560;const c=ctx;c.save();c.scale(cv.width/W,cv.height/H);
     const b=BF[Wx.lv],v=(b[1]+b[2])/2,ang=WX8[Wx.dir][1]*Math.PI/180;doorA+=((open?1:0)-doorA)*Math.min(1,dt*5);spin+=dt*v*0.9;shownMM+=(rainMM-shownMM)*Math.min(1,dt*4);
     const g=c.createLinearGradient(0,0,0,GY);g.addColorStop(0,'#5aa7e6');g.addColorStop(1,'#cfe9fb');c.fillStyle=g;c.fillRect(0,0,W,GY);c.fillStyle='#6fae4f';c.fillRect(0,GY,W,H-GY);
     // 風的線條（往風吹去的方向）
@@ -95,7 +95,7 @@ const Beaufort=(()=>{
     $('#bfName').textContent=`${L} 級 ${b[0]}`;$('#bfSpd').textContent=`${b[1]}～${b[2]} 公尺／秒`;$('#bfKmh').textContent=`約 ${Math.round(b[1]*3.6)}～${Math.round(b[2]*3.6)} 公里／小時`;
     const ty=b[1]>=51?['強烈颱風','#d32f2f']:b[1]>=32.7?['中度颱風','#1b9e3e']:b[1]>=17.2?['輕度颱風','#1e5bd6']:null;
     $('#bfSee').innerHTML=`👀 ${b[3]}。`+(ty?`<br>🌀 颱風近中心的風達到這個強度，就是<b style="color:${ty[1]}">${ty[0]}</b>（8 級以上的風才算颱風）。`:L>=6?'<br>⚠️ 6、7 級的風：熱帶性低氣壓也可能帶來這麼強的風。':'');}
-  function frame(t,dt){if(!cv)return;fitCanvas(cv);const nar=cv.clientWidth<560;const c=ctx;c.save();c.scale(cv.width/W,cv.height/H);
+  function frame(t,dt){if(!cv||!OnScreen(cv))return;fitCanvas(cv);const nar=cv.clientWidth<560;const c=ctx;c.save();c.scale(cv.width/W,cv.height/H);
     const L=Wx.lv,b=BF[L],v=(b[1]+b[2])/2,k=clamp(v/30,0,1),dark=clamp((L-7)/8,0,0.6);
     const g=c.createLinearGradient(0,0,0,GY);g.addColorStop(0,`rgb(${lerp(90,70,dark)|0},${lerp(160,85,dark)|0},${lerp(225,110,dark)|0})`);g.addColorStop(1,`rgb(${lerp(200,120,dark)|0},${lerp(230,135,dark)|0},${lerp(250,150,dark)|0})`);c.fillStyle=g;c.fillRect(0,0,W,GY);
     c.fillStyle='#6fae4f';c.fillRect(0,GY,520,H-GY);
@@ -131,7 +131,15 @@ const Diary=(()=>{
   const SAMPLE=[[0,29,0,'S',2],[1,30,0,'SW',2],[2,28,2,'W',3],[3,22,18,'NE',4],[2,21,6,'NE',4],[1,23,0,'NE',3],[0,25,0,'E',2]];
   let rows=[],cv,ctx;
   function blank(){return Array.from({length:N},(_,i)=>({d:`第 ${i+1} 天`,w:0,t:'',r:'',wd:'',wl:''}));}
-  function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(s)&&s.length===N)return s;}catch(e){}return blank();}
+  // 讀存檔時逐列檢查，壞掉或被改過的列換成空白列，頁面才不會因為一筆壞資料而打不開
+  function fixRow(r,i){const b=blank()[i];if(!r||typeof r!=='object')return b;
+    const w=Number.isInteger(r.w)&&r.w>=0&&r.w<IC.length?r.w:0;
+    const d=typeof r.d==='string'||typeof r.d==='number'?String(r.d).slice(0,8):b.d;
+    const nv=v=>typeof v==='number'&&isFinite(v)?v:typeof v==='string'&&v.length<=12?v:'';
+    const wd=r.wd==='0'||(typeof r.wd==='string'&&WX8[r.wd])?r.wd:'';
+    const wl=r.wl!==''&&r.wl!=null&&/^[0-8]$/.test(String(r.wl))?String(r.wl):'';
+    return {d,w,t:nv(r.t),r:nv(r.r),wd,wl};}
+  function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(s)&&s.length===N)return s.map(fixRow);}catch(e){}return blank();}
   function save(){try{localStorage.setItem(KEY,JSON.stringify(rows));}catch(e){}}
   function init(tbl,c){cv=c;ctx=c.getContext('2d');rows=load();build(tbl);
     $('#dySample').onclick=()=>{rows=SAMPLE.map((s,i)=>({d:['週一','週二','週三','週四','週五','週六','週日'][i],w:s[0],t:s[1],r:s[2],wd:s[3],wl:s[4]}));build(tbl);changed();};
@@ -140,16 +148,18 @@ const Diary=(()=>{
     changed();}
   function build(tbl){const dirOpt=v=>`<option value="">－</option><option value="0"${v==='0'?' selected':''}>無風</option>`+Object.entries(WX8).map(([k,[n]])=>`<option value="${k}"${v===k?' selected':''}>${n}</option>`).join('');
     const lvOpt=v=>`<option value="">－</option>`+[...Array(9).keys()].map(i=>`<option value="${i}"${String(v)===String(i)?' selected':''}>${i}</option>`).join('');
-    tbl.innerHTML=`<tr><th>日期</th><th>天氣</th><th>氣溫 ℃</th><th>雨量 mm</th><th>風向</th><th>風級</th></tr>`+rows.map((r,i)=>`<tr data-i="${i}"><td><input class="dyIn" data-f="d" value="${String(r.d).replace(/"/g,'&quot;')}" maxlength="8"></td><td><button class="chip dyW" title="點一下換天氣">${IC[r.w][0]} ${IC[r.w][1]}</button></td>
-      <td><input class="dyIn" data-f="t" type="number" min="-5" max="40" step="0.5" value="${r.t}"></td><td><input class="dyIn" data-f="r" type="number" min="0" max="999" step="0.5" value="${r.r}"></td><td><select data-f="wd">${dirOpt(r.wd)}</select></td><td><select data-f="wl">${lvOpt(r.wl)}</select></td></tr>`).join('');
+    tbl.innerHTML=`<tr><th>日期</th><th>天氣</th><th>氣溫 ℃</th><th>雨量 mm</th><th>風向</th><th>風級</th></tr>`+rows.map((r,i)=>`<tr data-i="${i}"><td><input class="dyIn" data-f="d" value="${escHTML(r.d)}" maxlength="8"></td><td><button class="chip dyW" title="點一下換天氣">${IC[r.w][0]} ${IC[r.w][1]}</button></td>
+      <td><input class="dyIn" data-f="t" type="number" min="-5" max="40" step="0.5" value="${escHTML(r.t)}"></td><td><input class="dyIn" data-f="r" type="number" min="0" max="999" step="0.5" value="${escHTML(r.r)}"></td><td><select data-f="wd">${dirOpt(r.wd)}</select></td><td><select data-f="wl">${lvOpt(r.wl)}</select></td></tr>`).join('');
     $$('tr[data-i]',tbl).forEach(tr=>{const r=rows[+tr.dataset.i];$('.dyW',tr).onclick=e=>{r.w=(r.w+1)%IC.length;e.target.textContent=`${IC[r.w][0]} ${IC[r.w][1]}`;changed();};
       $$('[data-f]',tr).forEach(inp=>inp.oninput=inp.onchange=()=>{r[inp.dataset.f]=inp.value;changed();});});}
   function changed(){save();draw();observe();}
-  function num(v){return v===''||v==null||isNaN(+v)?null:+v;}
+  // 數值限制在合理範圍：手動打進 1e9 這種數字時，畫刻度的迴圈才不會跑上億次而卡死
+  const T_RANGE=[-50,60],R_RANGE=[0,2000];
+  function num(v,[lo,hi]){if(v===''||v==null)return null;const x=+v;return isFinite(x)?clamp(x,lo,hi):null;}
   function draw(forSave){if(!cv)return;fitCanvas(cv);const c=ctx,W=800,H=380,nar=!forSave&&cv.clientWidth<560;c.save();c.scale(cv.width/W,cv.height/H);
     const dark=!forSave&&matchMedia('(prefers-color-scheme: dark)').matches&&document.documentElement.dataset.theme!=='light';const ink=dark?'#e6edf5':'#1c2733',sub=dark?'#a5b3c2':'#51606f';
     c.fillStyle=dark?'#18212c':'#fff';c.fillRect(0,0,W,H);
-    const L=nar?84:60,R=nar?720:740,T=86,B=280,X=i=>L+(i+0.5)*(R-L)/N,ts=rows.map(r=>num(r.t)),rs=rows.map(r=>num(r.r));
+    const L=nar?84:60,R=nar?720:740,T=86,B=280,X=i=>L+(i+0.5)*(R-L)/N,ts=rows.map(r=>num(r.t,T_RANGE)),rs=rows.map(r=>num(r.r,R_RANGE));
     const tv=ts.filter(v=>v!=null),tmin=Math.floor(Math.min(15,...tv)/5)*5,tmax=Math.ceil(Math.max(30,...tv)/5)*5,rmax=Math.max(20,...rs.filter(v=>v!=null))*1.1;
     const YT=v=>B-(v-tmin)/(tmax-tmin)*(B-T),YR=v=>B-v/rmax*(B-T);
     c.strokeStyle='rgba(128,128,128,.25)';c.lineWidth=1;c.font='13px sans-serif';c.fillStyle='#e8590c';c.textAlign='right';for(let v=tmin;v<=tmax;v+=5){c.beginPath();c.moveTo(L,YT(v));c.lineTo(R,YT(v));c.stroke();c.fillText(v+'℃',L-6,YT(v)+4);}
@@ -161,13 +171,13 @@ const Diary=(()=>{
       if(r.wd&&r.wd!=='0'&&WX8[r.wd]){const a=WX8[r.wd][1]*Math.PI/180,x=X(i),y=B+48,dx=-Math.sin(a)*14,dy=Math.cos(a)*14;crArrow(c,x-dx,y-dy,x+dx,y+dy,'#2e7d32',3);}
       c.fillStyle=sub;c.font='12px sans-serif';const ws=r.wd==='0'?'無風':r.wd&&WX8[r.wd]?`${WX8[r.wd][0]}${r.wl!==''?' '+r.wl+'級':''}`:'';if(ws&&!nar)c.fillText(ws,X(i),B+80);});
     if(!nar){c.fillStyle=sub;c.font='12px sans-serif';c.textAlign='left';c.fillText('橘線：氣溫　藍柱：雨量　綠箭頭：風吹去的方向',L,H-6);}c.restore();}
-  function observe(){const ts=rows.map(r=>num(r.t)),rs=rows.map(r=>num(r.r)),out=[];const tv=ts.filter(v=>v!=null);
+  function observe(){const ts=rows.map(r=>num(r.t,T_RANGE)),rs=rows.map(r=>num(r.r,R_RANGE)),out=[];const tv=ts.filter(v=>v!=null);
     if(tv.length<2){$('#dyObs').innerHTML='<p>填入至少兩天的氣溫，這裡會幫你找出天氣的變化。</p>';return;}
-    const mx=Math.max(...tv),mn=Math.min(...tv);out.push(`🌡️ 最高 <b>${mx}℃</b>（${rows[ts.indexOf(mx)].d}），最低 <b>${mn}℃</b>（${rows[ts.indexOf(mn)].d}），相差 ${+(mx-mn).toFixed(1)}℃。`);
+    const mx=Math.max(...tv),mn=Math.min(...tv);out.push(`🌡️ 最高 <b>${mx}℃</b>（${escHTML(rows[ts.indexOf(mx)].d)}），最低 <b>${mn}℃</b>（${escHTML(rows[ts.indexOf(mn)].d)}），相差 ${+(mx-mn).toFixed(1)}℃。`);
     const rt=rs.reduce((a,v)=>a+(v||0),0),rd=rs.filter(v=>v>0).length;out.push(rd?`🌧️ 一共有 ${rd} 天下雨，累積 <b>${+rt.toFixed(1)} 毫米</b>。`:'☀️ 這幾天都沒有下雨。');
     for(let i=1;i<N;i++){const a=ts[i-1],b=ts[i];if(a==null||b==null)continue;const wd=rows[i].wd;const north=['N','NE','NW'].includes(wd);
-      if(a-b>=4)out.push(`❄️ ${rows[i].d}比前一天<b>降了 ${+(a-b).toFixed(1)}℃</b>${north?`，又吹${WX8[wd][0]}風`:''}${(rs[i]||0)>0?'，還下了雨':''}。${north?'很可能是<b>冷鋒通過</b>或<b>東北季風</b>增強！到「氣團與鋒面」頁看看冷鋒過境。':'想一想：是什麼讓氣溫突然下降？'}`);
-      if(b-a>=4)out.push(`🔥 ${rows[i].d}比前一天<b>升高 ${+(b-a).toFixed(1)}℃</b>。`);}
+      if(a-b>=4)out.push(`❄️ ${escHTML(rows[i].d)}比前一天<b>降了 ${+(a-b).toFixed(1)}℃</b>${north?`，又吹${WX8[wd][0]}風`:''}${(rs[i]||0)>0?'，還下了雨':''}。${north?'很可能是<b>冷鋒通過</b>或<b>東北季風</b>增強！到「氣團與鋒面」頁看看冷鋒過境。':'想一想：是什麼讓氣溫突然下降？'}`);
+      if(b-a>=4)out.push(`🔥 ${escHTML(rows[i].d)}比前一天<b>升高 ${+(b-a).toFixed(1)}℃</b>。`);}
     $('#dyObs').innerHTML=out.map(s=>`<p>${s}</p>`).join('');}
   return {init,draw};
 })();

@@ -252,8 +252,8 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
     <div class="chips" style="margin-top:8px"><button class="btn" id="gFly">🔍 飛到臺灣</button><button class="btn ghost" id="gReset">看整個地球</button></div>
    </div>
    <div class="card"><h3>操作地球</h3>
-    <div class="ctl"><label>自轉</label><span><input type="checkbox" id="gSpin" checked> 讓地球轉動</span><span></span></div>
-    <div class="ctl"><label>雲層</label><span><input type="checkbox" id="gCloud" checked> 顯示雲層</span><span></span></div>
+    <div class="ctl"><label for="gSpin">自轉</label><span><input type="checkbox" id="gSpin" checked> 讓地球轉動</span><span></span></div>
+    <div class="ctl"><label for="gCloud">雲層</label><span><input type="checkbox" id="gCloud" checked> 顯示雲層</span><span></span></div>
     <div class="ctl"><label>季節</label><span class="chips" id="gSeason"><button class="chip" data-s="-1">❄️ 冬天</button><button class="chip on" data-s="0">🌸 春秋</button><button class="chip" data-s="1">☀️ 夏天</button></span><span></span></div>
    </div>
    <div id="gChain"></div>
@@ -270,9 +270,9 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
   </div>
   <div class="panel">
    <div id="wChain"></div>   <div class="card"><h3>🎛️ 親手改變環境</h3>
-    <div class="ctl"><label>氣溫</label><input type="range" id="wT" min="-8" max="36" step="1" value="24"><output id="wTv"></output></div>
-    <div class="ctl"><label>陽光</label><input type="range" id="wSun" min="0.2" max="1.5" step="0.1" value="1"><output id="wSunv"></output></div>
-    <div class="ctl"><label>風</label><input type="range" id="wWind" min="0" max="3" step="0.5" value="1"><output id="wWindv"></output></div>
+    <div class="ctl"><label for="wT">氣溫</label><input type="range" id="wT" min="-8" max="36" step="1" value="24"><output id="wTv"></output></div>
+    <div class="ctl"><label for="wSun">陽光</label><input type="range" id="wSun" min="0.2" max="1.5" step="0.1" value="1"><output id="wSunv"></output></div>
+    <div class="ctl"><label for="wWind">風</label><input type="range" id="wWind" min="0" max="3" step="0.5" value="1"><output id="wWindv"></output></div>
    </div>
    <div class="card"><h3>☁️ 看看各種天氣現象</h3><div class="chips" id="wModes">
     <button class="chip" data-m="cloud">雲</button><button class="chip" data-m="fog">霧</button><button class="chip" data-m="dew">露</button><button class="chip" data-m="frost">霜</button><button class="chip" data-m="rain">雨</button><button class="chip" data-m="snow">雪</button><button class="chip" data-m="hail">雹</button></div>
@@ -286,8 +286,8 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
   <div class="panel">
    <div id="cdChain"></div>
    <div class="card"><h3>🥛 空氣的「水杯」</h3><p>空氣裡的水蒸氣看不見。<b>氣溫越低，空氣能裝的水蒸氣越少</b>（杯子變小）；裝不下的部分就凝結成小水滴，變成雲、霧或露。</p>
-    <div class="ctl"><label>氣溫</label><input type="range" id="cdT" min="-5" max="38" step="1" value="26"><output id="cdTv"></output></div>
-    <div class="ctl"><label>水蒸氣</label><input type="range" id="cdV" min="2" max="40" step="1" value="18"><output id="cdVv"></output></div>
+    <div class="ctl"><label for="cdT">氣溫</label><input type="range" id="cdT" min="-5" max="38" step="1" value="26"><output id="cdTv"></output></div>
+    <div class="ctl"><label for="cdV">水蒸氣</label><input type="range" id="cdV" min="2" max="40" step="1" value="18"><output id="cdVv"></output></div>
     <p style="margin-top:8px"><b>生活中的例子</b>（按下去，氣溫會慢慢下降）</p>
     <div class="chips" id="cdScen"><button class="chip" data-k="cup">🥤 冰飲料杯</button><button class="chip" data-k="dew">🌿 清晨的露水</button><button class="chip" data-k="fog">🌫️ 冬天清晨的霧</button><button class="chip" data-k="mirror">🪞 浴室鏡子起霧</button><button class="chip" data-k="mountain">⛰️ 空氣爬上山</button><button class="chip on" data-k="free">🧪 自由實驗</button></div>
     <div class="data" style="margin-top:8px"><div><span>這個溫度最多能裝</span><b id="cdCap"></b></div><div><span>相對溼度（裝了幾成滿）</span><b id="cdRH"></b></div><div><span>露點（冷到幾度會開始凝結）</span><b id="cdDP"></b></div><div><span>凝結成小水滴</span><b id="cdLiq"></b></div></div>
@@ -335,7 +335,7 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
    <div class="card" id="caInfo" data-nolean="1"></div>
    <div class="card"><h3>🎯 猜猜我是誰</h3><button class="btn" id="caPlay">▶ 開始</button><p id="caGame" style="margin-top:6px">圖上的名字會藏起來，依照題目點出正確的雲。</p></div>
    <div class="card"><h3>🌤️ 雲量：天空被雲遮住幾成？</h3><canvas id="caAmtCv"></canvas>
-    <div class="ctl"><label>雲量</label><input type="range" id="caAmt" min="0" max="10" step="1" value="4"><output id="caAmtv"></output></div><p id="caAmtSay"></p>
+    <div class="ctl"><label for="caAmt">雲量</label><input type="range" id="caAmt" min="0" max="10" step="1" value="4"><output id="caAmtv"></output></div><p id="caAmtSay"></p>
     <p class="src">把天空分成 10 份，看雲遮住幾份。這裡用日本氣象廳的分法：0～1 快晴、2～8 晴、9～10 陰。日本小學五年級的課本就是用雲量判斷天氣。</p></div>
   </div>
  </div>
@@ -396,8 +396,8 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
    <div id="cChain"></div>
    <div class="card"><h3>🧭 選擇活動</h3><div class="chips" id="cScen"><button class="chip" data-s="a">① 看雲圖猜天氣</button><button class="chip" data-s="b">② 兩種圖比一比</button><button class="chip" data-s="c">③ 預報員挑戰</button></div>
     <div class="chips" id="cView" style="margin-top:8px"><button class="chip" data-v="sat">🛰️ 衛星雲圖</button><button class="chip" data-v="chart">🗺️ 地面天氣圖</button><button class="chip" data-v="blend">🔀 疊在一起</button></div>
-    <div class="ctl" id="cBlendBox"><label>疊圖</label><input type="range" id="cBlend" min="0" max="1" step="0.05" value="0.5"><output>雲圖↔天氣圖</output></div>
-    <div class="ctl" id="cDayBox"><label>日期</label><input type="range" id="cDay" min="0" max="1" step="0.02" value="0"><output id="cDayv"></output></div>
+    <div class="ctl" id="cBlendBox"><label for="cBlend">疊圖</label><input type="range" id="cBlend" min="0" max="1" step="0.05" value="0.5"><output>雲圖↔天氣圖</output></div>
+    <div class="ctl" id="cDayBox"><label for="cDay">日期</label><input type="range" id="cDay" min="0" max="1" step="0.02" value="0"><output id="cDayv"></output></div>
     <div id="cGame" style="display:none"><div id="cGameQ"></div><div class="chips" style="margin-top:6px"><button class="btn alt" id="cReveal">公布答案</button><button class="btn ghost" id="cNew">換一題</button></div><div id="cGameR"></div></div>
    </div>
    <div class="card" data-lean><div id="cInfo"></div></div>
@@ -415,21 +415,28 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
 <section class="page" id="sr" data-intro="用中央氣象署真的衛星雲圖和天氣圖，找找看學過的符號、鋒面和颱風。" data-bridge="看得懂預報以後，下一頁學會用預報保護自己。">
  <div class="goal"><span><b>B</b> 真的衛星雲圖與地面天氣圖</span><span><b>C</b> 用雲層變化預測天氣</span><span><b>D、E</b> 在真實天氣圖上找符號和鋒面</span><span><b>I、J</b> 目前的颱風</span></div>
  <div class="chips" id="rMode" style="margin-bottom:8px"><button class="chip on" data-v="live">🌐 即時（需要網路）</button><button class="chip" data-v="arch">💾 本機存檔（不需網路）</button></div>
- <div id="rStatus" class="rstatus"></div>
- <div class="sub" data-sub="🛰️ 真實雲圖與天氣圖"><div class="two">
-  <div class="card"><h3>🛰️ 真實衛星雲圖（過去 2 天）</h3>
-   <div id="rLiveOnly"><div class="chips" id="rProd"><button class="chip on" data-v="irgray">紅外線黑白</button><button class="chip" data-v="ircolor">紅外線彩色</button><button class="chip" data-v="true">真實色彩</button></div>
-   <div class="chips" id="rArea" style="margin-top:6px"><button class="chip on" data-v="LCC">東亞</button><button class="chip" data-v="TWI">臺灣附近</button><button class="chip" data-v="FDK">整個地球（半邊）</button></div></div>
-   <div id="rArchOnly" style="display:none"><div class="chips" id="rArchProd"></div><div class="ctl"><label>日期</label><select id="rDate" class="sel"></select><span></span></div></div>
+ <div id="rStatus" class="rstatus" role="status"></div>
+ <div class="sub" data-sub="🛰️ 真實雲圖與天氣圖">
+ <div class="card" id="rOfficial"><h3>到中央氣象署看即時資料</h3>
+ <p>在官方頁面看圖上的觀測或預報時間，本教材不代判目前有無颱風。</p>
+ <div class="chips">
+ <a class="btn ghost" href="https://www.cwa.gov.tw/V8/C/W/OBS_Sat.html" target="_blank" rel="noopener">衛星雲圖（氣象署）</a>
+ <a class="btn ghost" href="https://wede.cwa.gov.tw/map" target="_blank" rel="noopener">地面天氣分析（氣象署）</a>
+ <a class="btn ghost" href="https://www.cwa.gov.tw/V8/C/P/Typhoon/TY_NEWS.html" target="_blank" rel="noopener">颱風消息（氣象署）</a>
+ <button class="btn" type="button" data-goto="s2">改用模擬圖練習</button>
+ </div></div>
+ <div class="two" id="rArchiveViews" style="display:none">
+  <div class="card"><h3>🛰️ 已存的衛星雲圖</h3>
+   <div id="rArchOnly"><div class="chips" id="rArchProd"></div><div class="ctl"><label for="rDate">日期</label><select id="rDate" class="sel"></select><span></span></div></div>
    <p class="src" id="rSatProdNote"></p>
    <div class="rimg"><img id="rSatImg" alt="" style="display:none"></div>
-   <div class="ctl"><label>時間</label><input type="range" id="rSatT" min="0" max="0" value="0"><button class="btn small" id="rSatPlay">▶ 播放</button></div>
+   <div class="ctl"><label for="rSatT">時間</label><input type="range" id="rSatT" min="0" max="0" value="0"><button class="btn small" id="rSatPlay">▶ 播放</button></div>
    <div class="chips" id="rStep"><span class="src">間隔：</span><button class="chip on" data-v="6">每 1 小時</button><button class="chip" data-v="18">每 3 小時</button><button class="chip" data-v="1">每 10 分鐘</button></div>
    <p id="rSatInfo"></p></div>
-  <div class="card"><h3>🗺️ 真實地面天氣圖（過去 3 天＋未來一週預測）</h3>
+  <div class="card"><h3>🗺️ 已存的地面分析與預測圖</h3>
    <p class="src">過去的是「分析圖」：畫在衛星雲圖上，黃色線是等壓線。紫色框的是「預測圖」。</p>
    <div class="rimg"><img id="rSfcImg" alt="" style="display:none"></div>
-   <div class="ctl"><label>時間</label><input type="range" id="rSfcT" min="0" max="0" value="0"><button class="btn small" id="rSfcPlay">▶ 播放</button></div>
+   <div class="ctl"><label for="rSfcT">時間</label><input type="range" id="rSfcT" min="0" max="0" value="0"><button class="btn small" id="rSfcPlay">▶ 播放</button></div>
    <div class="tl" id="rSfcScale"></div>
    <p id="rSfcInfo"></p>
    <label><input type="checkbox" id="rSync" checked> 拖動衛星雲圖時，天氣圖自動跳到同一個時間</label></div>
@@ -442,16 +449,16 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
     <li>在最新的天氣圖上，找出 <b>H</b> 和 <b>L</b> 各一個，說說它們在哪裡。</li>
     <li>現在臺灣上空雲多還是雲少？你猜今天會下雨嗎？</li>
     <li>天氣圖上有鋒面嗎？是冷鋒、暖鋒還是滯留鋒？它在衛星雲圖上的位置是不是雲比較多？</li>
-    <li>播放過去 2 天的衛星雲圖，雲是往哪個方向移動的？</li>
-    <li>看明天的預測圖，寫下你的預測。<b>明天再打開這一頁</b>，對照新的分析圖，看看預測準不準！</li></ol></div>
-   <div class="chips"><button class="btn" id="rReload">🔄 重新整理（下載最新圖片）</button><a class="btn ghost" href="https://www.cwa.gov.tw/V8/C/W/analysis.html" target="_blank" rel="noopener">開啟氣象署天氣圖網頁</a><a class="btn ghost" href="https://www.cwa.gov.tw/V8/C/W/OBS_Sat.html" target="_blank" rel="noopener">開啟氣象署衛星雲圖網頁</a></div>
+    <li>播放幾張不同時間的衛星雲圖，雲是往哪個方向移動的？</li>
+    <li>看明天的預測圖，寫下你的預測。<b>隔天回到氣象署的圖資頁</b>，對照新的分析圖，看看預測準不準！</li></ol></div>
+   <div class="chips"><button class="btn" id="rReload" hidden>🔄 重讀本機存檔</button><a class="btn ghost" href="https://wede.cwa.gov.tw/map" target="_blank" rel="noopener">開啟氣象署天氣圖網頁</a><a class="btn ghost" href="https://www.cwa.gov.tw/V8/C/W/OBS_Sat.html" target="_blank" rel="noopener">開啟氣象署衛星雲圖網頁</a></div>
   </div>
  </div>
  </div><!--/sub-->
  <div class="sub" data-sub="🔮 預測對答案"><div class="card" id="rCmp"></div></div><!--/sub-->
  <div class="sub" data-sub="🌀 目前的颱風"><div class="card" id="rTy"></div></div><!--/sub-->
- <p class="src">💾 老師：把真實天氣圖存到電腦、設定每天自動存檔的說明，請看「👩‍🏫 老師看這裡」頁。</p>
- <p class="src">資料來源：交通部中央氣象署全球資訊網（衛星雲圖、地面天氣圖、一週天氣預測圖、颱風消息）。本頁每次開啟時從氣象署網站讀取最新圖片，需要網路。</p>
+ <p class="src">💾 老師：本機存檔與課堂備案請看「👩‍🏫 老師看這裡」頁。</p>
+ <p class="src">資料來源：交通部中央氣象署全球資訊網（衛星雲圖、地面天氣圖、一週天氣預測圖、颱風消息）。官方即時圖資需網路；沒有網路時可用本機存檔或教學示例。</p>
 </section>
 
 <!-- ===== 小小氣象站 ===== -->
@@ -463,7 +470,7 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
  </div></div><!--/sub-->
  <div class="sub" data-sub="💨 蒲福風級"><div class="card" id="bfCard"><h3>💨 蒲福風級：沒有風速計，看樹和旗子也能估計風</h3>
   <div class="two"><canvas id="bfCv"></canvas>
-   <div><div class="ctl"><label>風級</label><input type="range" id="bfLv" min="0" max="17" step="1" value="3"><output id="bfLvv"></output></div>
+   <div><div class="ctl"><label for="bfLv">風級</label><input type="range" id="bfLv" min="0" max="17" step="1" value="3"><output id="bfLvv"></output></div>
     <div class="data"><div><span>名稱</span><b id="bfName"></b></div><div><span>風速</span><b id="bfSpd"></b></div></div>
     <p class="src" id="bfKmh" style="margin:4px 0"></p><p id="bfSee"></p>
     <p class="src">1805 年英國海軍的蒲福（Beaufort）用船帆和海浪的樣子把風分成 13 級（0～12 級），後來改成看樹、煙和旗子，陸地上也能用。臺灣為了颱風，再加到 17 級。這裡的風會和上面的風速計連動。</p></div></div></div>
@@ -490,8 +497,8 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
    <div id="fChain"></div>
    <div class="card"><h3>🧭 情境</h3><div class="chips" id="fScen"><button class="chip" data-s="free">自由實驗</button><button class="chip" data-s="coldpass">冷鋒過境<small>（10～隔年4月）</small></button><button class="chip" data-s="meiyu">梅雨滯留鋒<small>（5～6月）</small></button><button class="chip" data-s="winter">冬季東北季風<small>（12～隔年2月）</small></button><button class="chip" data-s="summer">夏季太平洋高壓<small>（7～8月）</small></button><button class="chip" data-s="warmpass">暖鋒北上<small>（臺灣少見）</small></button></div></div>
    <div class="card"><h3>🎛️ 氣團勢力大比拚</h3>
-    <div class="ctl"><label>🥶 大陸冷氣團</label><input type="range" id="fCold" min="0" max="10" step="0.5" value="5"><output id="fColdv"></output></div>
-    <div class="ctl"><label>🥵 太平洋暖氣團</label><input type="range" id="fWarm" min="0" max="10" step="0.5" value="5"><output id="fWarmv"></output></div>
+    <div class="ctl"><label for="fCold">🥶 大陸冷氣團</label><input type="range" id="fCold" min="0" max="10" step="0.5" value="5"><output id="fColdv"></output></div>
+    <div class="ctl"><label for="fWarm">🥵 太平洋暖氣團</label><input type="range" id="fWarm" min="0" max="10" step="0.5" value="5"><output id="fWarmv"></output></div>
     <div class="chips"><button class="btn" id="fPlay">▶ 播放</button><button class="btn ghost" id="fReset">↺ 重置</button><button class="chip on" id="fView" data-v="chart">切換：地面天氣圖</button><label class="chip"><input type="checkbox" id="fMass" checked> 用顏色顯示氣團範圍</label></div>
     <p id="fType" style="margin:6px 0 0"></p><p class="src">藍色越深：冷氣團越強；橘色越深：暖氣團越強。兩種顏色交界的地方就是鋒面。</p>
     <p><b id="fTime"></b></p><div class="stns" id="fStations"></div></div>
@@ -513,13 +520,13 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
    <div id="tChain"></div>
    <div class="card"><div class="chips" id="tMode"><button class="chip" data-m="replay">📼 楊柳颱風重播</button><button class="chip" data-m="champi">🔄 薔琵颱風打轉</button><button class="chip" data-m="lab">🧪 颱風實驗室</button></div>
     <div class="chips" style="margin-top:8px"><button class="chip on" id="tView" data-v="sat">切換：地面天氣圖</button></div>
-    <div id="tReplay"><div class="ctl"><label>時間</label><input type="range" id="tIdx" min="0" max="96" value="0"><button class="btn small" id="tPlay">▶ 播放</button></div></div>
+    <div id="tReplay"><div class="ctl"><label for="tIdx">時間</label><input type="range" id="tIdx" min="0" max="96" value="0"><button class="btn small" id="tPlay">▶ 播放</button></div></div>
     <div id="tChampi" style="display:none"><div class="chips" id="tZoom"><button class="chip" data-z="ea">🗺️ 看全圖</button><button class="chip" data-z="tw">🔍 放大臺灣附近</button></div>
      <div class="chips"><label class="chip"><input type="checkbox" id="tShowYL"> 疊上楊柳颱風路徑（比一比）</label></div>
      <p class="src">白色箭頭＝太平洋高氣壓的<b>推力</b>，橘色箭頭＝背風低壓的<b>拉力</b>。箭頭越長，力量越大。颱風走得越慢，播放也越慢。</p></div>
     <div id="tLab" style="display:none">
-     <div class="ctl"><label>🌡️ 海水溫度</label><input type="range" id="tSST" min="25" max="31" step="0.5" value="29"><output id="tSSTv"></output></div>
-     <div class="ctl"><label>🅷 太平洋高氣壓</label><input type="range" id="tHigh" min="0" max="10" step="1" value="6"><output id="tHighv"></output></div>
+     <div class="ctl"><label for="tSST">🌡️ 海水溫度</label><input type="range" id="tSST" min="25" max="31" step="0.5" value="29"><output id="tSSTv"></output></div>
+     <div class="ctl"><label for="tHigh">🅷 太平洋高氣壓</label><input type="range" id="tHigh" min="0" max="10" step="1" value="6"><output id="tHighv"></output></div>
      <div class="chips"><label class="chip"><input type="checkbox" id="tShowSST" checked> 顯示海水溫度</label><label class="chip"><input type="checkbox" id="tShowHigh" checked> 顯示太平洋高氣壓與引導氣流</label></div><p class="src">白色箭頭是颱風會被推著走的方向（引導氣流），颱風常沿著太平洋高氣壓的邊緣移動。</p>
      <button class="btn alt" id="tQuick">🌀 在關島附近生成颱風</button><div id="tSum"></div></div>
     <div class="data" id="tData" style="margin-top:8px"></div></div>
@@ -562,7 +569,7 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
  <div class="goal"><span>季風的成因與影響</span><span>臺灣的地方風：九降風、落山風、焚風</span><span>熱對流、海陸風、山谷風</span><span>地形造成的天氣差異</span></div>
  <div class="sub" data-sub="🏖️ 海風和陸風"><div class="card" data-nolean="1"><h3>🏖️ 海風和陸風：沙子和水，誰比較快變熱？</h3>
   <div class="two"><canvas id="slCv"></canvas>
-   <div><div class="ctl"><label>時間</label><input type="range" id="slH" min="0" max="23" step="1" value="14"><output id="slHv"></output></div>
+   <div><div class="ctl"><label for="slH">時間</label><input type="range" id="slH" min="0" max="23" step="1" value="14"><output id="slHv"></output></div>
     <button class="btn small" id="slPlay">⏸ 停止</button><p id="slSay" style="margin-top:8px"></p>
     <p>這就是「💧 水循環」說的<b>海洋是地球的冷暖氣機</b>。把這個道理放大到一整年：冬天大陸冷得快、夏天大陸熱得快，就吹起<b>季風</b>，下一個小主題來看看。</p>
     <p class="src">韓國小學五年級的實驗：把沙子和水放在太陽下（或燈下），每隔一段時間量溫度。沙子熱得快、也冷得快；水熱得慢、冷得也慢。在透明箱子裡放線香，就能看到煙從涼的那邊流向熱的那邊。</p></div></div></div>
@@ -578,7 +585,7 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
    <div class="card"><h3>🧭 選擇主題</h3><div id="wtTopics"></div>
     <div id="wtSeasonBox" class="chips" style="margin-top:8px;display:none"><span id="wtSeason" class="chips"><button class="chip on" data-v="winter">❄️ 冬天</button><button class="chip" data-v="summer">☀️ 夏天</button></span></div>
     <div id="wtDN" class="chips" style="margin-top:8px;display:none"><button class="chip on" data-v="day">☀️ 白天</button><button class="chip" data-v="night">🌙 晚上</button></div>
-    <div id="wtTime" style="display:none"><div class="ctl"><label>時間</label><input type="range" id="wtHour" min="7" max="20" step="1" value="14"><output id="wtHourV"></output></div></div></div>
+    <div id="wtTime" style="display:none"><div class="ctl"><label for="wtHour">時間</label><input type="range" id="wtHour" min="7" max="20" step="1" value="14"><output id="wtHourV"></output></div></div></div>
    <div class="card" data-lean><div id="wtInfo"></div></div>
   </div>
  </div>
@@ -592,7 +599,7 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
 <section class="page" id="sd" data-intro="降雨機率怎麼看？打雷時怎麼躲？颱風來了怎麼準備？把天氣知識用在生活裡。" data-bridge="如果地球越來越熱，天氣會變得更極端嗎？下一頁看看氣候變遷。">
  <div class="goal"><span><b>延伸</b> 看懂降雨機率</span><span><b>延伸</b> 雷雨安全：閃電離我多遠</span><span><b>延伸</b> 防災設計</span><span><b>延伸</b> 空氣品質與風</span></div>
  <div class="sub" data-sub="☔ 降雨機率"><div class="card" data-nolean="1"><h3>☔ 降雨機率 70% 是什麼意思？</h3>
-  <div class="ctl"><label>降雨機率</label><input type="range" id="rpP" min="0" max="100" step="10" value="70"><output id="rpPv"></output></div>
+  <div class="ctl"><label for="rpP">降雨機率</label><input type="range" id="rpP" min="0" max="100" step="10" value="70"><output id="rpPv"></output></div>
   <button class="btn" id="rpGo">▶ 模擬 100 天</button><canvas id="rpCv" style="margin-top:8px"></canvas><p id="rpSay"></p>
   <p class="src">中央氣象署的降雨機率：未來 36 小時分成 3 個時段（每 12 小時一段），每一段裡下 0.1 毫米以上雨的機會。它<b>不是</b>「70% 的地方會下雨」，也<b>不是</b>「會下 70% 的時間」。美國的國中課程也強調：天氣預報是用機率表示的。</p></div>
 
@@ -601,7 +608,7 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
   <div class="two"><canvas id="thCv"></canvas>
    <div><div class="chips"><button class="btn" id="thGo">⚡ 開始</button><button class="btn alt" id="thHeard">🔊 聽到雷聲了</button></div><p id="thSay" style="margin-top:8px"></p>
     <p>光一下子就到，聲音每秒大約走 <b>340 公尺</b>。從看到閃電數到聽見雷聲，<b>秒數 × 340</b> 就是距離（公尺）。</p>
-    <ul><li>看到閃電後 <b>30 秒內</b>聽到雷聲，就要馬上進到建築物或汽車裡。</li><li>不要躲在大樹下、不要站在空曠的操場或山頂、離開水邊。</li><li>最後一聲雷之後，再等 <b>30 分鐘</b>才出來。</li></ul>
+    <ul><li><b>一聽到雷聲，就立刻進入堅固的建築物。</b>附近沒有合適的建築物時，可進入關好車窗的金屬硬頂汽車。數秒只能估算距離，不用等倒數才避雷。</li><li>不要躲在大樹下、不要站在空曠的操場或山頂、離開水邊。</li><li>最後一聲雷之後，再等 <b>30 分鐘</b>才出來。</li></ul>
     <p class="src">電腦有開聲音時會聽到雷聲；沒有聲音也會看到「轟隆隆」。</p></div></div></div>
 
  </div><!--/sub-->
@@ -637,7 +644,7 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
  <div class="sub" data-sub="📈 氣溫越來越高"><div class="card" style="margin-bottom:12px"><h3>🌡️ 地球的「暖化條紋」：一條代表一年</h3><canvas id="gsCv"></canvas>
   <p id="gsRead"></p>
   <p>藍色是比較涼的年，紅色是比較熱的年。越右邊越紅：<b>2024 年</b>是有紀錄以來全球最熱的一年，也是第一次整年比<button class="gterm" data-g="工業革命前">工業革命前</button>高出超過 <button class="gterm" data-g="1.5℃">1.5℃</button>；2023、2025 年也都是前三熱。<span class="m-only">把滑鼠移到條紋上</span><span class="t-only">用手指點條紋</span>看看每一年。</p>
-  <p class="src">資料：美國航太總署（全球年平均氣溫）；2024 年 1.55℃ 為世界氣象組織公布值。</p></div>
+  <p class="src">資料：美國航太總署（全球年平均氣溫）；2024 年 1.55℃ 為世界氣象組織公布值（以 1850～1900 年為起點、綜合多組資料，所以和這張圖用 1880～1900 年平均算出的數字差一點）。</p></div>
  <div class="card" style="margin-bottom:12px"><p class="bigq">天氣和氣候有什麼不同？</p><p><b>天氣</b>是短時間內大氣的變化（今天下雨、明天放晴）；<b>氣候</b>是很長一段時間天氣的<b>平均狀態和趨勢</b>（例如臺灣夏天通常又熱又潮溼）。</p></div>
  <div class="two">
   <div class="card"><h3>📈 臺灣的年平均氣溫越來越高</h3><canvas id="twCv" class="chartcv"></canvas>
@@ -660,12 +667,12 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
   <div class="panel">
    <div id="kChain"></div>
    <div class="card"><h3>🎛️ 親手改變二氧化碳濃度</h3>
-    <div class="ctl"><label>二氧化碳</label><input type="range" id="kCo2" min="280" max="800" step="5" value="420"><output id="kCo2v"></output></div>
-    <div class="data"><div><span>全球平均氣溫（簡化模型）</span><b id="kTv"></b></div><div><span>比工業革命前（約 1880 年）</span><b id="kWv"></b></div></div>
+    <div class="ctl"><label for="kCo2">二氧化碳</label><input type="range" id="kCo2" min="280" max="800" step="5" value="420"><output id="kCo2v"></output></div>
+    <div class="data"><div><span>全球平均氣溫（簡化模型）</span><b id="kTv"></b></div><div><span>比工業革命前（1850～1900 年）</span><b id="kWv"></b></div></div>
     <p style="margin-top:8px"><b>人類的選擇</b></p><div class="chips">
      <button class="chip" data-c="40" data-w="燃燒化石燃料">🏭 燃燒更多煤和石油</button><button class="chip" data-c="20" data-w="砍伐森林">🪓 砍伐森林</button><button class="chip" data-c="15" data-w="養更多牛羊">🐄 養更多牛羊</button>
      <button class="chip" data-c="-20" data-w="搭大眾運輸、節約用電">🚌 搭大眾運輸、節電</button><button class="chip" data-c="-20" data-w="種樹、買在地當季食物">🌳 種樹、吃在地當季食物</button>
-     <button class="chip" data-set="280">⏪ 回到 1880 年</button><button class="chip" data-set="420">📍 回到今天</button></div>
+     <button class="chip" data-set="280">⏪ 回到工業革命前</button><button class="chip" data-set="420">📍 回到今天</button></div>
     <p class="src" id="kLink"></p></div>
    <div class="card"><p>調好二氧化碳以後，到下一個小主題「<b>⚠️ 帶來的影響</b>」看看：每一張圖都會跟著你設定的濃度改變。</p><button class="btn small" data-subgo="next">⚠️ 看帶來的影響 ▶</button></div>
   </div>
@@ -673,7 +680,7 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
 
  </div><!--/sub-->
  <div class="sub" data-sub="⚠️ 帶來的影響"><h3 class="subh">⚠️ 氣候變遷帶來的影響</h3>
- <div class="card" style="margin-bottom:12px"><div class="ctl"><label>二氧化碳</label><input type="range" id="kCo2b" min="280" max="800" step="5" value="420"><output id="kCo2bv"></output></div><p id="kImpHead"></p></div>
+ <div class="card" style="margin-bottom:12px"><div class="ctl"><label for="kCo2b">二氧化碳</label><input type="range" id="kCo2b" min="280" max="800" step="5" value="420"><output id="kCo2bv"></output></div><p id="kImpHead"></p></div>
  <div class="impgrid">
   <div class="card"><h4>🧊 北極的海冰</h4><canvas id="kI1" class="impcv"></canvas><p id="kT1" class="impt"></p></div>
   <div class="card"><h4>🌊 海平面上升</h4><canvas id="kI2" class="impcv"></canvas><p id="kT2" class="impt"></p></div>
@@ -694,7 +701,7 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
    <div class="ev"><h4>降雨越來越不平均</h4><p>雨不是太多就是太少：雨太多會淹水、土石沖進水庫；雨太少會缺水。<b>珍惜水資源</b>很重要！</p></div>
   </div>
   <div class="card"><h3>☔ 雨量等級：到底有多大的雨？</h3>
-   <div class="ctl"><label>24 小時雨量</label><input type="range" id="kRain" min="0" max="600" step="10" value="120"><output id="kRainv2"></output></div>
+   <div class="ctl"><label for="kRain">24 小時雨量</label><input type="range" id="kRain" min="0" max="600" step="10" value="120"><output id="kRainv2"></output></div>
    <p id="kRainv"></p>
    <div class="chips"><button class="chip" data-r="40">一般的雨</button><button class="chip" data-r="80">大雨</button><button class="chip" data-r="200">豪雨</button><button class="chip" data-r="350">大豪雨</button><button class="chip" data-r="500">超大豪雨</button></div>
    <canvas id="kRainCv" style="width:100%;aspect-ratio:760/330;display:block;border-radius:10px;margin-top:8px"></canvas>
@@ -756,7 +763,7 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
    <div class="card" data-nolean="1"><h3>🤔 聖嬰是什麼？</h3><p>赤道附近一直吹著從東往西的<button class="gterm" data-g="信風">信風</button>（<button class="btn small ghost" data-twd="1">看信風動畫</button>），把太陽曬暖的海水推到西邊的印尼附近，那裡的海水最熱、雲最多、雨也最多；東邊的秘魯外海則有冰冷的深層海水湧上來（<button class="gterm" data-g="冷水上湧">冷水上湧</button>），帶來很多魚。</p>
     <p>當信風<b>變弱</b>，溫暖的海水就往東流回來，下雨的地方也跟著往東搬家，這就是<b>聖嬰現象</b>。信風<b>特別強</b>的時候則相反，叫做<button class="gterm" data-g="反聖嬰">反聖嬰</button>（拉尼娜）。</p></div>
    <div class="card"><h3>🎛️ 改變信風的強弱</h3>
-    <div class="ctl"><label>信風</label><input type="range" id="enWind" min="-20" max="180" step="5" value="100"><output id="enWindv"></output></div>
+    <div class="ctl"><label for="enWind">信風</label><input type="range" id="enWind" min="-20" max="180" step="5" value="100"><output id="enWindv"></output></div>
     <div class="chips" id="enPre"><button class="chip" data-v="1">😊 正常年</button><button class="chip" data-v="0.45">🔥 聖嬰</button><button class="chip" data-v="-0.2">🚨 2026 超強聖嬰</button><button class="chip" data-v="1.6">🧊 反聖嬰</button></div>
     <div class="data" style="margin-top:8px"><div><span>現在的狀態</span><b id="enState"></b></div><div><span>赤道東太平洋海水（和平常比）</span><b id="enSST"></b></div></div>
     <p id="enWho" style="margin-top:6px"></p></div>
@@ -788,7 +795,7 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
  <tr><td>C 用雲層分布與變化預測天氣</td><td>🛰️ 活動①、③</td><td>拖動日期滑桿（2/27→2/28）；「預報員挑戰」改用臺灣附近的地圖，共 7 種臺灣常見天氣（東北季風、冷鋒、梅雨、颱風兩種位置、西南氣流、太平洋高壓），判斷 6 個城市，可分組比賽。</td></tr>
  <tr><td>D 用兩種圖認識天氣現象與鋒面</td><td>🛰️ 活動②</td><td>疊圖滑桿：鋒面位置＝雲帶位置。</td></tr>
  <tr><td>E 天氣圖符號</td><td>🛰️ 天氣符號圖鑑、天氣符號小測驗</td><td>逐一點選 H、L、等壓線、冷鋒、暖鋒、滯留鋒、囚錮鋒、颱風，地圖會閃爍標示；「天氣符號小測驗」12 題涵蓋全部天氣圖符號與 4 種颱風強度符號。</td></tr>
- <tr><td>B～E、I～J 真實資料</td><td>📡 真實天氣</td><td>需要網路。播放過去 2 天真實衛星雲圖、過去 3 天地面天氣圖與未來一週預測圖；依「觀察任務」讓學生先預測、隔天驗證；有颱風時顯示颱風消息與路徑潛勢圖。可用 單元一 資料夾的「真實天氣_立即存檔.bat」「真實天氣_設定每天自動存檔.bat」把圖存到電腦，之後切換「本機存檔」離線播放，並用「預測對答案」比較幾天前的預測與實際分析圖。</td></tr>
+ <tr><td>B～E、I～J 真實資料</td><td>📡 真實天氣</td><td>有網路時開啟氣象署官方圖資；離線可用已有的本機存檔，或用「預測對答案」的教學示例練習。</td></tr>
  <tr><td>F 冷、暖氣團與鋒面種類</td><td>🌬️ 氣團與鋒面</td><td>「自由實驗」拉動兩個氣團滑桿、拖曳地圖上的 H 和 L，觀察藍色（冷氣團）與橘色（暖氣團）範圍改變，鋒面就在兩色交界；按「重置」回到初始位置。</td></tr>
  <tr><td>G 冷鋒過境</td><td>🌬️ 情境「冷鋒過境」</td><td>播放後比較測站氣溫；對照課本第 29 頁表格。</td></tr>
  <tr><td>H 滯留鋒徘徊</td><td>🌬️ 情境「梅雨滯留鋒」</td><td>播放 3 天，觀察累積雨量。</td></tr>
@@ -817,11 +824,10 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
   <li>「看雲圖猜天氣」「兩種圖比一比」「冷鋒過境」「梅雨」依課本情境重新模擬繪製，不是當天的真實雲圖；上課時建議搭配課本圖片或中央氣象署網站的真實圖資。</li>
   <li>楊柳颱風路徑依公開報導整理為簡化示意；精確資料請查中央氣象署颱風資料庫（編號 202511）。</li>
   <li>全球氣溫與二氧化碳為真實觀測資料（年平均）。臺灣年均溫曲線為趨勢示意，僅 2020、2024 兩點與百年平均為氣象署公布數值。</li>
-  <li>整個網頁是單一檔案，除了「📡 真實天氣」頁以外都不需網路；建議使用 Chrome 或 Edge。</li><li>「📡 真實天氣」頁會從中央氣象署網站讀取圖片清單與圖片（衛星雲圖保留約 2 天、地面天氣圖約 3 天、一週預測 8 張）。若學校網路擋住氣象署網站或氣象署改版，頁面會顯示提示，其他頁面不受影響。</li></ul></div>
- <div class="card" style="margin-top:12px"><h3>💾 把真實天氣圖存到電腦（老師用）</h3>
-  <p>氣象署網站只保留最近 2～3 天的圖。<b>單元一</b> 資料夾裡有三個檔案，按兩下就能執行（需要網路）：</p>
-  <table class="mini"><tr><th>檔案</th><th>作用</th></tr><tr><td>真實天氣_立即存檔.bat</td><td>馬上下載氣象署目前保留的圖，已存過的不會重複下載</td></tr><tr><td>真實天氣_設定每天自動存檔.bat</td><td>設定電腦每天 12:30 自動存一次（當時沒開機，下次開機會補做），並先存一次</td></tr><tr><td>真實天氣_取消自動存檔.bat</td><td>取消每天自動存檔</td></tr></table>
-  <p class="src">圖片存在「單元一\真實天氣存檔」資料夾，約每天 15 MB。存好後，回到「📡 真實天氣」頁，切換到「💾 本機存檔」就能離線播放以前的天氣圖，並用「預測對答案」比較預測和實際。</p></div>
+  <li>整個網頁是單一檔案，除了「📡 真實天氣」頁以外都不需網路；建議使用 Chrome 或 Edge。</li><li>「📡 真實天氣」提供官方圖資連結；沒網路時可以看教學示例或自備的本機存檔。</li></ul></div>
+ <div class="card" style="margin-top:12px"><h3>💾 本機存檔與課堂備案</h3>
+ <p>此版本不附 Windows 存檔工具或歷史照片。已有相容且可信的存檔時，將「真實天氣存檔」資料夾放在 <code>index.html</code> 旁邊，切換到「本機存檔」。</p>
+ <p>沒有存檔時，直接用「預測對答案」的教學示例，或在可連網時先把氣象署官方圖開好。</p></div>
  <div class="card" style="margin-top:12px"><h3>📚 資料來源</h3><ul class="src">
   <li>康軒版 115 學年度 國小自然 六上 第一單元 教師手冊（教學篇）、活動架構圖、重點整理</li>
   <li>中央氣象署：颱風資料庫、雨量分級定義、2024 年氣候新聞稿</li>

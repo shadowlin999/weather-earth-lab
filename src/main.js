@@ -1,7 +1,8 @@
 /* ===== 主程式：組裝各單元 ===== */
 let current='s0';
 const inited={};
-function show(p){current=p;$$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));$$('#menuList button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));$$('.page').forEach(s=>s.classList.toggle('on',s.id===p));
+function show(p){if(p!=='sg'&&inited.sg)World.stopTour(); // 離開全球氣候事件頁時停止自動導覽
+  current=p;$$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));$$('#menuList button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));$$('.page').forEach(s=>s.classList.toggle('on',s.id===p));
   closeMenu();const nb=$(`#nav button[data-p="${p}"]`);if(nb)$('#menuBtn').textContent='☰ '+nb.textContent.trim();initPage(p);leanPass(p);setTimeout(()=>{window.dispatchEvent(new Event('resize'));leanPass(p);},30);window.scrollTo({top:0});}
 $$('#nav button').forEach(b=>b.onclick=()=>show(b.dataset.p));
 
@@ -11,17 +12,17 @@ $$('#nav button').forEach(b=>{const t=b.textContent.trim();const sp=t.indexOf(' 
   mb.onclick=()=>show(b.dataset.p);$('#menuList').appendChild(mb);});
 const menu = $('#menuMask');
 function openMenu(){
-  menu.showModal();
+  if(menu.showModal) menu.showModal(); else menu.setAttribute('open',''); // 舊版瀏覽器沒有 showModal
   $('#menuList button.on').focus();
 }
-function closeMenu(){ if(menu.open) menu.close(); }
+function closeMenu(){ if(!menu.open && !menu.hasAttribute('open')) return; if(menu.close) menu.close(); else { menu.removeAttribute('open'); menu.dispatchEvent(new Event('close')); } }
 $$('#menuList button').forEach(b=>b.classList.toggle('on',b.dataset.p===current));
 $('#menuBtn').onclick=openMenu;$('#menuClose').onclick=closeMenu;
 $('#menuMask').onclick=e=>{if(e.target.id==='menuMask')closeMenu();};
 menu.addEventListener('close', () => {
   (tabletLayout.matches ? $('#menuBtn') : $('#nav button.on')).focus({preventScroll:true});
 });
-tabletLayout.addEventListener('change', () => { if(!tabletLayout.matches) closeMenu(); });
+onMedia(tabletLayout, () => { if(!tabletLayout.matches) closeMenu(); });
 
 /* ---- 說明文字預設收合（平板）：點一下展開 ---- */
 function leanPass(p) {
@@ -50,7 +51,7 @@ G.on(updG);updG();
 function initPage(p){if(inited[p])return;inited[p]=1;
  if(p==='s0'){Globe.init($('#globeHost'));const ch=makeChain($('#gChain'));
    ch.show([{i:'☀️',t:'太陽加熱海洋'},{i:'💨',t:'水蒸發成水蒸氣'},{i:'☁️',t:'形成雲'},{i:'🌬️',t:'風把雲帶著走'},{i:'🌦️',t:'各地天氣改變'}],'天氣為什麼會變？');
-   $('#gFly').onclick=()=>{Globe.flyTo(121,23.7,1.75);ch.show([{i:'🔍',t:'放大到臺灣'},{i:'🛰️',t:'從太空拍下雲的照片＝衛星雲圖'},{i:'➡️',t:'到「雲圖與天氣圖」頁看看'}],'下一步');};
+   $('#gFly').onclick=()=>{const flat=$('#gTaiwan2D');if(flat){flat.click();}else{Globe.flyTo(121,23.7,1.75);}ch.show([{i:'🔍',t:flat?'找到臺灣':'放大到臺灣'},{i:'🛰️',t:'從太空拍下雲的照片＝衛星雲圖'},{i:'➡️',t:'到「雲圖與天氣圖」頁看看'}],'下一步');};
    $('#gReset').onclick=()=>{Globe.reset();Globe.spin=true;$('#gSpin').checked=true;};
    $('#gSpin').onchange=e=>Globe.spin=e.target.checked;$('#gCloud').onchange=e=>Globe.clouds=e.target.checked;
    $$('#gSeason .chip').forEach(b=>b.onclick=()=>{$$('#gSeason .chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');const s=+b.dataset.s;Globe.season=s;
@@ -176,13 +177,13 @@ function initPage(p){if(inited[p])return;inited[p]=1;
    makeQuiz($('#qd'),'qd',[
     {q:'明天的降雨機率是 70%，意思是什麼？',o:['明天 70% 的地方會下雨','明天會下 70% 的時間','和明天很像的天氣出現 100 次，大約 70 次會下雨','明天一定會下雨'],a:2,w:'降雨機率是「會不會下雨」的機會，不是下雨的範圍或時間長短。'},
     {q:'看到閃電後過了 6 秒才聽到雷聲，閃電大約在多遠？',o:['約 60 公尺','約 340 公尺','約 2 公里','約 20 公里'],a:2,w:'聲音每秒約走 340 公尺，6 × 340 ≈ 2040 公尺，大約 2 公里，很近了！'},
-    {q:'在操場上看到閃電，10 秒後聽到雷聲，應該怎麼做？',o:['躲到大樹下','繼續打球','馬上進到建築物裡','站到最高的地方看清楚'],a:2,w:'30 秒內聽到雷聲表示雷雨很近，要馬上進到室內；大樹下和空曠的地方都很危險。'},
+    {q:'在操場上看到閃電，10 秒後聽到雷聲，應該怎麼做？',o:['躲到大樹下','繼續打球','馬上進到建築物裡','站到最高的地方看清楚'],a:2,w:'一聽到雷聲，就立刻進入堅固的建築物。操場和大樹下都不是安全的避雷處。'},
     {q:'避雷針的作用是什麼？',o:['把閃電吸走變成電力使用','讓閃電打在針上，把電安全導進地下','讓雷聲變小','讓雨停下來'],a:1,w:'避雷針讓閃電打在針上，電流沿著導線流進地下，保護房子。'},
     {q:'公園裡的「滯洪池」可以減少哪一種災害？',o:['強風','淹水','閃電','地震'],a:1,w:'大雨時先把雨水存在滯洪池，街道和房子就比較不會淹水。'},
     {q:'為什麼臺灣夏天的空氣品質通常比冬天好？',o:['夏天工廠都放假','夏天吹來海上乾淨的空氣，雷陣雨也把懸浮微粒洗掉','夏天沒有汽機車','夏天的空氣比較重'],a:1,w:'冬天東北季風帶來境外污染，風弱時污染又容易累積；夏天西南風和雨水讓空氣變乾淨。'}],'✏️ 預報與防災小測驗');}
  if(p==='sg'){World.init();
    makeQuiz($('#qg'),'qg',[
-    {q:'2024 年杜拜一天下了約 160 毫米的雨，為什麼淹得那麼嚴重？',o:['因為 160 毫米是臺灣的超大豪雨','杜拜平常一年只下約 100 毫米，排水系統不是為大雨設計的','因為杜拜在海底','因為下的是冰雹'],a:1,w:'160 毫米在臺灣只是大雨等級，但杜拜很少下雨，一天就下了一年半的雨量，排水來不及。'},
+    {q:'2024 年杜拜一天下了約 160 毫米的雨，為什麼淹得那麼嚴重？',o:['因為 160 毫米是臺灣的超大豪雨','杜拜平常一年只下約 100 毫米，排水系統不是為大雨設計的','因為杜拜在海底','因為下的是冰雹'],a:1,w:'按 24 小時總量，160 毫米已達臺灣的大雨門檻；若 3 小時就下到 100 毫米，仍達豪雨門檻。杜拜少見這樣的雨量，排水來不及。'},
     {q:'「聖嬰現象」是怎麼發生的？',o:['北極的冰全部融化','赤道太平洋的信風變弱，溫暖的海水往東流','月亮離地球太近','臺灣的颱風太多'],a:1,w:'信風變弱，原本堆在印尼附近的溫暖海水往東流回來，下雨的地方也跟著往東移。'},
     {q:'聖嬰年時，下列哪一個地方比較容易發生乾旱、野火？',o:['印尼和澳洲','秘魯沿海','美國南部','東非'],a:0,w:'暖水和雨雲往東移，印尼、澳洲一帶就少雨，容易乾旱和野火。'},
     {q:'2025 年颶風梅莉莎一天多就變成最強的五級，最主要的原因是什麼？',o:['加勒比海的海水特別熱','颶風碰到高山','冬天的冷氣團','月亮的引力'],a:0,w:'海水越熱，提供颶風（颱風）越多能量，就越容易快速增強，和颱風頁的實驗一樣。'},
@@ -222,7 +223,7 @@ function loop(now){const dt=Math.min(0.05,(now-lastT)/1000);lastT=now;const t=no
 $$('.page').forEach(Subs.build);
 /* ---- 每頁開頭一句「這頁學什麼」、最後一句接到下一頁 ---- */
 $$('.page[data-intro]').forEach(sec=>{const nav=$(':scope>.subnav',sec);const p=el('p',{class:'pintro'},sec.dataset.intro);(nav||sec.firstElementChild).before(p);
-  const subs=$$(':scope>.sub',sec);let pg=subs.length?$('.subpager',subs.at(-1)):null;if(!pg){pg=el('div',{class:'subpager'});sec.appendChild(pg);}
+  const subs=$$(':scope>.sub',sec);let pg=subs.length?$('.subpager',subs[subs.length-1]):null;if(!pg){pg=el('div',{class:'subpager'});sec.appendChild(pg);}
   const nb=$(`#nav button[data-p="${sec.id}"]`).nextElementSibling,box=el('div',{class:'bridge'});box.appendChild(el('span',{},sec.dataset.bridge));
   if(nb&&nb.dataset.p!=='st')box.appendChild(el('button',{class:'btn alt',type:'button',onclick:()=>show(nb.dataset.p)},`下一頁：${nb.textContent.trim()} ▶`));
   pg.after(box);});

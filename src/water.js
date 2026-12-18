@@ -45,7 +45,7 @@ const Water=(()=>{
           if(!(mode==='dew'||mode==='frost'||mode==='fog')){if(best&&bd<120)best.w+=0.35;else clouds.push({x:p.x,y:p.y,w:3});}p.dead=1;}}
       else if(p.k==='r'||p.k==='s'||p.k==='h'){p.x+=p.vx*dt+(p.k==='s'?Math.sin(p.y*0.05)*20*dt:0);p.y+=p.vy*dt;
         const gy=groundY(p.x);
-        if(p.k==='h'&&p.y>CLOUD_Y+40&&p.up!==1&&Math.random()<dt*hailK*0.8&&p.bounce<3){p.vy=-120;p.up=1;p.bounce=(p.bounce||0)+1;p.size=(p.size||2)+1;}
+        if(p.k==='h'&&p.y>CLOUD_Y+40&&p.up!==1&&Math.random()<dt*hailK*0.8&&(p.bounce||0)<3){p.vy=-120;p.up=1;p.bounce=(p.bounce||0)+1;p.size=(p.size||2)+1;}
         if(p.up===1&&p.y<CLOUD_Y+5){p.up=0;p.vy=160;}
         if(p.y>=gy){p.dead=1;if(p.x<380){}else if(p.k==='s'&&Ta(gy)<=0.5){snow+=1;}else{if(Math.random()<0.35)parts.push({k:'g',x:p.x,y:gy+20+Math.random()*60});else parts.push({k:'f',x:p.x,y:gy});land+=0.2;}}}
       else if(p.k==='f'){ // 地表逕流：沿坡往大海流
@@ -115,7 +115,10 @@ const Water=(()=>{
     // 水量統計
     const vap=parts.filter(p=>p.k==='v').length,cl=clouds.reduce((s,c)=>s+c.w,0),drop=parts.filter(p=>'rsh'.includes(p.k)).length;
     const gw=parts.filter(p=>p.k==='g'||p.k==='f').length;ground=gw;
-    const bars=$('#wBars');if(bars)bars.innerHTML=[['空氣中的水蒸氣',vap,60,'#9fd3ff'],['雲裡的小水滴、冰晶',cl,120,'#ffffff'],['正在降落的雨雪',drop,60,'#5fb0ff'],['地表水與地下水',gw+Math.round(snow),60,'#3d8fd6']].map(([n,v,m,c])=>`<div class="bar"><span>${n}</span><i style="width:${clamp(v/m*100,2,100)}%;background:${c}"></i><b>${Math.round(v)}</b></div>`).join('');
+    // 水量長條：第一次建立，之後每格只改寬度和數字，不再每格重建整段 HTML
+    const bars=$('#wBars');if(bars){const B=[['空氣中的水蒸氣',vap,60,'#9fd3ff'],['雲裡的小水滴、冰晶',cl,120,'#ffffff'],['正在降落的雨雪',drop,60,'#5fb0ff'],['地表水與地下水',gw+Math.round(snow),60,'#3d8fd6']];
+      if(bars.children.length!==B.length)bars.innerHTML=B.map(([n,v,m,c])=>`<div class="bar"><span>${n}</span><i style="background:${c}"></i><b></b></div>`).join('');
+      B.forEach(([n,v,m],k)=>{const row=bars.children[k],w=clamp(v/m*100,2,100).toFixed(1)+'%',t=String(Math.round(v));if(row.children[1].style.width!==w)row.children[1].style.width=w;if(row.children[2].textContent!==t)row.children[2].textContent=t;});}
   }
 
   // ===== 放大鏡：看水蒸氣怎麼變成露、霜、霧 =====
