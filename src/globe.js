@@ -60,9 +60,29 @@ const Globe=(()=>{
         let n=Noise.fbm(nx+ y/60,nz+y/45,5)+0.5*Noise.fbm(nx*2.2+7,y/25+nz,3);
         const v=clamp((n*1.3+band-0.45)*1.8,0,1);const k=(y*W+x)*4;D[k]=D[k+1]=D[k+2]=255;D[k+3]=v*235;}}
     c.putImageData(id,0,0);return cv;}
+  function flatMap(host){
+    const project=([lon,lat])=>[(lon-105)*11,(42-lat)*11];
+    const coast=EA_RINGS.map(r=>r.map((pt,i)=>(i?'L':'M')+project(pt).map(n=>n.toFixed(1)).join(' ')).join('')+'Z').join('');
+    const [x,y]=project([121,23.7]);
+    host.innerHTML=`<div style="position:relative;margin:auto;max-width:530px;padding:12px;color:#fff">
+      <p>東亞平面地圖：在亞洲大陸和太平洋之間找臺灣。</p>
+      <div style="position:relative;line-height:0">
+        <svg role="img" aria-label="東亞地圖：臺灣在亞洲大陸和太平洋之間" viewBox="0 0 440 352" style="width:100%;background:#ddebff;border-radius:8px">
+          <path d="${coast}" fill="#b8dba6" stroke="#4c6d4d" stroke-width="0.7"/>
+          <text x="30" y="85" fill="#243b2a" font-size="16">亞洲大陸</text>
+          <text x="278" y="245" fill="#18427a" font-size="16">太平洋</text>
+        </svg>
+        <button type="button" id="gTaiwan2D" aria-label="找臺灣" style="position:absolute;left:${x/4.4}%;top:${y/3.52}%;transform:translate(-50%,-50%);background:transparent;border:0;min-width:44px;min-height:44px;font-size:22px;cursor:pointer">📍</button>
+      </div>
+      <p role="status" id="gTaiwanLabel">點一下地圖上的紅色標記。</p>
+    </div>`;
+    $('#gTaiwan2D').onclick=()=>{$('#gTaiwanLabel').textContent='找到了！臺灣在亞洲大陸的東南方、太平洋的西側。';};
+    for(const id of ['gReset','gSpin','gCloud'])$('#'+id).disabled=true;
+    $('#gFly').textContent='🔍 在平面地圖找臺灣';
+  }
   function init(host){
-    if(typeof THREE==='undefined'){host.innerHTML='<p style="padding:2em">此瀏覽器無法載入 3D 地球。</p>';return;}
-    try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(e){host.innerHTML='<p style="padding:2em;color:#fff">這台電腦不支援 3D 繪圖（WebGL），請改用其他單元。</p>';return;}
+    if(typeof THREE==='undefined'){flatMap(host);return;}
+    try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(e){flatMap(host);return;}
     renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));host.appendChild(renderer.domElement);
     scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(40,1,0.1,100);camera.position.set(0,0,dist);
     // 星空

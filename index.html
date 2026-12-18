@@ -415,18 +415,25 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
 <section class="page" id="sr" data-intro="用中央氣象署真的衛星雲圖和天氣圖，找找看學過的符號、鋒面和颱風。" data-bridge="看得懂預報以後，下一頁學會用預報保護自己。">
  <div class="goal"><span><b>B</b> 真的衛星雲圖與地面天氣圖</span><span><b>C</b> 用雲層變化預測天氣</span><span><b>D、E</b> 在真實天氣圖上找符號和鋒面</span><span><b>I、J</b> 目前的颱風</span></div>
  <div class="chips" id="rMode" style="margin-bottom:8px"><button class="chip on" data-v="live">🌐 即時（需要網路）</button><button class="chip" data-v="arch">💾 本機存檔（不需網路）</button></div>
- <div id="rStatus" class="rstatus"></div>
- <div class="sub" data-sub="🛰️ 真實雲圖與天氣圖"><div class="two">
-  <div class="card"><h3>🛰️ 真實衛星雲圖（過去 2 天）</h3>
-   <div id="rLiveOnly"><div class="chips" id="rProd"><button class="chip on" data-v="irgray">紅外線黑白</button><button class="chip" data-v="ircolor">紅外線彩色</button><button class="chip" data-v="true">真實色彩</button></div>
-   <div class="chips" id="rArea" style="margin-top:6px"><button class="chip on" data-v="LCC">東亞</button><button class="chip" data-v="TWI">臺灣附近</button><button class="chip" data-v="FDK">整個地球（半邊）</button></div></div>
-   <div id="rArchOnly" style="display:none"><div class="chips" id="rArchProd"></div><div class="ctl"><label for="rDate">日期</label><select id="rDate" class="sel"></select><span></span></div></div>
+ <div id="rStatus" class="rstatus" role="status"></div>
+ <div class="sub" data-sub="🛰️ 真實雲圖與天氣圖">
+ <div class="card" id="rOfficial"><h3>到中央氣象署看即時資料</h3>
+ <p>在官方頁面看圖上的觀測或預報時間，本教材不代判目前有無颱風。</p>
+ <div class="chips">
+ <a class="btn ghost" href="https://www.cwa.gov.tw/V8/C/W/OBS_Sat.html" target="_blank" rel="noopener">衛星雲圖（氣象署）</a>
+ <a class="btn ghost" href="https://wede.cwa.gov.tw/map" target="_blank" rel="noopener">地面天氣分析（氣象署）</a>
+ <a class="btn ghost" href="https://www.cwa.gov.tw/V8/C/P/Typhoon/TY_NEWS.html" target="_blank" rel="noopener">颱風消息（氣象署）</a>
+ <button class="btn" type="button" data-goto="s2">改用模擬圖練習</button>
+ </div></div>
+ <div class="two" id="rArchiveViews" style="display:none">
+  <div class="card"><h3>🛰️ 已存的衛星雲圖</h3>
+   <div id="rArchOnly"><div class="chips" id="rArchProd"></div><div class="ctl"><label for="rDate">日期</label><select id="rDate" class="sel"></select><span></span></div></div>
    <p class="src" id="rSatProdNote"></p>
    <div class="rimg"><img id="rSatImg" alt="" style="display:none"></div>
    <div class="ctl"><label for="rSatT">時間</label><input type="range" id="rSatT" min="0" max="0" value="0"><button class="btn small" id="rSatPlay">▶ 播放</button></div>
    <div class="chips" id="rStep"><span class="src">間隔：</span><button class="chip on" data-v="6">每 1 小時</button><button class="chip" data-v="18">每 3 小時</button><button class="chip" data-v="1">每 10 分鐘</button></div>
    <p id="rSatInfo"></p></div>
-  <div class="card"><h3>🗺️ 真實地面天氣圖（過去 3 天＋未來一週預測）</h3>
+  <div class="card"><h3>🗺️ 已存的地面分析與預測圖</h3>
    <p class="src">過去的是「分析圖」：畫在衛星雲圖上，黃色線是等壓線。紫色框的是「預測圖」。</p>
    <div class="rimg"><img id="rSfcImg" alt="" style="display:none"></div>
    <div class="ctl"><label for="rSfcT">時間</label><input type="range" id="rSfcT" min="0" max="0" value="0"><button class="btn small" id="rSfcPlay">▶ 播放</button></div>
@@ -442,16 +449,16 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
     <li>在最新的天氣圖上，找出 <b>H</b> 和 <b>L</b> 各一個，說說它們在哪裡。</li>
     <li>現在臺灣上空雲多還是雲少？你猜今天會下雨嗎？</li>
     <li>天氣圖上有鋒面嗎？是冷鋒、暖鋒還是滯留鋒？它在衛星雲圖上的位置是不是雲比較多？</li>
-    <li>播放過去 2 天的衛星雲圖，雲是往哪個方向移動的？</li>
-    <li>看明天的預測圖，寫下你的預測。<b>明天再打開這一頁</b>，對照新的分析圖，看看預測準不準！</li></ol></div>
-   <div class="chips"><button class="btn" id="rReload">🔄 重新整理（下載最新圖片）</button><a class="btn ghost" href="https://www.cwa.gov.tw/V8/C/W/analysis.html" target="_blank" rel="noopener">開啟氣象署天氣圖網頁</a><a class="btn ghost" href="https://www.cwa.gov.tw/V8/C/W/OBS_Sat.html" target="_blank" rel="noopener">開啟氣象署衛星雲圖網頁</a></div>
+    <li>播放幾張不同時間的衛星雲圖，雲是往哪個方向移動的？</li>
+    <li>看明天的預測圖，寫下你的預測。<b>隔天回到氣象署的圖資頁</b>，對照新的分析圖，看看預測準不準！</li></ol></div>
+   <div class="chips"><button class="btn" id="rReload" hidden>🔄 重讀本機存檔</button><a class="btn ghost" href="https://wede.cwa.gov.tw/map" target="_blank" rel="noopener">開啟氣象署天氣圖網頁</a><a class="btn ghost" href="https://www.cwa.gov.tw/V8/C/W/OBS_Sat.html" target="_blank" rel="noopener">開啟氣象署衛星雲圖網頁</a></div>
   </div>
  </div>
  </div><!--/sub-->
  <div class="sub" data-sub="🔮 預測對答案"><div class="card" id="rCmp"></div></div><!--/sub-->
  <div class="sub" data-sub="🌀 目前的颱風"><div class="card" id="rTy"></div></div><!--/sub-->
- <p class="src">💾 老師：把真實天氣圖存到電腦、設定每天自動存檔的說明，請看「👩‍🏫 老師看這裡」頁。</p>
- <p class="src">資料來源：交通部中央氣象署全球資訊網（衛星雲圖、地面天氣圖、一週天氣預測圖、颱風消息）。本頁每次開啟時從氣象署網站讀取最新圖片，需要網路。</p>
+ <p class="src">💾 老師：本機存檔與課堂備案請看「👩‍🏫 老師看這裡」頁。</p>
+ <p class="src">資料來源：交通部中央氣象署全球資訊網（衛星雲圖、地面天氣圖、一週天氣預測圖、颱風消息）。官方即時圖資需網路；沒有網路時可用本機存檔或教學示例。</p>
 </section>
 
 <!-- ===== 小小氣象站 ===== -->
@@ -601,7 +608,7 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
   <div class="two"><canvas id="thCv"></canvas>
    <div><div class="chips"><button class="btn" id="thGo">⚡ 開始</button><button class="btn alt" id="thHeard">🔊 聽到雷聲了</button></div><p id="thSay" style="margin-top:8px"></p>
     <p>光一下子就到，聲音每秒大約走 <b>340 公尺</b>。從看到閃電數到聽見雷聲，<b>秒數 × 340</b> 就是距離（公尺）。</p>
-    <ul><li>看到閃電後 <b>30 秒內</b>聽到雷聲，就要馬上進到建築物或汽車裡。</li><li>不要躲在大樹下、不要站在空曠的操場或山頂、離開水邊。</li><li>最後一聲雷之後，再等 <b>30 分鐘</b>才出來。</li></ul>
+    <ul><li><b>一聽到雷聲，就立刻進入堅固的建築物。</b>附近沒有合適的建築物時，可進入關好車窗的金屬硬頂汽車。數秒只能估算距離，不用等倒數才避雷。</li><li>不要躲在大樹下、不要站在空曠的操場或山頂、離開水邊。</li><li>最後一聲雷之後，再等 <b>30 分鐘</b>才出來。</li></ul>
     <p class="src">電腦有開聲音時會聽到雷聲；沒有聲音也會看到「轟隆隆」。</p></div></div></div>
 
  </div><!--/sub-->
@@ -788,7 +795,7 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
  <tr><td>C 用雲層分布與變化預測天氣</td><td>🛰️ 活動①、③</td><td>拖動日期滑桿（2/27→2/28）；「預報員挑戰」改用臺灣附近的地圖，共 7 種臺灣常見天氣（東北季風、冷鋒、梅雨、颱風兩種位置、西南氣流、太平洋高壓），判斷 6 個城市，可分組比賽。</td></tr>
  <tr><td>D 用兩種圖認識天氣現象與鋒面</td><td>🛰️ 活動②</td><td>疊圖滑桿：鋒面位置＝雲帶位置。</td></tr>
  <tr><td>E 天氣圖符號</td><td>🛰️ 天氣符號圖鑑、天氣符號小測驗</td><td>逐一點選 H、L、等壓線、冷鋒、暖鋒、滯留鋒、囚錮鋒、颱風，地圖會閃爍標示；「天氣符號小測驗」12 題涵蓋全部天氣圖符號與 4 種颱風強度符號。</td></tr>
- <tr><td>B～E、I～J 真實資料</td><td>📡 真實天氣</td><td>需要網路。播放過去 2 天真實衛星雲圖、過去 3 天地面天氣圖與未來一週預測圖；依「觀察任務」讓學生先預測、隔天驗證；有颱風時顯示颱風消息與路徑潛勢圖。可用 單元一 資料夾的「真實天氣_立即存檔.bat」「真實天氣_設定每天自動存檔.bat」把圖存到電腦，之後切換「本機存檔」離線播放，並用「預測對答案」比較幾天前的預測與實際分析圖。</td></tr>
+ <tr><td>B～E、I～J 真實資料</td><td>📡 真實天氣</td><td>有網路時開啟氣象署官方圖資；離線可用已有的本機存檔，或用「預測對答案」的教學示例練習。</td></tr>
  <tr><td>F 冷、暖氣團與鋒面種類</td><td>🌬️ 氣團與鋒面</td><td>「自由實驗」拉動兩個氣團滑桿、拖曳地圖上的 H 和 L，觀察藍色（冷氣團）與橘色（暖氣團）範圍改變，鋒面就在兩色交界；按「重置」回到初始位置。</td></tr>
  <tr><td>G 冷鋒過境</td><td>🌬️ 情境「冷鋒過境」</td><td>播放後比較測站氣溫；對照課本第 29 頁表格。</td></tr>
  <tr><td>H 滯留鋒徘徊</td><td>🌬️ 情境「梅雨滯留鋒」</td><td>播放 3 天，觀察累積雨量。</td></tr>
@@ -817,11 +824,10 @@ table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}table
   <li>「看雲圖猜天氣」「兩種圖比一比」「冷鋒過境」「梅雨」依課本情境重新模擬繪製，不是當天的真實雲圖；上課時建議搭配課本圖片或中央氣象署網站的真實圖資。</li>
   <li>楊柳颱風路徑依公開報導整理為簡化示意；精確資料請查中央氣象署颱風資料庫（編號 202511）。</li>
   <li>全球氣溫與二氧化碳為真實觀測資料（年平均）。臺灣年均溫曲線為趨勢示意，僅 2020、2024 兩點與百年平均為氣象署公布數值。</li>
-  <li>整個網頁是單一檔案，除了「📡 真實天氣」頁以外都不需網路；建議使用 Chrome 或 Edge。</li><li>「📡 真實天氣」頁會從中央氣象署網站讀取圖片清單與圖片（衛星雲圖保留約 2 天、地面天氣圖約 3 天、一週預測 8 張）。若學校網路擋住氣象署網站或氣象署改版，頁面會顯示提示，其他頁面不受影響。</li></ul></div>
- <div class="card" style="margin-top:12px"><h3>💾 把真實天氣圖存到電腦（老師用）</h3>
-  <p>氣象署網站只保留最近 2～3 天的圖。<b>單元一</b> 資料夾裡有三個檔案，按兩下就能執行（需要網路）：</p>
-  <table class="mini"><tr><th>檔案</th><th>作用</th></tr><tr><td>真實天氣_立即存檔.bat</td><td>馬上下載氣象署目前保留的圖，已存過的不會重複下載</td></tr><tr><td>真實天氣_設定每天自動存檔.bat</td><td>設定電腦每天 12:30 自動存一次（當時沒開機，下次開機會補做），並先存一次</td></tr><tr><td>真實天氣_取消自動存檔.bat</td><td>取消每天自動存檔</td></tr></table>
-  <p class="src">圖片存在「單元一\真實天氣存檔」資料夾，約每天 15 MB。存好後，回到「📡 真實天氣」頁，切換到「💾 本機存檔」就能離線播放以前的天氣圖，並用「預測對答案」比較預測和實際。</p></div>
+  <li>整個網頁是單一檔案，除了「📡 真實天氣」頁以外都不需網路；建議使用 Chrome 或 Edge。</li><li>「📡 真實天氣」提供官方圖資連結；沒網路時可以看教學示例或自備的本機存檔。</li></ul></div>
+ <div class="card" style="margin-top:12px"><h3>💾 本機存檔與課堂備案</h3>
+ <p>此版本不附 Windows 存檔工具或歷史照片。已有相容且可信的存檔時，將「真實天氣存檔」資料夾放在 <code>index.html</code> 旁邊，切換到「本機存檔」。</p>
+ <p>沒有存檔時，直接用「預測對答案」的教學示例，或在可連網時先把氣象署官方圖開好。</p></div>
  <div class="card" style="margin-top:12px"><h3>📚 資料來源</h3><ul class="src">
   <li>康軒版 115 學年度 國小自然 六上 第一單元 教師手冊（教學篇）、活動架構圖、重點整理</li>
   <li>中央氣象署：颱風資料庫、雨量分級定義、2024 年氣候新聞稿</li>
@@ -984,7 +990,7 @@ function makeQuiz(box,id,qs,title='✏️ 小測驗'){
   box.appendChild(rs);
 }
 function updateScore(){let n=0,ok=0,d=0;for(const k in QuizScore){n+=QuizScore[k].n;ok+=QuizScore[k].ok;d+=QuizScore[k].done;}
-  const s=$('#scoreBadge');if(s)s.textContent=`測驗：答對 ${ok} ／ 已答 ${d} ／ 共 ${n} 題`;}
+  const s=$('#scoreBadge');if(s)s.textContent=`已開啟的測驗：答對 ${ok} ／ 已答 ${d} ／ ${n ? "共 "+n+" 題" : "尚未開啟"}`;}
 
 /* ===== 東亞地圖引擎（衛星雲圖／地面天氣圖） ===== */
 const EA_RINGS=decodeRings(GEO_EA,100);
@@ -1253,9 +1259,29 @@ const Globe=(()=>{
         let n=Noise.fbm(nx+ y/60,nz+y/45,5)+0.5*Noise.fbm(nx*2.2+7,y/25+nz,3);
         const v=clamp((n*1.3+band-0.45)*1.8,0,1);const k=(y*W+x)*4;D[k]=D[k+1]=D[k+2]=255;D[k+3]=v*235;}}
     c.putImageData(id,0,0);return cv;}
+  function flatMap(host){
+    const project=([lon,lat])=>[(lon-105)*11,(42-lat)*11];
+    const coast=EA_RINGS.map(r=>r.map((pt,i)=>(i?'L':'M')+project(pt).map(n=>n.toFixed(1)).join(' ')).join('')+'Z').join('');
+    const [x,y]=project([121,23.7]);
+    host.innerHTML=`<div style="position:relative;margin:auto;max-width:530px;padding:12px;color:#fff">
+      <p>東亞平面地圖：在亞洲大陸和太平洋之間找臺灣。</p>
+      <div style="position:relative;line-height:0">
+        <svg role="img" aria-label="東亞地圖：臺灣在亞洲大陸和太平洋之間" viewBox="0 0 440 352" style="width:100%;background:#ddebff;border-radius:8px">
+          <path d="${coast}" fill="#b8dba6" stroke="#4c6d4d" stroke-width="0.7"/>
+          <text x="30" y="85" fill="#243b2a" font-size="16">亞洲大陸</text>
+          <text x="278" y="245" fill="#18427a" font-size="16">太平洋</text>
+        </svg>
+        <button type="button" id="gTaiwan2D" aria-label="找臺灣" style="position:absolute;left:${x/4.4}%;top:${y/3.52}%;transform:translate(-50%,-50%);background:transparent;border:0;min-width:44px;min-height:44px;font-size:22px;cursor:pointer">📍</button>
+      </div>
+      <p role="status" id="gTaiwanLabel">點一下地圖上的紅色標記。</p>
+    </div>`;
+    $('#gTaiwan2D').onclick=()=>{$('#gTaiwanLabel').textContent='找到了！臺灣在亞洲大陸的東南方、太平洋的西側。';};
+    for(const id of ['gReset','gSpin','gCloud'])$('#'+id).disabled=true;
+    $('#gFly').textContent='🔍 在平面地圖找臺灣';
+  }
   function init(host){
-    if(typeof THREE==='undefined'){host.innerHTML='<p style="padding:2em">此瀏覽器無法載入 3D 地球。</p>';return;}
-    try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(e){host.innerHTML='<p style="padding:2em;color:#fff">這台電腦不支援 3D 繪圖（WebGL），請改用其他單元。</p>';return;}
+    if(typeof THREE==='undefined'){flatMap(host);return;}
+    try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(e){flatMap(host);return;}
     renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));host.appendChild(renderer.domElement);
     scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(40,1,0.1,100);camera.position.set(0,0,dist);
     // 星空
@@ -2336,73 +2362,83 @@ const Impacts=(()=>{
   return {update,frame,setRain,drawRain};
 })();
 
-/* ===== 真實天氣：中央氣象署即時圖資（需要網路） ===== */
+/* ===== 真實天氣：官方連結與離線存檔 ===== */
 const RealWx=(()=>{
-  const BASE='https://www.cwa.gov.tw';
-  const PROD={irgray:{tab:'Tab3',n:'紅外線黑白（白天晚上都能看）'},ircolor:{tab:'Tab1',n:'紅外線彩色（顏色越紅，雲頂越高越冷）'},true:{tab:'Tab4',n:'真實色彩（只有白天看得到）'},vis:{tab:'Tab0',n:'可見光黑白（只有白天看得到）'}};
-  const AREA={LCC:'Area1',TWI:'Area2',FDK:'Area0'};
-  let sat={prod:'irgray',area:'LCC',step:6,frames:[],i:0,play:false,acc:0,cache:{}};
-  let sfc={frames:[],i:0,play:false,acc:0,cache:{}};
-  let online=null,loadedAt=null,sync=true,mode='live',arch=null,archProd=0;
+  const sat={step:6,frames:[],i:0,play:false,acc:0,cache:{}};
+  const sfc={frames:[],i:0,play:false,acc:0,cache:{}};
+  let sync=true,mode='live',arch=null,archProd=0,request=0;
   const AR='真實天氣存檔/';
   function loadScript(url,ms=12000){return new Promise(res=>{const s=document.createElement('script');let done=false;const fin=v=>{if(done)return;done=true;res(v);};
     s.src=url+(url.includes('?')?'&':'?')+'_='+Date.now();s.onload=()=>fin(true);s.onerror=()=>fin(false);setTimeout(()=>fin(false),ms);document.head.appendChild(s);});}
-  function loadImg(url,ms=15000){return new Promise(res=>{const i=new Image();let d=false;const f=v=>{if(!d){d=true;res(v?i:null);}};i.onload=()=>f(true);i.onerror=()=>f(false);setTimeout(()=>f(false),ms);i.src=url;});}
-  function status(html,cls){const b=$('#rStatus');b.className='rstatus '+(cls||'');b.innerHTML=html;}
-  async function loadArchive(){if(window.CWA_ARCHIVE){arch=window.CWA_ARCHIVE;return true;}const ok=await loadScript(AR+'index.js',5000);arch=ok&&window.CWA_ARCHIVE?window.CWA_ARCHIVE:null;return !!arch;}
-  function archInfo(){if(!arch)return '本機還沒有存檔。';const n=arch.products.reduce((s,p)=>s+p.frames.length,0)+arch.sfc.length;const all=arch.products.flatMap(p=>p.frames.map(f=>f.t)).concat(arch.sfc.map(f=>f.t)).sort();return `本機存檔共 ${n} 張圖（${all.length?all[0].slice(0,10)+' ～ '+all[all.length-1].slice(0,10):''}），最後更新 ${arch.updated}。`;}
-  function setMode(m){mode=m;$$('#rMode .chip').forEach(b=>b.classList.toggle('on',b.dataset.v===m));$('#rLiveOnly').style.display=m==='live'?'':'none';$('#rArchOnly').style.display=m==='arch'?'':'none';
-    $$('#rStep .chip[data-v="1"]').forEach(b=>b.style.display=m==='live'?'':'none');if(m==='arch'&&sat.step===1){sat.step=6;$$('#rStep .chip').forEach(b=>b.classList.toggle('on',b.dataset.v==='6'));} // 存檔模式沒有每 10 分鐘，改回每 1 小時
-    sat.cache={};sfc.cache={};
-    if(m==='arch'){if(!arch){status('💾 本機還沒有存檔。請先在 <b>單元一</b> 資料夾按兩下「真實天氣_立即存檔.bat」（需要網路），之後沒網路也能看。','bad');sat.frames=[];sfc.frames=[];showSat();showSfc();buildTy(false);buildCmp();return;}
-      status('💾 正在看<b>本機存檔</b>（不需要網路）。'+archInfo(),'ok');buildProdChips();buildSat();buildSfc();buildTy(true);buildCmp();}
-    else refresh();}
-  async function refresh(){
-    await loadArchive();
-    if(mode==='arch'){setMode('arch');return;}
-    status('⏳ 正在連線到中央氣象署，下載最新的衛星雲圖和天氣圖……','wait');
-    const [a,b,c,d]=await Promise.all([loadScript(BASE+'/Data/js/obs_img/Observe_sat.js'),loadScript(BASE+'/Data/js/fcst/MFC_SFCcombo_C_Data.js'),loadScript(BASE+'/Data/js/fcst/MFC_weekfcst_Data.js'),loadScript(BASE+'/Data/js/typhoon/TY_NEWS-Data.js')]);
-    online=a||b||c;loadedAt=new Date();
-    if(!online){
-      if(arch){setMode('arch');status('📴 現在連不上中央氣象署，已自動改成看<b>本機存檔</b>。'+archInfo(),'ok');return;}
-      const test=await loadImg(BASE+'/V8/assets/img/cwb/earthquake/Processing.jpg',8000);
-      status(test?'⚠️ 已連上中央氣象署網站，但資料清單讀不到（網站可能改版）。請改用下方「開啟氣象署網頁」按鈕，或先用模擬頁練習。':'📴 目前沒有網路（或學校網路擋住了氣象署網站），而且本機還沒有存檔。<br>請先到 <a href="#" data-go="s2">🛰️ 雲圖與天氣圖</a> 用模擬圖練習；有網路時按兩下「真實天氣_立即存檔.bat」，以後沒網路也能看。','bad');
-      $$('#rStatus [data-go]').forEach(x=>x.onclick=e=>{e.preventDefault();show(x.dataset.go);});
-      $('#rSatInfo').textContent='';$('#rSfcInfo').textContent='';$('#rTy').innerHTML='<h3>🌀 目前的颱風</h3><p>需要網路或本機存檔才能查看。</p>';buildCmp();return;}
-    status(`✅ 已取得中央氣象署最新資料（${loadedAt.getHours()}:${String(loadedAt.getMinutes()).padStart(2,'0')} 更新）。圖片版權屬中央氣象署。`+(arch?'　'+archInfo():''),'ok');
-    buildSat();buildSfc();buildTy(d);buildCmp();
+  function status(html,cls){const b=$('#rStatus');b.className='rstatus '+(cls||'');b.textContent=html;}
+  let loadingArchive;
+  async function loadArchive(){
+    if(!window.CWA_ARCHIVE){
+      if(!loadingArchive)loadingArchive=loadScript(AR+'index.js',5000).finally(()=>{loadingArchive=null;});
+      await loadingArchive;
+    }
+    const data=window.CWA_ARCHIVE;
+    return data&&['products','sfc','fcst','ty'].every(k=>Array.isArray(data[k]))?data:null;
   }
-  function tp(s){const m=s.match(/(\d+)-(\d+)-(\d+) (\d+):(\d+)/);return new Date(+m[1],m[2]-1,+m[3],+m[4],+m[5]);}
+  function archInfo(){if(!arch)return '本機還沒有存檔。';const n=arch.products.reduce((s,p)=>s+p.frames.length,0)+arch.sfc.length;const all=arch.products.flatMap(p=>p.frames.map(f=>f.t)).concat(arch.sfc.map(f=>f.t)).sort();return `本機存檔共 ${n} 張圖（${all.length?all[0].slice(0,10)+' ～ '+all[all.length-1].slice(0,10):''}），最後更新 ${arch.updated}。`;}
+  async function setMode(m){
+    mode=m;
+    const token=++request, archive=m==='arch';
+    $$('#rMode .chip').forEach(b=>b.classList.toggle('on',b.dataset.v===m));
+    $('#rOfficial').style.display=archive?'none':'';
+    $('#rArchiveViews').style.display='none';
+    $('#rReload').hidden=!archive;
+    for(const [f,id] of [[sat,'#rSatPlay'],[sfc,'#rSfcPlay']]){
+      f.cache={};f.play=false;f.acc=0;f.frames=[];$(id).textContent='▶ 播放';
+    }
+    if(!archive){
+      status('即時天氣請開啟中央氣象署官方圖資。沒有網路時也能用「預測對答案」的教學示例。');
+      buildTy();buildCmp();return;
+    }
+    status('正在讀取本機存檔……','wait');
+    const data=await loadArchive();
+    if(token!==request)return;
+    arch=data;
+    if(!arch){
+      status('尚未找到可讀的本機存檔。可以改看官方圖資，或到「預測對答案」用離線教學示例。','bad');
+      buildTy();buildCmp();return;
+    }
+    const first=arch.products.findIndex(p=>p.frames.length);
+    if(!arch.products[archProd]?.frames.length)archProd=Math.max(0,first);
+    $('#rArchiveViews').style.display='';
+    status('正在看本機存檔，並非目前的即時天氣。'+archInfo(),'ok');
+    buildProdChips();buildSat();buildSfc();buildTy();buildCmp();
+  }
+  function tp(s){const m=s.match(/^(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2})$/);return m?new Date(m[1]+'-'+m[2]+'-'+m[3]+'T'+m[4]+':'+m[5]+':00+08:00'):new Date(NaN);}
   function buildProdChips(){const box=$('#rArchProd');box.innerHTML='';arch.products.forEach((p,k)=>{if(!p.frames.length)return;const b=el('button',{class:'chip'+(k===archProd?' on':'')},`${p.name}（${p.frames.length}）`);b.onclick=()=>{archProd=k;buildProdChips();buildSat();};box.appendChild(b);});}
-  function buildDates(){const sel=$('#rDate');const ds=[...new Set(sat.frames.map(f=>f.time.toDateString()))];sel.innerHTML=sat.frames.length?ds.map(d=>{const i=sat.frames.findIndex(f=>f.time.toDateString()===d);const x=sat.frames[i].time;return `<option value="${i}">${x.getFullYear()}/${x.getMonth()+1}/${x.getDate()}（${'日一二三四五六'[x.getDay()]}）</option>`;}).join(''):'';}
+  const dayFmt=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit'});
+  function buildDates(){
+    const sel=$('#rDate'),seen=new Set();sel.replaceChildren();
+    sat.frames.forEach((f,i)=>{const d=dayFmt.format(f.time);if(!seen.has(d)){seen.add(d);sel.add(new Option(d,i));}});
+  }
   // ---- 衛星雲圖 ----
-  function buildSat(){if(mode==='arch'){const p=arch&&arch.products[archProd];const st=sat.step===1?1:sat.step/6;sat.frames=p?p.frames.map(f=>({url:AR+f.f,text:f.t,time:tp(f.t)})).filter((f,i,a)=>f.time.getHours()%st===0||a.length<30):[];const s=$('#rSatT');s.max=Math.max(0,sat.frames.length-1);sat.i=sat.frames.length-1;s.value=sat.i;buildDates();showSat();return;}
-    try{
-      const t=PROD[sat.prod].tab,a=AREA[sat.area];const node=SatImg[t][a];const list=(node.size1||node.size0).C;
-      const all=Object.keys(list).map(k=>list[k]).reverse(); // 由舊到新
-      sat.frames=all.filter((f,i)=>(all.length-1-i)%sat.step===0).map(f=>({url:BASE+'/Data/satellite/'+f.img,text:f.text,time:parseT(f.text)}));
-    }catch(e){sat.frames=[];}
-    const s=$('#rSatT');s.max=Math.max(0,sat.frames.length-1);sat.i=sat.frames.length-1;s.value=sat.i;buildDates();showSat();}
-  function parseT(t){const m=t.match(/(\d+)\/(\d+)\/(\d+) (\d+):(\d+)/);return m?new Date(+m[1],m[2]-1,+m[3],+m[4],+m[5]):null;}
-  function fmt(d){const w='日一二三四五六'[d.getDay()];return `${d.getMonth()+1} 月 ${d.getDate()} 日（${w}）${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;}
-  function ago(d){const h=(Date.now()-d)/3600000;return h<1?'約 1 小時內':h<24?`約 ${Math.round(h)} 小時前`:`約 ${Math.floor(h/24)} 天 ${Math.round(h%24)} 小時前`;}
+  function buildSat(){
+    const p=arch?.products[archProd], st=sat.step===1?1:sat.step/6;
+    sat.frames=p?p.frames.map(f=>({url:AR+f.f,text:f.t,time:tp(f.t)})).filter(f=>!isNaN(f.time)).filter((f,i,a)=>(+new Intl.DateTimeFormat('en-GB',{hour:'2-digit',timeZone:'Asia/Taipei'}).format(f.time))%st===0||a.length<30):[];
+    const s=$('#rSatT');s.max=Math.max(0,sat.frames.length-1);sat.i=Math.max(0,sat.frames.length-1);s.value=sat.i;buildDates();showSat();
+  }
+  const displayFmt=new Intl.DateTimeFormat('zh-TW',{timeZone:'Asia/Taipei',month:'numeric',day:'numeric',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+  function fmt(d){return displayFmt.format(d)+'（臺灣時間）';}
   function getImg(cache,url){if(!cache[url]){const i=new Image();i.src=url;cache[url]=i;}return cache[url];}
-  function showSat(){const f=sat.frames[sat.i];const box=$('#rSatImg');if(!f){box.removeAttribute('src');box.style.display='none';$('#rSatInfo').textContent=mode==='arch'?'本機存檔中沒有這種雲圖。':'這個種類的雲圖暫時沒有資料。';return;}
+  function showSat(){const f=sat.frames[sat.i];const box=$('#rSatImg');if(!f){box.removeAttribute('src');box.style.display='none';$('#rSatInfo').textContent='本機存檔中沒有這種雲圖。';return;}
     const im=getImg(sat.cache,f.url);box.src=f.url;box.alt='衛星雲圖 '+f.text;box.style.display='block';
-    $('#rSatInfo').innerHTML=`<b>${fmt(f.time)}</b>　${sat.i===sat.frames.length-1&&mode==='live'?'<span class="tag now">最新</span>':'<span class="tag">'+ago(f.time)+'</span>'}`;
+    $('#rSatInfo').innerHTML=`<b>${fmt(f.time)}</b>　<span class="tag">本機存檔</span>`;
     // 預先載入下一張
     const n=sat.frames[(sat.i+1)%sat.frames.length];if(n)getImg(sat.cache,n.url);
     if(sync&&sfc.frames.length){let best=-1;sfc.frames.forEach((g,k)=>{if(g.kind==='obs'&&g.time<=f.time)best=k;});if(best>=0&&best!==sfc.i){sfc.i=best;$('#rSfcT').value=best;showSfc();}}
-    $('#rSatProdNote').textContent=mode==='arch'?'本機存檔':PROD[sat.prod].n;const ds=$('#rDate');if(ds.options.length){let v=0;for(const o of ds.options)if(+o.value<=sat.i)v=o.value;ds.value=v;}}
+    $('#rSatProdNote').textContent='本機存檔';const ds=$('#rDate');if(ds.options.length){let v=0;for(const o of ds.options)if(+o.value<=sat.i)v=o.value;ds.value=v;}}
   // ---- 地面天氣圖（過去觀測＋未來預測） ----
-  function buildSfc(){const fr=[];
-    if(mode==='arch'){(arch?arch.sfc:[]).forEach(f=>fr.push({url:AR+f.f,time:tp(f.t),kind:'obs'}));const last=fr.length?fr[fr.length-1].time:new Date(0);const iss=arch&&arch.fcst.length?arch.fcst[arch.fcst.length-1]:null;if(iss)iss.frames.forEach(f=>{const t=tp(f.t);if(t>last)fr.push({url:AR+f.f,time:t,kind:'fcst'});});return finishSfc(fr);}
-    try{for(const k in SFCcombo)fr.push({url:BASE+SFCcombo[k],time:parseT(k),kind:'obs'});}catch(e){}
-    fr.sort((a,b)=>a.time-b.time);
-    const lastObs=fr.length?fr[fr.length-1].time:new Date();
-    try{weekfcst.forEach((p,n)=>{const m=p.match(/(\d{4})-(\d\d)(\d\d)-(\d\d)(\d\d)_A01(\d)HD/);if(!m)return;const d0=new Date(+m[1],m[2]-1,+m[3],8,0);const d=new Date(d0.getTime()+(+m[6]-1)*86400000);
-        if(d>lastObs)fr.push({url:BASE+p.replace('_small',''),time:d,kind:'fcst'});});}catch(e){}
-    finishSfc(fr);}
+  function buildSfc(){
+    const fr=arch.sfc.map(f=>({url:AR+f.f,time:tp(f.t),kind:'obs'})).filter(f=>!isNaN(f.time)).sort((a,b)=>a.time-b.time);
+    const last=fr.at(-1)?.time??new Date(0);
+    arch.fcst.at(-1)?.frames.forEach(f=>{const t=tp(f.t);if(t>last)fr.push({url:AR+f.f,time:t,kind:'fcst'});});
+    finishSfc(fr);
+  }
   function finishSfc(fr){
     sfc.frames=fr;const s=$('#rSfcT');s.max=Math.max(0,fr.length-1);sfc.i=Math.max(0,fr.findLastIndex?fr.findLastIndex(f=>f.kind==='obs'):fr.filter(f=>f.kind==='obs').length-1);s.value=sfc.i;
     // 時間軸刻度
@@ -2411,27 +2447,25 @@ const RealWx=(()=>{
   function showSfc(){const f=sfc.frames[sfc.i];const box=$('#rSfcImg');if(!f){box.removeAttribute('src');box.style.display='none';$('#rSfcInfo').textContent='天氣圖暫時沒有資料。';return;}
     box.src=f.url;box.alt='地面天氣圖';box.style.display='block';getImg(sfc.cache,f.url);const n=sfc.frames[sfc.i+1];if(n)getImg(sfc.cache,n.url);
     const isF=f.kind==='fcst';$('#rSfcImg').parentElement.classList.toggle('fcst',isF);
-    $('#rSfcInfo').innerHTML=`<b>${fmt(f.time)}</b>　${isF?'<span class="tag fc">🔮 預測圖：氣象署預測這天的天氣圖</span>':'<span class="tag">📋 分析圖：根據實際觀測畫出來的</span>'}${isF||mode==='arch'?'':'　'+ago(f.time)}`;}
+    $('#rSfcInfo').innerHTML=`<b>${fmt(f.time)}</b>　${isF?'<span class="tag fc">🔮 預測圖：氣象署預測這天的天氣圖</span>':'<span class="tag">📋 分析圖：根據實際觀測畫出來的</span>'}`;}
   // ---- 颱風 ----
-  function buildTy(ok){const box=$('#rTy');
+  function buildTy(){const box=$('#rTy');
     if(mode==='arch'){const L=arch?arch.ty:[];if(!L.length){box.innerHTML='<h3>🌀 存檔中的颱風</h3><p>本機存檔裡還沒有颱風消息。有颱風時執行存檔，就會存下來。</p>';return;}
       const opts=L.map((t,i)=>`<option value="${i}">${esc(t.time||t.dt)}　${esc((t.typhoons||[]).map(x=>x.name).join('、'))}</option>`).reverse().join('');
       box.innerHTML=`<h3>🌀 存檔中的颱風消息（共 ${L.length} 筆）</h3><select id="rTySel" class="sel">${opts}</select><div id="rTyBody"></div>`;
-      const draw=i=>{const t=L[i];$('#rTyBody').innerHTML=`<div class="tyc"><p style="white-space:pre-line">${esc(t.text||'')}</p></div>`+(t.typhoons||[]).filter(x=>x.img).map(x=>`<figure><img src="${AR+t.dir+'/'+x.img}" alt="${esc(x.name)}"><figcaption>${esc(x.name)}颱風 路徑潛勢預測圖（${esc(t.time||'')}）</figcaption></figure>`).join('');};
+      const draw=i=>{const t=L[i];$('#rTyBody').innerHTML=`<div class="tyc"><p style="white-space:pre-line">${esc(t.text||'')}</p></div>`+(t.typhoons||[]).filter(x=>x.img).map(x=>`<figure><img src="${esc(AR+t.dir+'/'+x.img)}" alt="${esc(x.name)}"><figcaption>${esc(x.name)}颱風 路徑潛勢預測圖（${esc(t.time||'')}）</figcaption></figure>`).join('');};
       $('#rTySel').onchange=e=>draw(+e.target.value);draw(L.length-1);return;}
-    let names=[];try{names=Object.keys(TYPHOON||{});}catch(e){}
-    if(!ok||!names.length){box.innerHTML='<h3>🌀 目前的颱風</h3><p>目前西北太平洋沒有中央氣象署發布消息的颱風。颱風季（夏、秋）時再回來看看！</p>';return;}
-    let txt='';try{const doc=new DOMParser().parseFromString(TY_LIST_1['C'],'text/html');txt=[...doc.querySelectorAll('.panel')].map(p=>{const h=p.querySelector('.panel-title');const b=p.querySelector('.panel-body');return `<div class="tyc"><b>${esc(h?h.textContent.replace(/\s+/g,' ').trim():'')}</b><p>${esc(b?b.textContent.trim():'')}</p></div>`;}).join('');}catch(e){}
-    // 氣象署網頁的變數名稱如果改版或不見，不要讓整頁出錯，改顯示提示文字
-    let dp,dt,tt;try{dp=DataPath;dt=TY_DataTime;tt=TY_TIME;}catch(e){box.innerHTML='<h3>🌀 目前的颱風</h3><p>暫時讀不到中央氣象署的颱風資料，請稍後再試，或直接到中央氣象署網站查看。</p>';return;}
-    const imgs=names.map(n=>{const nm=esc((TYPHOON[n].Name&&TYPHOON[n].Name.C)||n);const u=`${BASE}/Data/${dp}PTA_${dt}-96_${encodeURIComponent(n)}_zhtw.png`;return `<figure><img src="${u}" alt="${nm}颱風潛勢路徑圖" loading="lazy" onerror="this.parentElement.style.display='none'"><figcaption>${nm}颱風 路徑潛勢預測圖（白色圓圈越來越大，表示越久以後的位置越難預測）</figcaption></figure>`;}).join('');
-    box.innerHTML=`<h3>🌀 目前的颱風（中央氣象署 ${esc(tt&&tt.C||'')}）</h3>${txt}${imgs}<p class="src">試試看：對照課本「颱風行進路線圖」，這個颱風是往哪個方向走？強度是輕度、中度還是強烈？</p>`;}
-  function buildCmp(){const box=$('#rCmp');if(!arch||!arch.fcst.length){box.innerHTML='<h3>🔮 預測對答案</h3><p>每天存檔後，這裡可以把「氣象署幾天前的預測圖」和「當天真正的分析圖」並排比較，看看預測準不準。現在本機存檔還不夠，請持續每天存檔。</p>';return;}
-    const iss=arch.fcst.slice().reverse();const byT={};arch.sfc.forEach(s=>byT[s.t]=s);
-    box.innerHTML=`<h3>🔮 預測對答案</h3><div class="ctl"><label>發布時間</label><select id="rCmpI" class="sel">${iss.map((x,i)=>`<option value="${i}">${x.issue} 發布</option>`).join('')}</select><span></span></div><div class="chips" id="rCmpD"></div><div class="two" style="margin-top:8px"><div><b>🔮 當時的預測</b><div class="rimg fcst"><img id="rCmpA" alt="預測圖"></div></div><div><b>📋 實際的分析圖</b><div class="rimg" id="rCmpBw"><img id="rCmpB" alt="分析圖"></div></div></div><p id="rCmpN" class="src"></p>`;
-    let cur=0,day=0;const draw=()=>{const x=iss[cur];const f=x.frames[Math.min(day,x.frames.length-1)];if(!f)return;$('#rCmpA').src=AR+f.f;const a=byT[f.t];const b=$('#rCmpB');if(a){b.src=AR+a.f;b.style.display='block';$('#rCmpN').innerHTML=`預測 <b>${f.t}</b> 的天氣圖（${x.issue} 發布，提前 ${f.day} 天）↔ 當天實際分析圖。比一比：高低氣壓、鋒面、颱風的位置有沒有一樣？`;}else{b.style.display='none';$('#rCmpN').innerHTML=`<b>${f.t}</b> 的實際分析圖${tp(f.t)>new Date()?'還沒到，等那天存檔後再回來對答案！':'沒有存到（那幾天可能沒有執行存檔）。'}`;}
+    box.innerHTML='<h3>🌀 最新颱風消息</h3><p>本教材不判定目前有無颱風。請查看 <a href="https://www.cwa.gov.tw/V8/C/P/Typhoon/TY_NEWS.html" target="_blank" rel="noopener">中央氣象署颱風消息</a>。</p>';
+  }
+  function buildCmp(){const box=$('#rCmp');if(mode!=='arch'||!arch||!arch.fcst.some(x=>x.frames.length)){
+      box.innerHTML=`<h3>🔮 預測對答案</h3><p><b>離線教學示例（虛構，非氣象署紀錄）：</b>兩張示意圖都對應 5 月 15 日傍晚。先找出冷鋒（藍線），再比一比位置。</p>
+      <div class="two">${[['5 月 14 日發出的預測',108],['5 月 15 日的分析',170]].map(([title,y])=>`<figure><svg viewBox="0 0 340 250" role="img" aria-label="${title}：冷鋒位於臺灣${y<145?'北':'南'}方" style="width:100%;background:#edf6ff;border-radius:8px"><path d="M182 116l-15 8-17 33 3 17 13-14 22-35Z" fill="#cde6ad" stroke="#485b38"/><text x="188" y="151" fill="#253545" font-size="18">臺灣</text><path d="M30 ${y}H310" stroke="#1b56a0" stroke-width="4"/><path d="M65 ${y}l11 13 11-13m55 0l11 13 11-13m55 0l11 13 11-13" fill="#1b56a0"/></svg><figcaption>${title}</figcaption></figure>`).join('')}</div>
+      <details><summary>看比對結果</summary><p>分析圖上的冷鋒比預測更偏南，表示在這個示例中，冷鋒比預期推得更遠。比對真實圖時也要先確認兩張圖的有效時間相同。</p></details>`;return;}
+    const iss=arch.fcst.filter(x=>x.frames.length).reverse();const byT={};arch.sfc.forEach(s=>byT[s.t]=s);
+    box.innerHTML=`<h3>🔮 預測對答案</h3><div class="ctl"><label>發布時間</label><select id="rCmpI" class="sel">${iss.map((x,i)=>`<option value="${i}">${esc(x.issue)} 發布</option>`).join('')}</select><span></span></div><div class="chips" id="rCmpD"></div><div class="two" style="margin-top:8px"><div><b>🔮 當時的預測</b><div class="rimg fcst"><img id="rCmpA" alt="預測圖"></div></div><div><b>📋 實際的分析圖</b><div class="rimg" id="rCmpBw"><img id="rCmpB" alt="分析圖"></div></div></div><p id="rCmpN" class="src"></p>`;
+    let cur=0,day=0;const draw=()=>{const x=iss[cur];const f=x.frames[Math.min(day,x.frames.length-1)];if(!f)return;$('#rCmpA').src=AR+f.f;const a=byT[f.t];const b=$('#rCmpB');if(a){b.src=AR+a.f;b.style.display='block';$('#rCmpN').innerHTML=`預測 <b>${esc(f.t)}</b> 的天氣圖（${esc(x.issue)} 發布，提前 ${esc(f.day)} 天）↔ 當天實際分析圖。比一比：高低氣壓、鋒面、颱風的位置有沒有一樣？`;}else{b.style.display='none';$('#rCmpN').innerHTML=`<b>${esc(f.t)}</b> 的實際分析圖${tp(f.t)>new Date()?'還沒到，等那天存檔後再回來對答案！':'沒有存到（那幾天可能沒有執行存檔）。'}`;}
       $$('#rCmpD .chip').forEach((c,i)=>c.classList.toggle('on',i===day));};
-    const mk=()=>{const x=iss[cur];$('#rCmpD').innerHTML='';x.frames.forEach((f,i)=>{const c=el('button',{class:'chip'},`提前 ${f.day} 天（${f.t.slice(5,10).replace('-','/')}）`);c.onclick=()=>{day=i;draw();};$('#rCmpD').appendChild(c);});day=0;draw();};
+    const mk=()=>{const x=iss[cur];$('#rCmpD').innerHTML='';x.frames.forEach((f,i)=>{const c=el('button',{class:'chip'},`提前 ${esc(f.day)} 天（${esc(f.t.slice(5,10).replace('-','/'))}）`);c.onclick=()=>{day=i;draw();};$('#rCmpD').appendChild(c);});day=0;draw();};
     $('#rCmpI').onchange=e=>{cur=+e.target.value;mk();};mk();}
   function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
   // ---- 播放 ----
@@ -2439,15 +2473,13 @@ const RealWx=(()=>{
     if(sat.play&&sat.frames.length){sat.acc+=dt;const im=sat.cache[sat.frames[(sat.i+1)%sat.frames.length].url];if(sat.acc>0.35&&(!im||im.complete)){sat.acc=0;sat.i=(sat.i+1)%sat.frames.length;$('#rSatT').value=sat.i;showSat();}}
     if(sfc.play&&sfc.frames.length){sfc.acc+=dt;const im=sfc.cache[sfc.frames[(sfc.i+1)%sfc.frames.length].url];if(sfc.acc>1.2&&(!im||im.complete)){sfc.acc=0;sfc.i=(sfc.i+1)%sfc.frames.length;$('#rSfcT').value=sfc.i;showSfc();}}}
   function init(){
-    $$('#rProd .chip').forEach(b=>b.onclick=()=>{sat.prod=b.dataset.v;$$('#rProd .chip').forEach(x=>x.classList.toggle('on',x===b));buildSat();});
-    $$('#rArea .chip').forEach(b=>b.onclick=()=>{sat.area=b.dataset.v;$$('#rArea .chip').forEach(x=>x.classList.toggle('on',x===b));buildSat();});
     $$('#rStep .chip').forEach(b=>b.onclick=()=>{sat.step=+b.dataset.v;$$('#rStep .chip').forEach(x=>x.classList.toggle('on',x===b));buildSat();});
     $('#rSatT').oninput=e=>{sat.i=+e.target.value;showSat();};$('#rSfcT').oninput=e=>{sfc.i=+e.target.value;showSfc();};
     $('#rSatPlay').onclick=()=>{sat.play=!sat.play;$('#rSatPlay').textContent=sat.play?'⏸ 暫停':'▶ 播放';};
     $('#rSfcPlay').onclick=()=>{sfc.play=!sfc.play;$('#rSfcPlay').textContent=sfc.play?'⏸ 暫停':'▶ 播放';};
     $$('#rMode .chip').forEach(b=>b.onclick=()=>setMode(b.dataset.v));
     $('#rDate').onchange=e=>{sat.i=+e.target.value;$('#rSatT').value=sat.i;showSat();};
-    $('#rSync').onchange=e=>sync=e.target.checked;$('#rReload').onclick=()=>{sat.cache={};sfc.cache={};window.CWA_ARCHIVE=null;arch=null;$$('script[src*="index.js"]').forEach(s=>s.remove());refresh();};
+    $('#rSync').onchange=e=>sync=e.target.checked;$('#rReload').onclick=()=>setMode('arch');
     $('#rSatImg').onerror=()=>{$('#rSatInfo').innerHTML+='　<span class="tag bad">這張圖載入失敗</span>';};
     $('#rSfcImg').onerror=()=>{$('#rSfcInfo').innerHTML+='　<span class="tag bad">這張圖載入失敗</span>';};
     // 符號小抄
@@ -2459,9 +2491,9 @@ const RealWx=(()=>{
       else if(k==='occ'){x.strokeStyle='#8e24aa';x.fillStyle='#8e24aa';x.lineWidth=3;x.beginPath();x.moveTo(6,36);x.lineTo(114,36);x.stroke();for(let i=0;i<4;i++){const cx=18+i*28;x.beginPath();if(i%2===0){x.moveTo(cx-7,36);x.lineTo(cx,24);x.lineTo(cx+7,36);}else{x.arc(cx,36,7,Math.PI,0);}x.fill();}}
       else drawFront(x,[[6,38],[114,38]],k,11,k!=='warm');
       box.appendChild(el('div',{class:'lg'},'').appendChild(c).parentElement);const last=box.lastChild;last.appendChild(el('b',{},n));last.appendChild(el('span',{},d));});
-    refresh();
+    setMode('live');
   }
-  return {init,frame,refresh};
+  return {init,frame};
 })();
 
 /* ===== 臺灣的風：3D 地形（真實海拔資料）＋風向動畫 ===== */
@@ -2723,7 +2755,7 @@ const EV_LIST=[
   big:'一天下了約 160 毫米',cmp:'杜拜平常<b>一整年</b>只下約 100 毫米，等於一天下了一年半的雨；附近有地方超過 250 毫米，是 1949 年有紀錄以來最多',
   what:'機場跑道變成河，汽車泡在水裡，學校停課、航班取消。',
   why:'一個移動很慢的低氣壓帶來大量水氣。空氣越暖，能裝的水蒸氣越多，下起雨來就越猛烈。',
-  tw:'160 毫米在臺灣只是「大雨」等級，還不到豪雨。杜拜的排水系統是為了很少下雨而設計的，所以淹得特別嚴重。',go:['s5','用雨量等級計比一比']},
+  tw:'按 24 小時總量，160 毫米已達臺灣的大雨門檻；若 3 小時下到 100 毫米，仍達豪雨門檻。杜拜的排水系統是為了很少下雨而設計的，所以淹得特別嚴重。',go:['s5','用雨量等級計比一比']},
  {id:'mecca',y:2024,m:6,when:'2024 年 6 月 17 日',place:'沙烏地阿拉伯・麥加',lon:39.8,lat:21.4,k:'heat',i:'🌡️',t:'麥加熱到 51.8℃',
   big:'51.8℃',cmp:'比臺北有紀錄以來最熱的 39.7℃（2020 年）還高 <b>12℃</b>',
   what:'上百萬人到麥加朝聖時遇上熱浪，在大太陽下走路、排隊，很多人中暑。',
@@ -3731,8 +3763,8 @@ const Thunder=(()=>{
     else if(st==='wait')b.innerHTML='👀 注意看遠方的雲…';
     else if(st==='count'||st==='boom')b.innerHTML='⏱️ 看到閃電了！開始數：1、2、3…';
     else{const real=d/0.34,est=mine*0.34;b.innerHTML=`你數了 <b>${mine.toFixed(1)} 秒</b> → 閃電大約在 ${mine.toFixed(1)} × 340 公尺 ≈ <b>${est.toFixed(1)} 公里</b>外（實際 ${d} 公里，聲音要走 ${real.toFixed(1)} 秒）。<br>`+
-      // 依學生自己數到的秒數提醒；只要聽得到雷聲，就都要進室內
-      (mine<30?'⚠️ <b>不到 30 秒就聽到雷聲：雷雨很近，馬上進到室內！</b>':'⚠️ <b>聽得到雷聲，就表示你在閃電打得到的範圍內，要馬上進到室內。</b>')+'最後一次雷聲過後 30 分鐘再出來。';}}
+      // 和防災課的說法一致：一聽到雷聲就避難，數秒只用來估算距離
+      '⚠️ <b>一聽到雷聲，就立刻進入堅固的建築物。</b>數秒只用來估算距離，不用等倒數。最後一次雷聲過後 30 分鐘再出來。';}}
   function frame(t,dt){if(!cv||!OnScreen(cv))return;fitCanvas(cv);const nar=cv.clientWidth<560,n=now();
     if(st==='wait'&&n>=tw){st='count';tf=n;flash=1;}
     if(st==='count'&&n>=tf+d/0.34){st='boom';boom=1;rumble();}
@@ -3872,7 +3904,7 @@ G.on(updG);updG();
 function initPage(p){if(inited[p])return;inited[p]=1;
  if(p==='s0'){Globe.init($('#globeHost'));const ch=makeChain($('#gChain'));
    ch.show([{i:'☀️',t:'太陽加熱海洋'},{i:'💨',t:'水蒸發成水蒸氣'},{i:'☁️',t:'形成雲'},{i:'🌬️',t:'風把雲帶著走'},{i:'🌦️',t:'各地天氣改變'}],'天氣為什麼會變？');
-   $('#gFly').onclick=()=>{Globe.flyTo(121,23.7,1.75);ch.show([{i:'🔍',t:'放大到臺灣'},{i:'🛰️',t:'從太空拍下雲的照片＝衛星雲圖'},{i:'➡️',t:'到「雲圖與天氣圖」頁看看'}],'下一步');};
+   $('#gFly').onclick=()=>{const flat=$('#gTaiwan2D');if(flat){flat.click();}else{Globe.flyTo(121,23.7,1.75);}ch.show([{i:'🔍',t:flat?'找到臺灣':'放大到臺灣'},{i:'🛰️',t:'從太空拍下雲的照片＝衛星雲圖'},{i:'➡️',t:'到「雲圖與天氣圖」頁看看'}],'下一步');};
    $('#gReset').onclick=()=>{Globe.reset();Globe.spin=true;$('#gSpin').checked=true;};
    $('#gSpin').onchange=e=>Globe.spin=e.target.checked;$('#gCloud').onchange=e=>Globe.clouds=e.target.checked;
    $$('#gSeason .chip').forEach(b=>b.onclick=()=>{$$('#gSeason .chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');const s=+b.dataset.s;Globe.season=s;
@@ -3998,13 +4030,13 @@ function initPage(p){if(inited[p])return;inited[p]=1;
    makeQuiz($('#qd'),'qd',[
     {q:'明天的降雨機率是 70%，意思是什麼？',o:['明天 70% 的地方會下雨','明天會下 70% 的時間','和明天很像的天氣出現 100 次，大約 70 次會下雨','明天一定會下雨'],a:2,w:'降雨機率是「會不會下雨」的機會，不是下雨的範圍或時間長短。'},
     {q:'看到閃電後過了 6 秒才聽到雷聲，閃電大約在多遠？',o:['約 60 公尺','約 340 公尺','約 2 公里','約 20 公里'],a:2,w:'聲音每秒約走 340 公尺，6 × 340 ≈ 2040 公尺，大約 2 公里，很近了！'},
-    {q:'在操場上看到閃電，10 秒後聽到雷聲，應該怎麼做？',o:['躲到大樹下','繼續打球','馬上進到建築物裡','站到最高的地方看清楚'],a:2,w:'30 秒內聽到雷聲表示雷雨很近，要馬上進到室內；大樹下和空曠的地方都很危險。'},
+    {q:'在操場上看到閃電，10 秒後聽到雷聲，應該怎麼做？',o:['躲到大樹下','繼續打球','馬上進到建築物裡','站到最高的地方看清楚'],a:2,w:'一聽到雷聲，就立刻進入堅固的建築物。操場和大樹下都不是安全的避雷處。'},
     {q:'避雷針的作用是什麼？',o:['把閃電吸走變成電力使用','讓閃電打在針上，把電安全導進地下','讓雷聲變小','讓雨停下來'],a:1,w:'避雷針讓閃電打在針上，電流沿著導線流進地下，保護房子。'},
     {q:'公園裡的「滯洪池」可以減少哪一種災害？',o:['強風','淹水','閃電','地震'],a:1,w:'大雨時先把雨水存在滯洪池，街道和房子就比較不會淹水。'},
     {q:'為什麼臺灣夏天的空氣品質通常比冬天好？',o:['夏天工廠都放假','夏天吹來海上乾淨的空氣，雷陣雨也把懸浮微粒洗掉','夏天沒有汽機車','夏天的空氣比較重'],a:1,w:'冬天東北季風帶來境外污染，風弱時污染又容易累積；夏天西南風和雨水讓空氣變乾淨。'}],'✏️ 預報與防災小測驗');}
  if(p==='sg'){World.init();
    makeQuiz($('#qg'),'qg',[
-    {q:'2024 年杜拜一天下了約 160 毫米的雨，為什麼淹得那麼嚴重？',o:['因為 160 毫米是臺灣的超大豪雨','杜拜平常一年只下約 100 毫米，排水系統不是為大雨設計的','因為杜拜在海底','因為下的是冰雹'],a:1,w:'160 毫米在臺灣只是大雨等級，但杜拜很少下雨，一天就下了一年半的雨量，排水來不及。'},
+    {q:'2024 年杜拜一天下了約 160 毫米的雨，為什麼淹得那麼嚴重？',o:['因為 160 毫米是臺灣的超大豪雨','杜拜平常一年只下約 100 毫米，排水系統不是為大雨設計的','因為杜拜在海底','因為下的是冰雹'],a:1,w:'按 24 小時總量，160 毫米已達臺灣的大雨門檻；若 3 小時就下到 100 毫米，仍達豪雨門檻。杜拜少見這樣的雨量，排水來不及。'},
     {q:'「聖嬰現象」是怎麼發生的？',o:['北極的冰全部融化','赤道太平洋的信風變弱，溫暖的海水往東流','月亮離地球太近','臺灣的颱風太多'],a:1,w:'信風變弱，原本堆在印尼附近的溫暖海水往東流回來，下雨的地方也跟著往東移。'},
     {q:'聖嬰年時，下列哪一個地方比較容易發生乾旱、野火？',o:['印尼和澳洲','秘魯沿海','美國南部','東非'],a:0,w:'暖水和雨雲往東移，印尼、澳洲一帶就少雨，容易乾旱和野火。'},
     {q:'2025 年颶風梅莉莎一天多就變成最強的五級，最主要的原因是什麼？',o:['加勒比海的海水特別熱','颶風碰到高山','冬天的冷氣團','月亮的引力'],a:0,w:'海水越熱，提供颶風（颱風）越多能量，就越容易快速增強，和颱風頁的實驗一樣。'},

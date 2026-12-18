@@ -32,8 +32,8 @@ const Thunder=(()=>{
     else if(st==='wait')b.innerHTML='👀 注意看遠方的雲…';
     else if(st==='count'||st==='boom')b.innerHTML='⏱️ 看到閃電了！開始數：1、2、3…';
     else{const real=d/0.34,est=mine*0.34;b.innerHTML=`你數了 <b>${mine.toFixed(1)} 秒</b> → 閃電大約在 ${mine.toFixed(1)} × 340 公尺 ≈ <b>${est.toFixed(1)} 公里</b>外（實際 ${d} 公里，聲音要走 ${real.toFixed(1)} 秒）。<br>`+
-      // 依學生自己數到的秒數提醒；只要聽得到雷聲，就都要進室內
-      (mine<30?'⚠️ <b>不到 30 秒就聽到雷聲：雷雨很近，馬上進到室內！</b>':'⚠️ <b>聽得到雷聲，就表示你在閃電打得到的範圍內，要馬上進到室內。</b>')+'最後一次雷聲過後 30 分鐘再出來。';}}
+      // 和防災課的說法一致：一聽到雷聲就避難，數秒只用來估算距離
+      '⚠️ <b>一聽到雷聲，就立刻進入堅固的建築物。</b>數秒只用來估算距離，不用等倒數。最後一次雷聲過後 30 分鐘再出來。';}}
   function frame(t,dt){if(!cv||!OnScreen(cv))return;fitCanvas(cv);const nar=cv.clientWidth<560,n=now();
     if(st==='wait'&&n>=tw){st='count';tf=n;flash=1;}
     if(st==='count'&&n>=tf+d/0.34){st='boom';boom=1;rumble();}
